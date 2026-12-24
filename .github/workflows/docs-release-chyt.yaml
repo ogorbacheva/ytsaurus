@@ -1,0 +1,36 @@
+name: Release CHYT docs to the test Viewer
+run-name: CHYT docs from ${{ github.ref_name }}
+
+on:
+  push:
+    branches:
+      - 'chyt/[0-9]+.[0-9]+'
+    paths:
+      - 'yt/docs/public/chyt/**'
+      - 'yt/docs/common/chyt/**'
+      - 'yt/docs/public/config/presets.yaml'
+      - 'yt/docs/public/config/search-projects.yaml'
+      # Header templates are generated into the tracked CHYT TOCs before the push.
+      - 'yt/docs/public/navigation/_assets/**'
+      - 'yt/docs/tools/assemble-modular-docs.py'
+      - 'yt/docs/tools/docs_inputs.py'
+      - 'yt/docs/tools/docs_template_vars.py'
+      - 'yt/docs/tools/docs-modules.json'
+      # Paths in the GitHub prototype before the modular docs export.
+      - 'yt/docs/public/presets.yaml'
+      - 'yt/docs/navigation/_assets/**'
+      - '.github/scripts/assemble-modular-docs.py'
+      - '.github/docs-modules.json'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  release:
+    uses: ogorbacheva/ytsaurus/.github/workflows/docs-release-reusable.yaml@main
+    with:
+      component: chyt
+    secrets:
+      DIPLODOC_ACCESS_KEY_ID: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
+      DIPLODOC_SECRET_ACCESS_KEY: ${{ secrets.DIPLODOC_SECRET_ACCESS_KEY }}

@@ -1,7 +1,12 @@
-name: Build and publish CHYT docs to the test Viewer
+name: Build and publish versioned docs to the test Viewer
 
 on:
   workflow_call:
+    inputs:
+      component:
+        description: Documentation project (chyt or core)
+        type: string
+        required: true
     secrets:
       DIPLODOC_ACCESS_KEY_ID:
         required: true
@@ -17,7 +22,7 @@ concurrency:
 
 env:
   CLI_VERSION: '5.56.0'
-  VIEWER: https://common-ytsaurus---chyt.viewer.ydocs.io
+  COMPONENT: ${{ inputs.component }}
 
 jobs:
   build:
@@ -35,14 +40,25 @@ jobs:
           sparse-checkout: |
             yt/docs
             .github
+            ${{ inputs.component == 'core' && 'yt/cpp/mapreduce/examples/tutorial' || '' }}
+            ${{ inputs.component == 'core' && 'yt/java/ytsaurus-client-examples' || '' }}
 
-      - name: Assemble CHYT from the pushed commit
+      - name: Assemble the requested project from the pushed commit
         id: assemble
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$GITHUB_REF_NAME" =~ ^chyt/[0-9]+\.[0-9]+$ ]]
-          version=${GITHUB_REF_NAME#chyt/}
+          case "$COMPONENT" in
+            chyt) prefix=chyt ;;
+            core) prefix=stable ;;
+            *) echo "::error::Unsupported documentation project"; exit 1 ;;
+          esac
+          if [[ ! "$GITHUB_REF_NAME" =~ ^${prefix}/([0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::Expected a $prefix/X.Y release branch for $COMPONENT"
+            exit 1
+          fi
+          version=${BASH_REMATCH[1]}
+
           # The version labels the Viewer page. Image tags come from the branch presets.
           # One commit can appear on multiple branches with different navigation links.
           revision=$(printf '%s' "$GITHUB_SHA:$GITHUB_REF_NAME" | shasum -a 256 | cut -c1-40)
@@ -53,11 +69,15 @@ jobs:
             assembler=.github/scripts/assemble-modular-docs.py
             registry=.github/docs-modules.json
           fi
-          routes=$(jq -ce --arg version "$version" '
-            .modules | map({key: .name, value: (if .name == "chyt" then "?version=" + $version else "" end)})
+          if [[ ! -f "$assembler" || ! -f "$registry" || ! -d "yt/docs/public/$COMPONENT" ]]; then
+            echo "::error::The release branch needs modular docs and their build tools"
+            exit 1
+          fi
+          routes=$(jq -ce --arg version "$version" --arg component "$COMPONENT" '
+            .modules | map({key: .name, value: (if .name == $component then "?version=" + $version else "" end)})
             | from_entries' "$registry")
           python3 "$assembler" --source-root yt/docs --registry "$registry" \
-            --module chyt --output-root _docs-input --clean \
+            --module "$COMPONENT" --output-root _docs-input --clean \
             --public-version-preview --docs-revision "$revision" \
             --docs-revision-query '' --route-queries "$routes"
           mkdir -p inputs
@@ -68,7 +88,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --global "@diplodoc/cli@$CLI_VERSION"
+      - name: Install Diplodoc
+        # Transform 4.79 warns on legacy table alignment in Core. Keep strict builds
+        # on the CLI's original compatible version until the release branches migrate.
+        run: |
+          npm install --prefix "$RUNNER_TEMP/yfm" --no-audit --no-fund \
+            "@diplodoc/cli@$CLI_VERSION" "@diplodoc/transform@4.77.12"
+          echo "$RUNNER_TEMP/yfm/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Build HTML and Viewer files using the branch presets
         shell: bash
@@ -76,11 +102,15 @@ jobs:
           VERSION: ${{ steps.assemble.outputs.version }}
         run: |
           set -euo pipefail
-          yfm -i _docs-input/chyt -o build-output-html --strict
-          yfm -i _docs-input/chyt -o build-output-md --strict \
+          yfm -i "_docs-input/$COMPONENT" -o build-output-html --strict
+          yfm -i "_docs-input/$COMPONENT" -o build-output-md --strict \
             --output-format md --add-map-file --allow-custom-resources --no-search
-          jq -e '.modules | map(.name) == ["chyt"]' _docs-input/assembly-manifest.json
-          grep -Fq 'project-name: chyt' build-output-md/.yfm
+          jq -e --arg component "$COMPONENT" '
+            .modules | length == 1 and (.[0] |
+              .name == $component and .storage_prefix == $component and
+              .viewer_url == ("https://common-ytsaurus---" + $component + ".viewer.ydocs.io"))
+          ' _docs-input/assembly-manifest.json
+          grep -Eq "^[[:space:]]*project-name: $COMPONENT$" build-output-md/.yfm
           grep -Fq 'no-index: true' build-output-md/.yfm
           grep -Fq 'unrestrict-revision-access: true' build-output-md/.yfm
           for lang in ru en; do
@@ -111,6 +141,7 @@ jobs:
       actions: read
       contents: read
     env:
+      VIEWER: https://common-ytsaurus---${{ inputs.component }}.viewer.ydocs.io
       VERSION: ${{ needs.build.outputs.version }}
       REVISION: ${{ needs.build.outputs.revision }}
     steps:
@@ -124,12 +155,12 @@ jobs:
             exit 1
           }
 
-      - name: Upload the CHYT revision
+      - name: Upload the revision
         uses: diplodoc-platform/docs-upload-action@604c50518ab0e37c0c773ea6755db82326c3ab20 # v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cli-version: ${{ env.CLI_VERSION }}
-          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/chyt
+          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/${{ inputs.component }}
           storage-endpoint: ${{ vars.DIPLODOC_STORAGE_ENDPOINT }}
           storage-region: ${{ vars.DIPLODOC_STORAGE_REGION }}
           storage-access-key-id: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
@@ -142,7 +173,7 @@ jobs:
           revision: ${{ env.REVISION }}
           version: ${{ env.VERSION }}
           update-only-version: 'true'
-          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/chyt
+          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/${{ inputs.component }}
           storage-access-key-id: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
           storage-secret-access-key: ${{ secrets.DIPLODOC_SECRET_ACCESS_KEY }}
 
