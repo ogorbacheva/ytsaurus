@@ -232,7 +232,6 @@ navigation:
                 text: "Error codes"
                 url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/error-codes{{ docs-revision-query }}"
     rightItems:
-      - type: search
       - type: link
         text: "GitHub"
         url: "https://github.com/ytsaurus/ytsaurus"
