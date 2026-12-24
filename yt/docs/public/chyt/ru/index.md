@@ -4,4 +4,4 @@ CHYT позволяет выполнять ClickHouse-запросы к данн
 
 - [О CHYT](user-guide/explanation/about-chyt.md)
 - [Как выполнить первый запрос в CHYT](user-guide/how-to-guides/try-chyt.md)
-- [Установка CHYT](admin-guide/how-to-guides/install-chyt.md)
+- [Как установить CHYT в Kubernetes](admin-guide/how-to-guides/install-chyt.md)
