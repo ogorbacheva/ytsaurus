@@ -1,0 +1,775 @@
+common:
+  - from: /admin-guide/cluster-access-proxy/spyt
+    to: /admin-guide/deployment/tcp-proxy.md
+    type: redirect
+  - from: /admin-guide/cluster-access-proxy/spyt.md
+    to: /admin-guide/deployment/tcp-proxy.md
+    type: redirect
+  - from: /admin-guide/install-spyt
+    to: /admin-guide/deployment/install.md
+    type: redirect
+  - from: /admin-guide/install-spyt.md
+    to: /admin-guide/deployment/install.md
+    type: redirect
+  - from: /admin-guide/update/update-spyt
+    to: /admin-guide/update.md
+    type: redirect
+  - from: /admin-guide/update/update-spyt.md
+    to: /admin-guide/update.md
+    type: redirect
+  - from: /concepts/cluster-architecture
+    to: /concepts/cluster.md
+    type: redirect
+  - from: /concepts/cluster-architecture.md
+    to: /concepts/cluster.md
+    type: redirect
+  - from: /concepts/index
+    to: /getting-started/overview.md
+    type: redirect
+  - from: /concepts/index.md
+    to: /getting-started/overview.md
+    type: redirect
+  - from: /concepts/structured-streaming/exactly-once
+    to: /user-guide/streaming/exactly-once.md
+    type: redirect
+  - from: /concepts/structured-streaming/exactly-once.md
+    to: /user-guide/streaming/exactly-once.md
+    type: redirect
+  - from: /concepts/structured-streaming/index
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /concepts/structured-streaming/index.md
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /concepts/ytsaurus-shuffle-service
+    to: /user-guide/queries/shuffle.md
+    type: redirect
+  - from: /concepts/ytsaurus-shuffle-service.md
+    to: /user-guide/queries/shuffle.md
+    type: redirect
+  - from: /guides/development/index
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /guides/development/index.md
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /guides/development/java
+    to: /user-guide/development/java.md
+    type: redirect
+  - from: /guides/development/java.md
+    to: /user-guide/development/java.md
+    type: redirect
+  - from: /guides/development/jupyter
+    to: /user-guide/development/jupyter.md
+    type: redirect
+  - from: /guides/development/jupyter.md
+    to: /user-guide/development/jupyter.md
+    type: redirect
+  - from: /guides/development/python
+    to: /user-guide/development/python.md
+    type: redirect
+  - from: /guides/development/python.md
+    to: /user-guide/development/python.md
+    type: redirect
+  - from: /guides/development/scala
+    to: /user-guide/development/scala.md
+    type: redirect
+  - from: /guides/development/scala.md
+    to: /user-guide/development/scala.md
+    type: redirect
+  - from: /guides/diagnostics/best-practices
+    to: /user-guide/diagnostics/best-practices.md
+    type: redirect
+  - from: /guides/diagnostics/best-practices.md
+    to: /user-guide/diagnostics/best-practices.md
+    type: redirect
+  - from: /guides/diagnostics/direct-submit
+    to: /user-guide/diagnostics/direct-submit.md
+    type: redirect
+  - from: /guides/diagnostics/direct-submit.md
+    to: /user-guide/diagnostics/direct-submit.md
+    type: redirect
+  - from: /guides/diagnostics/history-server/direct-submit
+    to: /user-guide/observability/history-server-direct.md
+    type: redirect
+  - from: /guides/diagnostics/history-server/direct-submit.md
+    to: /user-guide/observability/history-server-direct.md
+    type: redirect
+  - from: /guides/diagnostics/logs
+    to: /user-guide/observability/logs.md
+    type: redirect
+  - from: /guides/diagnostics/logs.md
+    to: /user-guide/observability/logs.md
+    type: redirect
+  - from: /guides/diagnostics/spark-ui
+    to: /admin-guide/deployment/task-proxy.md
+    type: redirect
+  - from: /guides/diagnostics/spark-ui.md
+    to: /admin-guide/deployment/task-proxy.md
+    type: redirect
+  - from: /guides/diagnostics/standalone-problems
+    to: /user-guide/diagnostics/standalone-problems.md
+    type: redirect
+  - from: /guides/diagnostics/standalone-problems.md
+    to: /user-guide/diagnostics/standalone-problems.md
+    type: redirect
+  - from: /guides/installation/external-access
+    to: /admin-guide/deployment/tcp-proxy.md
+    type: redirect
+  - from: /guides/installation/external-access.md
+    to: /admin-guide/deployment/tcp-proxy.md
+    type: redirect
+  - from: /guides/installation/install-spyt
+    to: /admin-guide/deployment/install.md
+    type: redirect
+  - from: /guides/installation/install-spyt.md
+    to: /admin-guide/deployment/install.md
+    type: redirect
+  - from: /guides/installation/offline-image
+    to: /admin-guide/deployment/offline-image.md
+    type: redirect
+  - from: /guides/installation/offline-image.md
+    to: /admin-guide/deployment/offline-image.md
+    type: redirect
+  - from: /guides/integrations/connect
+    to: /user-guide/integrations/connect.md
+    type: redirect
+  - from: /guides/integrations/connect.md
+    to: /user-guide/integrations/connect.md
+    type: redirect
+  - from: /guides/integrations/import-data
+    to: /user-guide/integrations/import-data.md
+    type: redirect
+  - from: /guides/integrations/import-data.md
+    to: /user-guide/integrations/import-data.md
+    type: redirect
+  - from: /guides/integrations/livy
+    to: /user-guide/integrations/livy.md
+    type: redirect
+  - from: /guides/integrations/livy.md
+    to: /user-guide/integrations/livy.md
+    type: redirect
+  - from: /guides/management/configure-cluster
+    to: /user-guide/standalone/configure.md
+    type: redirect
+  - from: /guides/management/configure-cluster.md
+    to: /user-guide/standalone/configure.md
+    type: redirect
+  - from: /guides/management/dynamic-allocation
+    to: /user-guide/direct-submit/dynamic-allocation.md
+    type: redirect
+  - from: /guides/management/dynamic-allocation.md
+    to: /user-guide/direct-submit/dynamic-allocation.md
+    type: redirect
+  - from: /guides/management/start-cluster
+    to: /user-guide/standalone/start.md
+    type: redirect
+  - from: /guides/management/start-cluster.md
+    to: /user-guide/standalone/start.md
+    type: redirect
+  - from: /guides/management/update-spyt
+    to: /admin-guide/update.md
+    type: redirect
+  - from: /guides/management/update-spyt.md
+    to: /admin-guide/update.md
+    type: redirect
+  - from: /guides/management/versions
+    to: /user-guide/standalone/versions.md
+    type: redirect
+  - from: /guides/management/versions.md
+    to: /user-guide/standalone/versions.md
+    type: redirect
+  - from: /guides/queries/gpu
+    to: /user-guide/queries/gpu.md
+    type: redirect
+  - from: /guides/queries/gpu.md
+    to: /user-guide/queries/gpu.md
+    type: redirect
+  - from: /guides/queries/read-transaction
+    to: /user-guide/queries/read-transaction.md
+    type: redirect
+  - from: /guides/queries/read-transaction.md
+    to: /user-guide/queries/read-transaction.md
+    type: redirect
+  - from: /guides/queries/shuffle
+    to: /user-guide/queries/shuffle.md
+    type: redirect
+  - from: /guides/queries/shuffle.md
+    to: /user-guide/queries/shuffle.md
+    type: redirect
+  - from: /guides/queries/spark-sql
+    to: /user-guide/queries/spark-sql.md
+    type: redirect
+  - from: /guides/queries/spark-sql.md
+    to: /user-guide/queries/spark-sql.md
+    type: redirect
+  - from: /guides/streaming/idempotent-receiver
+    to: /user-guide/streaming/idempotent-receiver.md
+    type: redirect
+  - from: /guides/streaming/idempotent-receiver.md
+    to: /user-guide/streaming/idempotent-receiver.md
+    type: redirect
+  - from: /guides/streaming/index
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /guides/streaming/index.md
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /guides/streaming/transactional-mode
+    to: /user-guide/streaming/transactional-mode.md
+    type: redirect
+  - from: /guides/streaming/transactional-mode.md
+    to: /user-guide/streaming/transactional-mode.md
+    type: redirect
+  - from: /how-to-guides/cluster/configure
+    to: /user-guide/standalone/configure.md
+    type: redirect
+  - from: /how-to-guides/cluster/configure-logs
+    to: /user-guide/observability/logs.md
+    type: redirect
+  - from: /how-to-guides/cluster/configure-logs.md
+    to: /user-guide/observability/logs.md
+    type: redirect
+  - from: /how-to-guides/cluster/configure.md
+    to: /user-guide/standalone/configure.md
+    type: redirect
+  - from: /how-to-guides/cluster/index
+    to: /user-guide/standalone/start.md
+    type: redirect
+  - from: /how-to-guides/cluster/index.md
+    to: /user-guide/standalone/start.md
+    type: redirect
+  - from: /how-to-guides/cluster/open-spark-ui
+    to: /admin-guide/deployment/task-proxy.md
+    type: redirect
+  - from: /how-to-guides/cluster/open-spark-ui.md
+    to: /admin-guide/deployment/task-proxy.md
+    type: redirect
+  - from: /how-to-guides/cluster/start
+    to: /user-guide/standalone/start.md
+    type: redirect
+  - from: /how-to-guides/cluster/start.md
+    to: /user-guide/standalone/start.md
+    type: redirect
+  - from: /how-to-guides/cluster/troubleshoot-start
+    to: /user-guide/diagnostics/standalone-problems.md
+    type: redirect
+  - from: /how-to-guides/cluster/troubleshoot-start.md
+    to: /user-guide/diagnostics/standalone-problems.md
+    type: redirect
+  - from: /how-to-guides/deployment/build-offline-image
+    to: /admin-guide/deployment/offline-image.md
+    type: redirect
+  - from: /how-to-guides/deployment/build-offline-image.md
+    to: /admin-guide/deployment/offline-image.md
+    type: redirect
+  - from: /how-to-guides/deployment/configure-tcp-proxy
+    to: /admin-guide/deployment/tcp-proxy.md
+    type: redirect
+  - from: /how-to-guides/deployment/configure-tcp-proxy.md
+    to: /admin-guide/deployment/tcp-proxy.md
+    type: redirect
+  - from: /how-to-guides/deployment/index
+    to: /admin-guide/deployment/install.md
+    type: redirect
+  - from: /how-to-guides/deployment/index.md
+    to: /admin-guide/deployment/install.md
+    type: redirect
+  - from: /how-to-guides/deployment/install-spyt
+    to: /admin-guide/deployment/install.md
+    type: redirect
+  - from: /how-to-guides/deployment/install-spyt.md
+    to: /admin-guide/deployment/install.md
+    type: redirect
+  - from: /how-to-guides/deployment/update-spyt
+    to: /admin-guide/update.md
+    type: redirect
+  - from: /how-to-guides/deployment/update-spyt.md
+    to: /admin-guide/update.md
+    type: redirect
+  - from: /how-to-guides/development/index
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /how-to-guides/development/index.md
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /how-to-guides/development/java
+    to: /user-guide/development/java.md
+    type: redirect
+  - from: /how-to-guides/development/java.md
+    to: /user-guide/development/java.md
+    type: redirect
+  - from: /how-to-guides/development/jupyter
+    to: /user-guide/development/jupyter.md
+    type: redirect
+  - from: /how-to-guides/development/jupyter.md
+    to: /user-guide/development/jupyter.md
+    type: redirect
+  - from: /how-to-guides/development/python
+    to: /user-guide/development/python.md
+    type: redirect
+  - from: /how-to-guides/development/python.md
+    to: /user-guide/development/python.md
+    type: redirect
+  - from: /how-to-guides/development/scala
+    to: /user-guide/development/scala.md
+    type: redirect
+  - from: /how-to-guides/development/scala.md
+    to: /user-guide/development/scala.md
+    type: redirect
+  - from: /how-to-guides/direct-submit/diagnose
+    to: /user-guide/diagnostics/direct-submit.md
+    type: redirect
+  - from: /how-to-guides/direct-submit/diagnose.md
+    to: /user-guide/diagnostics/direct-submit.md
+    type: redirect
+  - from: /how-to-guides/direct-submit/dynamic-allocation
+    to: /user-guide/direct-submit/dynamic-allocation.md
+    type: redirect
+  - from: /how-to-guides/direct-submit/dynamic-allocation.md
+    to: /user-guide/direct-submit/dynamic-allocation.md
+    type: redirect
+  - from: /how-to-guides/direct-submit/history-server
+    to: /user-guide/observability/history-server-direct.md
+    type: redirect
+  - from: /how-to-guides/direct-submit/history-server.md
+    to: /user-guide/observability/history-server-direct.md
+    type: redirect
+  - from: /how-to-guides/direct-submit/index
+    to: /concepts/direct-submit.md
+    type: redirect
+  - from: /how-to-guides/direct-submit/index.md
+    to: /concepts/direct-submit.md
+    type: redirect
+  - from: /how-to-guides/import-data
+    to: /user-guide/integrations/import-data.md
+    type: redirect
+  - from: /how-to-guides/import-data.md
+    to: /user-guide/integrations/import-data.md
+    type: redirect
+  - from: /how-to-guides/index
+    to: /getting-started/launch.md
+    type: redirect
+  - from: /how-to-guides/index.md
+    to: /getting-started/launch.md
+    type: redirect
+  - from: /how-to-guides/optimize-jobs
+    to: /user-guide/diagnostics/best-practices.md
+    type: redirect
+  - from: /how-to-guides/optimize-jobs.md
+    to: /user-guide/diagnostics/best-practices.md
+    type: redirect
+  - from: /how-to-guides/read-write-in-transaction
+    to: /user-guide/queries/read-transaction.md
+    type: redirect
+  - from: /how-to-guides/read-write-in-transaction.md
+    to: /user-guide/queries/read-transaction.md
+    type: redirect
+  - from: /how-to-guides/run-spark-jobs
+    to: /getting-started/launch.md
+    type: redirect
+  - from: /how-to-guides/run-spark-jobs.md
+    to: /getting-started/launch.md
+    type: redirect
+  - from: /how-to-guides/structured-streaming/idempotent-receiver
+    to: /user-guide/streaming/idempotent-receiver.md
+    type: redirect
+  - from: /how-to-guides/structured-streaming/idempotent-receiver.md
+    to: /user-guide/streaming/idempotent-receiver.md
+    type: redirect
+  - from: /how-to-guides/structured-streaming/index
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /how-to-guides/structured-streaming/index.md
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /how-to-guides/structured-streaming/transactional-mode
+    to: /user-guide/streaming/transactional-mode.md
+    type: redirect
+  - from: /how-to-guides/structured-streaming/transactional-mode.md
+    to: /user-guide/streaming/transactional-mode.md
+    type: redirect
+  - from: /how-to-guides/use-gpu
+    to: /user-guide/queries/gpu.md
+    type: redirect
+  - from: /how-to-guides/use-gpu.md
+    to: /user-guide/queries/gpu.md
+    type: redirect
+  - from: /how-to-guides/use-spyt-connect
+    to: /user-guide/integrations/connect.md
+    type: redirect
+  - from: /how-to-guides/use-spyt-connect.md
+    to: /user-guide/integrations/connect.md
+    type: redirect
+  - from: /reference/api/index
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /reference/api/index.md
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /reference/glossary
+    to: /getting-started/glossary.md
+    type: redirect
+  - from: /reference/glossary.md
+    to: /getting-started/glossary.md
+    type: redirect
+  - from: /reference/livy
+    to: /user-guide/integrations/livy.md
+    type: redirect
+  - from: /reference/livy.md
+    to: /user-guide/integrations/livy.md
+    type: redirect
+  - from: /reference/spark-sql
+    to: /user-guide/queries/spark-sql.md
+    type: redirect
+  - from: /reference/spark-sql.md
+    to: /user-guide/queries/spark-sql.md
+    type: redirect
+  - from: /reference/types-and-options/index
+    to: /reference/index.md
+    type: redirect
+  - from: /reference/types-and-options/index.md
+    to: /reference/index.md
+    type: redirect
+  - from: /reference/versioning
+    to: /user-guide/standalone/versions.md
+    type: redirect
+  - from: /reference/versioning.md
+    to: /user-guide/standalone/versions.md
+    type: redirect
+  - from: /spyt/API/index
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /spyt/API/index.md
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /spyt/cluster/index
+    to: /concepts/cluster.md
+    type: redirect
+  - from: /spyt/cluster/index.md
+    to: /concepts/cluster.md
+    type: redirect
+  - from: /spyt/direct-submit/index
+    to: /concepts/direct-submit.md
+    type: redirect
+  - from: /spyt/direct-submit/index.md
+    to: /concepts/direct-submit.md
+    type: redirect
+  - from: /spyt/index
+    to: /getting-started/overview.md
+    type: redirect
+  - from: /spyt/index.md
+    to: /getting-started/overview.md
+    type: redirect
+  - from: /spyt/structured-streaming/exactly-once/index
+    to: /user-guide/streaming/exactly-once.md
+    type: redirect
+  - from: /spyt/structured-streaming/exactly-once/index.md
+    to: /user-guide/streaming/exactly-once.md
+    type: redirect
+  - from: /spyt/structured-streaming/index
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /spyt/structured-streaming/index.md
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /spyt/thesaurus/index
+    to: /reference/index.md
+    type: redirect
+  - from: /spyt/thesaurus/index.md
+    to: /reference/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/index
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/index.md
+    to: /user-guide/development/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/spyt-java
+    to: /user-guide/development/java.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/spyt-java.md
+    to: /user-guide/development/java.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/spyt-jupyter
+    to: /user-guide/development/jupyter.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/spyt-jupyter.md
+    to: /user-guide/development/jupyter.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/spyt-python
+    to: /user-guide/development/python.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/spyt-python.md
+    to: /user-guide/development/python.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/spyt-scala
+    to: /user-guide/development/scala.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/API/spyt-scala.md
+    to: /user-guide/development/scala.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/best-practices
+    to: /user-guide/diagnostics/best-practices.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/best-practices.md
+    to: /user-guide/diagnostics/best-practices.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/cluster-desc
+    to: /concepts/cluster.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/cluster-desc.md
+    to: /concepts/cluster.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/cluster-start
+    to: /user-guide/standalone/start.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/cluster-start.md
+    to: /user-guide/standalone/start.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/configuration
+    to: /user-guide/standalone/configure.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/configuration.md
+    to: /user-guide/standalone/configure.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/index
+    to: /concepts/cluster.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/index.md
+    to: /concepts/cluster.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/livy
+    to: /user-guide/integrations/livy.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/livy.md
+    to: /user-guide/integrations/livy.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/connect
+    to: /user-guide/integrations/connect.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/connect.md
+    to: /user-guide/integrations/connect.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/desc
+    to: /concepts/direct-submit.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/desc.md
+    to: /concepts/direct-submit.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/diagnostics
+    to: /user-guide/diagnostics/direct-submit.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/diagnostics.md
+    to: /user-guide/diagnostics/direct-submit.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/dyn-allocation
+    to: /user-guide/direct-submit/dynamic-allocation.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/dyn-allocation.md
+    to: /user-guide/direct-submit/dynamic-allocation.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/index
+    to: /concepts/direct-submit.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/index.md
+    to: /concepts/direct-submit.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/shs
+    to: /user-guide/observability/history-server-direct.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/direct-submit/shs.md
+    to: /user-guide/observability/history-server-direct.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/glossary
+    to: /getting-started/glossary.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/glossary.md
+    to: /getting-started/glossary.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/index
+    to: /getting-started/overview.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/index.md
+    to: /getting-started/overview.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/launch
+    to: /getting-started/launch.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/launch.md
+    to: /getting-started/launch.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/logs
+    to: /user-guide/observability/logs.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/logs.md
+    to: /user-guide/observability/logs.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/offline-image
+    to: /admin-guide/deployment/offline-image.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/offline-image.md
+    to: /admin-guide/deployment/offline-image.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/overview
+    to: /getting-started/overview.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/overview.md
+    to: /getting-started/overview.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/problems
+    to: /user-guide/diagnostics/standalone-problems.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/problems.md
+    to: /user-guide/diagnostics/standalone-problems.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/read-transaction
+    to: /user-guide/queries/read-transaction.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/read-transaction.md
+    to: /user-guide/queries/read-transaction.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/shuffle
+    to: /user-guide/queries/shuffle.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/shuffle.md
+    to: /user-guide/queries/shuffle.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/spark-sql
+    to: /user-guide/queries/spark-sql.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/spark-sql.md
+    to: /user-guide/queries/spark-sql.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/spark-ui
+    to: /admin-guide/deployment/task-proxy.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/spark-ui.md
+    to: /admin-guide/deployment/task-proxy.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming.md
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming/exactly-once/idempotent-receiver
+    to: /user-guide/streaming/idempotent-receiver.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming/exactly-once/idempotent-receiver.md
+    to: /user-guide/streaming/idempotent-receiver.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming/exactly-once/index
+    to: /user-guide/streaming/exactly-once.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming/exactly-once/index.md
+    to: /user-guide/streaming/exactly-once.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming/exactly-once/transactional-mode
+    to: /user-guide/streaming/transactional-mode.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming/exactly-once/transactional-mode.md
+    to: /user-guide/streaming/transactional-mode.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming/index
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/structured-streaming/index.md
+    to: /user-guide/streaming/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/configuration
+    to: /reference/configuration.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/configuration.md
+    to: /reference/configuration.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/data-types
+    to: /reference/data-types.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/data-types.md
+    to: /reference/data-types.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/gpu-usage
+    to: /user-guide/queries/gpu.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/gpu-usage.md
+    to: /user-guide/queries/gpu.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/index
+    to: /reference/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/index.md
+    to: /reference/index.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/read-options
+    to: /reference/read-options.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/read-options.md
+    to: /reference/read-options.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/streaming-options
+    to: /reference/streaming-options.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/streaming-options.md
+    to: /reference/streaming-options.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/write-options
+    to: /reference/write-options.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/thesaurus/write-options.md
+    to: /reference/write-options.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/version
+    to: /user-guide/standalone/versions.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/version.md
+    to: /user-guide/standalone/versions.md
+    type: redirect
+  - from: /user-guide/import
+    to: /user-guide/integrations/import-data.md
+    type: redirect
+  - from: /user-guide/import.md
+    to: /user-guide/integrations/import-data.md
+    type: redirect
+  - from: /user-guide/management/versions
+    to: /user-guide/standalone/versions.md
+    type: redirect
+  - from: /user-guide/management/versions.md
+    to: /user-guide/standalone/versions.md
+    type: redirect
+  - from: /user-guide/management/dynamic-allocation
+    to: /user-guide/direct-submit/dynamic-allocation.md
+    type: redirect
+  - from: /user-guide/management/dynamic-allocation.md
+    to: /user-guide/direct-submit/dynamic-allocation.md
+    type: redirect
+  - from: /concepts/exactly-once
+    to: /user-guide/streaming/exactly-once.md
+    type: redirect
+  - from: /concepts/exactly-once.md
+    to: /user-guide/streaming/exactly-once.md
+    type: redirect
+  - from: /user-guide/preparation/spark-ui
+    to: /admin-guide/deployment/task-proxy.md
+    type: redirect
+  - from: /user-guide/preparation/spark-ui.md
+    to: /admin-guide/deployment/task-proxy.md
+    type: redirect
+  - from: /concepts/history-server
+    to: /user-guide/observability/history-server.md
+    type: redirect
+  - from: /concepts/history-server.md
+    to: /user-guide/observability/history-server.md
+    type: redirect
+  - from: /guides/diagnostics/history-server/standalone
+    to: /user-guide/observability/history-server.md
+    type: redirect
+  - from: /guides/diagnostics/history-server/standalone.md
+    to: /user-guide/observability/history-server.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/shs
+    to: /user-guide/observability/history-server.md
+    type: redirect
+  - from: /user-guide/data-processing/spyt/cluster/shs.md
+    to: /user-guide/observability/history-server.md
+    type: redirect

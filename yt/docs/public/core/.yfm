@@ -1,0 +1,64 @@
+allowHTML: true
+apply-presets: true
+varsPreset: public
+langs:
+- ru
+- en
+resources:
+  csp:
+  - script-src-elem:
+    - '''self'''
+    - '''unsafe-inline'''
+    - https://mc.yandex.ru
+    - https://surveys.yandex.ru
+  - connect-src:
+    - https://*.algolia.net
+    - https://*.algolianet.com
+    - https://surveys.yandex.ru
+  - frame-src:
+    - '''self'''
+    - https://yandex.ru
+  - img-src:
+    - https://storage.yandexcloud.net
+  style:
+  - _assets/style/feedback-position.css
+  - _assets/style/core-toc.css
+breaks: false
+search-by-toc: true
+search:
+  projectTitle: YTsaurus Core
+  project-search-list: !include search-projects.yaml
+docs-viewer:
+  project-name: yt-new-docs-core
+  show-revision: true
+  langs:
+  - ru
+  - en
+  themes:
+  - light
+  - dark
+  github-url-prefix: https://github.com/ytsaurus/ytsaurus/tree/main/yt/docs/public/core
+  index-page:
+    hidden: true
+    title: YTsaurus Core
+    description: Core YTsaurus platform documentation
+  metrika: 96741000
+  favicon-src: https://ytsaurus.tech/favicon/favicon.svg
+  gtm:
+    id: GTM-W2MMVTR
+  logo-options:
+    src-preview:
+      ru: https://ytsaurus.tech/assets/ru/docs/sharing.png
+      default: https://ytsaurus.tech/assets/en/docs/sharing.png
+vcs:
+  remoteBase: https://github.com/ytsaurus/ytsaurus/tree/main/yt/docs/public/core
+  enabled: true
+translate:
+  temperature: 1
+allowCustomResources: true
+buildManifest: true
+yafeedback:
+  ownerId:
+    ru: 47e5fcf7-a17e-46df-bc61-2d70740fccb0
+    en: 47e5fcf7-a17e-46df-bc61-2d70740fccb0
+  hideHeader: true

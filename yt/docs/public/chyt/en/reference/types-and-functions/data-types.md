@@ -1,0 +1,1 @@
+{% include [Data types](../../common/_includes/reference/types-and-functions/data-types.md) %}

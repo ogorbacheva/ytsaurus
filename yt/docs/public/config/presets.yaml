@@ -1,0 +1,60 @@
+default:
+  yt-version: "25.4"
+  yt-server-version: "25.4.0"
+  k8s-operator-version: 0.31.0
+  chyt-version: "2.18"
+  chyt-release-version: "2.18.6"
+  spyt-version: "2.11"
+  spyt-release-version: "2.11.0"
+  flyt-connector-version: "1.10"
+  flyt-connector-release-version: "1.10.0"
+  flyt-yson-version: "1.1.0"
+  flink-version: 1.20.X
+  strawberry-version: 0.0.17
+  qt-version: 0.1.2
+  yt-stable-branch: "25.4"
+  python-sdk-version: 0.13.48
+  java-sdk-version: 1.2.14
+  python-yson-version: 0.4.10
+  cert-manager-version: v1.17.1
+  cron-version: 0.0.4
+  odin-version: 0.0.9
+  tutorial-version: 0.0.4
+  sidecars-version: 0.0.1
+  ytmsvc-version: 0.0.2
+  excel-version: 0.0.1
+  monitoring-version: 0.0.1
+  clickhouse: ClickHouse
+  clickHouse: ClickHouse
+
+public:
+  audience: public
+  product-name: YTsaurus
+  example_cluster: cluster_name
+  docs_root: https://ytsaurus.tech/docs
+  landing-docs-root: https://ytsaurus.tech/docs
+  core-docs-root: https://ytsaurus.tech/docs/core
+  spyt-docs-root: https://ytsaurus.tech/docs/spyt
+  chyt-docs-root: https://ytsaurus.tech/docs/chyt
+  yql-docs-root: https://ytsaurus.tech/docs/yql
+  flow-docs-root: https://ytsaurus.tech/docs/flow
+  flyt-docs-root: https://ytsaurus.tech/docs/flyt
+  docs-revision-query: ""
+  navigation-landing-root: https://ytsaurus.tech/docs
+  navigation-core-root: https://ytsaurus.tech/docs/core
+  navigation-spyt-root: https://ytsaurus.tech/docs/spyt
+  navigation-chyt-root: https://ytsaurus.tech/docs/chyt
+  navigation-yql-root: https://ytsaurus.tech/docs/yql
+  navigation-flow-root: https://ytsaurus.tech/docs/flow
+  navigation-flyt-root: https://ytsaurus.tech/docs/flyt
+  yql:
+    udf-cpp-dir: https://github.com/ytsaurus/ytsaurus/tree/main/yql/essentials/udfs
+    sandbox-prx: <sandbox-proxy>
+    udf-ivaluebuilder-example-link: https://github.com/ytsaurus/ytsaurus/tree/main/yql/essentials/udfs/examples/structs
+    udf-ivaluebuilder-example: yql/essentials/udfs/examples/structs
+    pages:
+      syntax:
+        pragma:
+          package: '"project.package", "/path/to/package"'
+          package-var: '"project.package", "{$_path}/to/package"'
+          error-code-list: https://github.com/ytsaurus/ytsaurus/blob/main/yql/essentials/core/issue/protos/issue_id.proto

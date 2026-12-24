@@ -1,0 +1,365 @@
+title: SPYT
+href: index.md
+# BEGIN GENERATED GLOBAL NAVIGATION
+navigation:
+  logo:
+    url: "{{ navigation-landing-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+    urlTitle: "Перейти на главную документации"
+    dark:
+      icon: "_assets/navigation/logo-dark.svg"
+    light:
+      icon: "_assets/navigation/logo-light.svg"
+  header:
+    leftItems:
+      - type: dropdown
+        text: "SPYT"
+        data-yt-module: "spyt"
+        items:
+          - type: link
+            text: "Core"
+            url: "{{ navigation-core-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Хранение и MapReduce"
+          - type: link
+            text: "YQL"
+            url: "{{ navigation-yql-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Язык запросов"
+          - type: link
+            text: "SPYT"
+            url: "{{ navigation-spyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Apache Spark"
+            aria-current: "true"
+          - type: link
+            text: "CHYT"
+            url: "{{ navigation-chyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "ClickHouse"
+          - type: link
+            text: "Flow"
+            url: "{{ navigation-flow-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Потоковые пайплайны"
+          - type: link
+            text: "FLYT"
+            url: "{{ navigation-flyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Apache Flink"
+      - type: dropdown
+        text: "Администрирование"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "Кластер YTsaurus"
+                items:
+                  - type: link
+                    text: "Компоненты кластера"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/components{{ docs-revision-query }}"
+                  - type: link
+                    text: "Подготовка спецификации"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/specification/prepare-spec{{ docs-revision-query }}"
+                  - type: link
+                    text: "Установка YTsaurus"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/install-ytsaurus{{ docs-revision-query }}"
+                  - type: link
+                    text: "Обновление YTsaurus"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/update/update-ytsaurus{{ docs-revision-query }}"
+                  - type: link
+                    text: "Внешний доступ"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster-access-proxy/overview{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Эксплуатация"
+                items:
+                  - type: link
+                    text: "Эксплуатация кластера"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster-operations{{ docs-revision-query }}"
+                  - type: link
+                    text: "Управление нодами"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/resources/node-maintenance{{ docs-revision-query }}"
+                  - type: link
+                    text: "Настройка деревьев пулов"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/resources/pool-settings{{ docs-revision-query }}"
+                  - type: link
+                    text: "Мониторинг кластера"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/monitoring/monitoring{{ docs-revision-query }}"
+                  - type: link
+                    text: "Резервная копия таблицы"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/tutorials/dynamic-tables/backup-table{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "Команды yt admin"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/cli-admin{{ docs-revision-query }}"
+              - type: link
+                text: "Диагностика проблем"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/problems{{ docs-revision-query }}"
+              - type: link
+                text: "Совместимость версий"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/compatibility{{ docs-revision-query }}"
+      - type: dropdown
+        text: "Данные и операции"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "Хранение и форматы"
+                items:
+                  - type: link
+                    text: "Кипарис"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/storage/cypress{{ docs-revision-query }}"
+                  - type: link
+                    text: "Статические таблицы"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/storage/static-tables{{ docs-revision-query }}"
+                  - type: link
+                    text: "Схема таблицы"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/static-schema{{ docs-revision-query }}"
+                  - type: link
+                    text: "Типы данных"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/data-types{{ docs-revision-query }}"
+                  - type: link
+                    text: "YSON"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/yson{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Динамические таблицы"
+                items:
+                  - type: link
+                    text: "Обзор"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/overview{{ docs-revision-query }}"
+                  - type: link
+                    text: "Сортированные таблицы"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/sorted-dynamic-tables{{ docs-revision-query }}"
+                  - type: link
+                    text: "Транзакции"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/transactions{{ docs-revision-query }}"
+                  - type: link
+                    text: "Очереди и Queue API"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/dynamic-tables/queues{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Операции"
+                items:
+                  - type: link
+                    text: "Типы операций"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/overview{{ docs-revision-query }}"
+                  - type: link
+                    text: "Настройки операций"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/operations-options{{ docs-revision-query }}"
+                  - type: link
+                    text: "Операция Vanilla"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/vanilla{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "Планировщик и пулы"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/data-processing/scheduler/scheduler-and-pools{{ docs-revision-query }}"
+              - type: link
+                text: "Аккаунты и квоты"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/accounts{{ docs-revision-query }}"
+              - type: link
+                text: "Аутентификация"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/auth{{ docs-revision-query }}"
+      - type: dropdown
+        text: "API и SDK"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "API платформы"
+                items:
+                  - type: link
+                    text: "Команды API"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/commands{{ docs-revision-query }}"
+                  - type: link
+                    text: "Параметры запросов"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/query-parameters{{ docs-revision-query }}"
+                  - type: link
+                    text: "HTTP-прокси"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/http-reference{{ docs-revision-query }}"
+                  - type: link
+                    text: "gRPC-прокси"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/grpc{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "SDK и клиенты Core"
+                items:
+                  - type: link
+                    text: "Python"
+                    url: "https://pydoc.ytsaurus.tech"
+                  - type: link
+                    text: "C++"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/cpp-api{{ docs-revision-query }}"
+                  - type: link
+                    text: "Java · Примеры"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/api/java/examples{{ docs-revision-query }}"
+                  - type: link
+                    text: "Go"
+                    url: "https://pkg.go.dev/go.ytsaurus.tech/yt/go"
+                  - type: link
+                    text: "JavaScript Wrapper"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/api/js-wrapper{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "По модулям"
+                items:
+                  - type: link
+                    text: "CHYT · Python API"
+                    url: "{{ navigation-chyt-root }}{{ navigation-language-path }}/reference/queries/execute{{ docs-revision-query }}#python"
+                  - type: link
+                    text: "Flow · Python SDK"
+                    url: "{{ navigation-flow-root }}{{ navigation-language-path }}/python/getting-started{{ docs-revision-query }}"
+                  - type: link
+                    text: "SPYT · Python"
+                    url: "{{ navigation-spyt-root }}{{ navigation-language-path }}/user-guide/development/python{{ docs-revision-query }}"
+                  - type: link
+                    text: "FLYT · Flink Connector"
+                    url: "{{ navigation-flyt-root }}{{ navigation-language-path }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "Команды CLI"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/cli/commands{{ docs-revision-query }}"
+              - type: link
+                text: "Коды ошибок"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/error-codes{{ docs-revision-query }}"
+    rightItems:
+      - type: search
+      - type: link
+        text: "GitHub"
+        url: "https://github.com/ytsaurus/ytsaurus"
+        icon: "_assets/navigation/github.svg"
+        target: "_blank"
+      - type: link
+        text: "Чат YTsaurus в Telegram"
+        url: "https://t.me/ytsaurus_ru"
+        target: "_blank"
+      - type: controls
+# END GENERATED GLOBAL NAVIGATION
+items:
+  - name: "Начало работы"
+    labeled: true
+    items:
+      - name: "Что такое SPYT"
+        href: getting-started/overview.md
+      - name: "Подготовка клиента и первый запуск"
+        href: getting-started/launch.md
+      - name: "Термины Spark и SPYT"
+        href: getting-started/glossary.md
+  - name: "История изменений SPYT"
+    href: "{{ core-docs-root }}/{{ lang }}/reference/releases{{ docs-revision-query }}#spyt-releases"
+  - name: "Концепции"
+    labeled: true
+    items:
+      - name: "Spark-приложение и standalone-кластер"
+        href: concepts/cluster.md
+      - name: "Как устроен прямой запуск"
+        href: concepts/direct-submit.md
+  - name: "Руководство пользователя"
+    labeled: true
+    items:
+      - name: "Standalone-кластер"
+        items:
+          - name: "Настройка standalone-кластера"
+            href: user-guide/standalone/configure.md
+          - name: "Запуск и обновление standalone-кластера"
+            href: user-guide/standalone/start.md
+          - name: "Версии клиента и кластера"
+            href: user-guide/standalone/versions.md
+      - name: "Прямой запуск"
+        items:
+          - name: "Динамическая аллокация ресурсов"
+            href: user-guide/direct-submit/dynamic-allocation.md
+      - name: "Разработка приложений"
+        items:
+          - name: "Разработка приложений: выбор языка и среды"
+            href: user-guide/development/index.md
+          - name: "Приложения на Python"
+            href: user-guide/development/python.md
+          - name: "Приложения на Scala"
+            href: user-guide/development/scala.md
+          - name: "Приложения на Java"
+            href: user-guide/development/java.md
+          - name: "Работа в Jupyter"
+            href: user-guide/development/jupyter.md
+      - name: "Подключение и интеграции"
+        items:
+          - name: "Подключение через SPYT Connect"
+            href: user-guide/integrations/connect.md
+          - name: "Подключение через Livy"
+            href: user-guide/integrations/livy.md
+          - name: "Импорт из Hive, S3, MongoDB и других систем"
+            href: user-guide/integrations/import-data.md
+      - name: "Потоковая обработка"
+        items:
+          - name: "Structured Streaming в SPYT"
+            href: user-guide/streaming/index.md
+          - name: "Гарантия exactly-once и выбор механизма"
+            href: user-guide/streaming/exactly-once.md
+          - name: "Транзакционный режим стриминга"
+            href: user-guide/streaming/transactional-mode.md
+          - name: "Идемпотентный приёмник"
+            href: user-guide/streaming/idempotent-receiver.md
+      - name: "Расчёты и работа с данными"
+        items:
+          - name: "Работа с данными через Spark SQL"
+            href: user-guide/queries/spark-sql.md
+          - name: "Чтение и запись под транзакцией"
+            href: user-guide/queries/read-transaction.md
+          - name: "Использование Shuffle-сервиса YTsaurus"
+            href: user-guide/queries/shuffle.md
+          - name: "Вычисления на GPU"
+            href: user-guide/queries/gpu.md
+      - name: "Наблюдение за работой"
+        items:
+          - name: "History Server: standalone и отдельный запуск"
+            href: user-guide/observability/history-server.md
+          - name: "Логи и Event log"
+            href: user-guide/observability/logs.md
+          - name: "Отдельный History Server для прямого запуска"
+            href: user-guide/observability/history-server-direct.md
+      - name: "Диагностика и оптимизация"
+        items:
+          - name: "Диагностика прямого запуска"
+            href: user-guide/diagnostics/direct-submit.md
+          - name: "Решение проблем standalone-кластера"
+            href: user-guide/diagnostics/standalone-problems.md
+          - name: "Рекомендации по производительности"
+            href: user-guide/diagnostics/best-practices.md
+  - name: "Руководство администратора"
+    labeled: true
+    items:
+      - name: "Развёртывание"
+        items:
+          - name: "Подготовка offline Docker-образа"
+            href: admin-guide/deployment/offline-image.md
+          - name: "Установка SPYT на кластер YTsaurus"
+            href: admin-guide/deployment/install.md
+          - name: "Настройка task proxy для SPYT"
+            href: admin-guide/deployment/task-proxy.md
+          - name: "Внешний доступ к SPYT через TCP proxy"
+            href: admin-guide/deployment/tcp-proxy.md
+      - name: "Обновление SPYT через оператор Kubernetes"
+        href: admin-guide/update.md
+  - name: "Справочники"
+    labeled: true
+    items:
+      - name: "Обзор справочников"
+        href: reference/index.md
+      - name: "Типы данных"
+        href: reference/data-types.md
+      - name: "Параметры конфигурации"
+        href: reference/configuration.md
+      - name: "Опции чтения"
+        href: reference/read-options.md
+      - name: "Опции записи"
+        href: reference/write-options.md
+      - name: "Опции потоковой обработки"
+        href: reference/streaming-options.md

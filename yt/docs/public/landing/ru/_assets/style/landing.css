@@ -1,0 +1,393 @@
+/* Shared by the Russian and English Page Constructor landings. */
+@font-face {
+    font-family: Manrope;
+    src: url('../fonts/Manrope-Regular.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: Manrope;
+    src: url('../fonts/Manrope-Medium.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: Manrope;
+    src: url('../fonts/Manrope-SemiBold.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: Manrope;
+    src: url('../fonts/Manrope-Bold.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* Use the document header gutters even on the full-screen constructor page. */
+html:has(.yt-landing-search) .pc-Grid.pc-navigation,
+html:has(.yt-landing-search) .pc-Grid.pc-navigation > .container-fluid {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+}
+html:has(.yt-landing-search) .pc-navigation .pc-desktop-navigation__wrapper {
+    padding-inline: 24px;
+}
+html:has(.yt-landing-search) .pc-desktop-navigation__right {
+    margin-inline-start: auto;
+}
+
+/* A focused search in the page body must not take over the header.
+   Viewer can hide the navigation and action groups independently. */
+@media (min-width: 769px) {
+    /* Size the actions independently of Viewer mounting or hiding controls.
+       The middle column stays centered throughout body-search focus. */
+    html:has(.yt-landing-search) .pc-navigation .pc-desktop-navigation__wrapper {
+        --yt-actions-width: calc(4 * var(--yt-action-size) + 3 * var(--yt-action-gap));
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr) var(--yt-actions-width);
+    }
+    /* Viewer shifts its scroller when the available width changes on focus.
+       Narrow screens use native horizontal scrolling instead. */
+    html:has(.yt-landing-search) .pc-navigation .pc-desktop-navigation__navigation > .pc-overflow-scroller__wrapper {
+        left: 0 !important;
+        width: max-content;
+        transition: none;
+    }
+    html:has(.yt-landing-search) .pc-navigation .pc-desktop-navigation__right {
+        width: var(--yt-actions-width) !important;
+        margin-inline: 0;
+        transition: none;
+    }
+    html:has(.yt-landing-search) .pc-navigation :is(
+        .pc-desktop-navigation__navigation-container,
+        .pc-desktop-navigation__navigation,
+        .pc-desktop-navigation__links,
+        .pc-desktop-navigation__right,
+        .pc-desktop-navigation__links > li:has(> .pc-navigation-dropdown),
+        .pc-desktop-navigation__buttons > li:has(a[title="GitHub"], a[href^="https://t.me/"], .dc-controls, .Controls, .dc-control),
+        .pc-desktop-navigation__buttons .dc-controls,
+        .pc-desktop-navigation__buttons .Controls
+    ) {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    html:has(.yt-landing-search) .pc-desktop-navigation__buttons :is(
+        [aria-label="Настройки"], [aria-label="Settings"], [aria-label="Язык"], [aria-label="Language"]
+    ) {
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    html:has(.yt-landing-search) .pc-navigation .pc-desktop-navigation__navigation-container {
+        flex: 1 1 0 !important;
+        min-width: 0;
+        max-width: none;
+    }
+    /* Both social links are present before hydration. Reserve the last two
+       columns for the Viewer controls and their temporary replacements. */
+    html:has(.yt-landing-search) .pc-navigation .pc-desktop-navigation__buttons {
+        display: grid !important;
+        grid-template-columns: repeat(4, var(--yt-action-size));
+        grid-template-rows: var(--yt-action-size);
+        grid-auto-rows: 0;
+        gap: 0 var(--yt-action-gap);
+        visibility: visible !important;
+        opacity: 1 !important;
+        margin: 0;
+        padding: 0;
+    }
+    html:has(.yt-landing-search) .pc-desktop-navigation__buttons > li:has(> [title="GitHub"]) {
+        grid-area: 1 / 1;
+    }
+    html:has(.yt-landing-search) .pc-desktop-navigation__buttons > li:has(> a[href^="https://t.me/"]) {
+        grid-area: 1 / 2;
+    }
+    html:has(.yt-landing-search) .pc-desktop-navigation__buttons > li:has(.dc-controls, .Controls),
+    .pc-desktop-navigation__buttons > .yt-landing-controls {
+        grid-area: 1 / 3 / 2 / -1;
+    }
+    html:has(.yt-landing-search) .pc-desktop-navigation__buttons :is(
+        .pc-navigation-item, .dc-controls, .Controls, .yt-landing-controls
+    ) {
+        margin: 0;
+        padding: 0;
+        justify-content: flex-start;
+        transition: none;
+    }
+    .yt-landing-controls { display: flex; z-index: 1; }
+    html:has(.yt-landing-search) .pc-desktop-navigation__buttons :is(
+        .dc-control, .g-button__icon, .g-button__icon-inner
+    ) {
+        transition: none;
+        animation: none;
+    }
+    /* The fallback clone is mounted once and left in the DOM permanently
+       (see landing-search.js). CSS alone picks which of the two is visible,
+       so nothing here reacts to Viewer re-rendering its own controls while
+       search is focused. Hide visually only: display:none would remove the
+       item from the grid and change the row's layout on every toggle.
+       Rules above force the buttons back to visibility:visible by id/aria
+       label so the pair stays reachable before hydration - repeat both
+       extra :has() conditions here so this still wins on specificity at
+       every level (the item, its .dc-controls/.Controls wrapper, and each
+       button), not just at the item. */
+    html:has(.yt-landing-search:focus-within) .pc-desktop-navigation__buttons:has(> .yt-landing-controls)
+        > li:has(.dc-controls, .Controls),
+    html:has(.yt-landing-search:focus-within) .pc-desktop-navigation__buttons:has(> .yt-landing-controls)
+        > li:has(.dc-controls, .Controls) :is(.dc-controls, .Controls, button) {
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+    html:not(:has(.yt-landing-search:focus-within)) .pc-desktop-navigation__buttons > .yt-landing-controls,
+    html:not(:has(.yt-landing-search:focus-within)) .pc-desktop-navigation__buttons > .yt-landing-controls :is(button, [aria-label]) {
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+    html:has(.yt-landing-search) .pc-navigation :is(
+        .pc-desktop-navigation__buttons,
+        .pc-desktop-navigation__buttons > .pc-navigation-item,
+        .pc-desktop-navigation__buttons .dc-controls
+    ) {
+        flex: 0 0 auto !important;
+        width: auto !important;
+    }
+}
+@media (max-width: 768px) {
+    html:has(.yt-landing-search) .pc-navigation :is(
+        .pc-desktop-navigation__left, .pc-desktop-navigation__right, .pc-mobile-menu-button
+    ) {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    html:has(.yt-landing-search) .pc-navigation .pc-desktop-navigation__right {
+        flex: 3 0 0;
+        max-width: 50%;
+    }
+}
+
+/* Hide only the search controls. Viewer builds can wrap the language and
+   settings buttons differently or put them in the same item as search. */
+html:has(.yt-landing-search) .pc-desktop-navigation__mobile-navigation-container,
+html:has(.yt-landing-search) .pc-desktop-navigation__buttons > .pc-navigation-item:empty,
+html:has(.yt-landing-search) .pc-desktop-navigation__right :is(
+    button[class*="search" i], a[class*="search" i], [role="search"]:not(:has(.dc-controls, .Controls, .dc-control)),
+    .dc-search-suggest__wrapper, .Suggest__end, [aria-label^="Поиск"], [aria-label^="Search"],
+    [aria-label="Открыть поиск"], [aria-label="Open search"],
+    [title="Поиск"], [title="Search"], [href*="/docs-viewer/search"]
+) {
+    display: none !important;
+}
+.yt-landing-heading .pc-header-block__content {
+    padding: clamp(32px, 5vw, 72px) 0 0;
+    justify-content: center;
+}
+.yt-landing-heading .pc-header-block__content-inner {
+    padding: 0;
+    max-width: 100%;
+    flex-basis: 100%;
+}
+.yt-landing-heading h1,
+.yt-landing-heading h1 .yfm,
+.yt-landing-heading h1 p {
+    text-align: center;
+    margin: 0 auto;
+    font-size: clamp(30px, 4.5vw, 58px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    color: var(--g-color-text-primary);
+}
+/* YFM resets margins on the first and last child. Keep spacing on the parent. */
+.yt-landing-heading .pc-header-block__description {
+    --yt-search-spacing: 28px clamp(32px, 4vw, 60px);
+    margin: 0;
+    padding-block: var(--yt-search-spacing);
+}
+.yt-landing-heading .pc-header-block__description > .yfm {
+    display: flow-root;
+}
+/* The initial input and the Viewer widget occupy the same space. */
+.yt-landing-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 60px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+    cursor: text;
+    border: 2px solid #5282ff;
+    border-radius: 14px;
+    background: var(--g-color-base-background);
+    color: var(--g-color-text-primary);
+}
+.yt-landing-search > input {
+    display: block;
+    margin: 0;
+    appearance: none;
+}
+.yt-landing-search:focus-within { box-shadow: 0 0 0 4px rgb(82 130 255 / 16%); }
+.yt-landing-search::before, .yt-landing-search::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    pointer-events: none;
+}
+.yt-landing-search::before {
+    left: 20px;
+    width: 13px;
+    height: 13px;
+    margin-top: -10px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    box-sizing: content-box;
+}
+.yt-landing-search::after {
+    left: 33px;
+    width: 8px;
+    height: 2px;
+    margin-top: 6px;
+    transform: rotate(45deg);
+    background: currentColor;
+}
+/* Let the input and its intermediate wrappers fill the landing slot even
+   when Viewer supplies the compact header width. Keep the close button free. */
+.yt-landing-search > input,
+.yt-landing-search .dc-search-suggest__wrapper,
+.yt-landing-search .dc-search-suggest__wrapper :has(input),
+.yt-landing-search .dc-search-suggest__wrapper input {
+    flex: 1 1 auto;
+    min-width: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    box-sizing: border-box;
+}
+.yt-landing-search .dc-search-suggest__wrapper,
+.yt-landing-search .dc-search-suggest {
+    float: none;
+    transition: none;
+    --g-text-input-border-width: 0px;
+    --g-text-input-background-color: transparent;
+    --g-text-input-focus-outline-color: transparent;
+}
+.yt-landing-search .g-text-input__additional-content_placement_end,
+.yt-landing-search .g-text-input__additional-content_placement_start,
+.yt-landing-search .g-text-input__outline { display: none; }
+/* Only the outer search box paints the background and focus ring. */
+.yt-landing-search .dc-search-suggest__wrapper,
+.yt-landing-search .dc-search-suggest__wrapper :has(input),
+.yt-landing-search .g-text-input,
+.yt-landing-search .g-text-input .g-text-input__content,
+.yt-landing-search .g-text-input .g-text-input__control {
+    background: transparent;
+    box-shadow: none;
+}
+.yt-landing-search .g-text-input .g-text-input__content {
+    min-height: 56px;
+    border: 0;
+    outline: none;
+}
+.yt-landing-search input,
+.yt-landing-search .dc-search-suggest input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 56px;
+    padding: 0 18px 0 52px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 17px;
+    color: inherit;
+    outline: none;
+}
+.yt-landing-search input::placeholder { color: var(--g-color-text-secondary); opacity: 1; }
+.yt-landing-search .dc-search-suggest__close { margin: 0 10px 0 0; }
+
+.yt-landing-intro .pc-card-layout-block__content > .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 22px;
+    overflow: hidden;
+    margin: 0;
+}
+.yt-landing-intro .pc-card-layout-block__item {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+.yt-landing-intro .pc-card-base-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: clamp(24px, 3vw, 46px);
+}
+.yt-landing-intro .pc-card-base-block__body { flex: none; padding: 0; }
+.yt-landing-intro .pc-card-base-block.yt-landing-platform { background: #193b80; color: white; }
+.yt-landing-intro .pc-card-base-block.yt-landing-quickstart {
+    background: var(--g-color-base-info-light, #eef4ff);
+    color: var(--g-color-text-primary);
+}
+.yt-landing-intro .pc-content__text, .yt-landing-intro .pc-content__title { margin: 0; }
+.yt-landing-intro .pc-card-base-block .yfm,
+.yt-landing-intro .pc-card-base-block .yfm p { color: inherit; margin: 0; font: inherit; }
+.yt-landing-intro .pc-card-base-block .pc-title-item {
+    margin: 0;
+    color: inherit;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.2;
+}
+.yt-landing-intro .yt-landing-platform .pc-title-item { font-size: clamp(29px, 3vw, 42px); }
+.yt-landing-intro .pc-card-base-block .pc-content__text {
+    color: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-top: 18px;
+}
+.yt-landing-intro .yfm a { text-decoration: underline; text-underline-offset: 3px; }
+.yt-landing-platform .yfm a { color: white; }
+.yt-landing-platform .yfm a:hover { color: #cee0ff; }
+.yt-landing-intro .yt-landing-platform .pc-content__text p:nth-child(2) a {
+    display: inline-block;
+    margin: 24px 0 18px;
+    padding: 12px 20px;
+    border-radius: 24px;
+    background: white;
+    color: #163675;
+    text-decoration: none;
+    font-weight: 600;
+}
+.yt-landing-intro .yt-landing-platform .pc-content__text p:nth-child(2) a:hover { background: #e6efff; }
+.yt-landing-intro .yt-landing-quickstart .pc-content__text p {
+    padding: 12px 0;
+    border-top: 1px solid var(--g-color-line-generic);
+}
+.yt-landing-intro .yt-landing-quickstart .pc-content__text p:last-child { padding-bottom: 0; }
+.yt-landing-quickstart strong { display: block; margin-bottom: 3px; }
+.yt-landing-quickstart strong + br { display: none; }
+
+@media (max-width: 768px) {
+    .yt-landing-intro .pc-card-layout-block__content > .row { grid-template-columns: minmax(0, 1fr); }
+    html:has(.yt-landing-search) .pc-navigation .pc-desktop-navigation__wrapper {
+        padding-inline: 16px;
+    }
+    .yt-landing-controls { display: none; }
+    html .yt-landing-search .dc-search-suggest.Suggest__input input { padding-left: 52px; font-size: 16px; }
+    .yt-landing-search .dc-search-suggest input::placeholder { color: var(--g-color-text-secondary); }
+}

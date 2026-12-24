@@ -1,0 +1,1 @@
+{% include [QYT Connector in {{product-name}} Flow](../common/_includes/connectors/queue.md) %}

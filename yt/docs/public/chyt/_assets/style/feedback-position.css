@@ -1,0 +1,307 @@
+/* Keep a reserved track for the vertical scrollbar so a dropdown or search
+   suggestion list that grows past the viewport height does not change the
+   available width and shift the centered header on focus. */
+html {
+    scrollbar-gutter: stable;
+}
+
+@media (min-width: 481px) {
+    #dc-widgets [data-theme] > div:first-child > div > button:not([class]) {
+        top: auto !important;
+        bottom: 280px !important;
+    }
+}
+
+/* The native mobile tab intersects the cookie notice and the survey. */
+body:has(.consent-popup) #dc-widgets [data-theme] > div:first-child > div > button:not([class]),
+body.ya-feedback__modal_open #dc-widgets [data-theme] > div:first-child > div > button:not([class]) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Public header. Keep the two links and the native controls equally spaced. */
+.pc-navigation {
+    --yt-action-size: 36px;
+    --yt-action-gap: 4px;
+}
+.pc-navigation .pc-desktop-navigation__buttons {
+    align-items: center;
+    gap: var(--yt-action-gap);
+}
+.pc-navigation .pc-desktop-navigation__buttons > .pc-navigation-item {
+    margin-inline: 0;
+}
+.pc-navigation .pc-desktop-navigation__buttons > li:has(> a[title="GitHub"], > a[href^="https://t.me/"], > .dc-controls) {
+    flex: 0 0 auto;
+    width: auto;
+}
+.pc-desktop-navigation__buttons :is(.dc-controls, .Controls, .yt-landing-controls) {
+    align-items: center;
+    gap: var(--yt-action-gap);
+}
+.pc-desktop-navigation__buttons :is(.dc-controls, .Controls, .yt-landing-controls) button {
+    box-sizing: border-box;
+    flex: 0 0 var(--yt-action-size);
+    width: var(--yt-action-size);
+    height: var(--yt-action-size);
+    margin: 0;
+}
+/* Page Constructor gives desktop list items the full header height and line height.
+   Center the two links in the same 36px row as the native controls. */
+.pc-navigation .pc-desktop-navigation__buttons > li:has(> a[title="GitHub"], > a[href^="https://t.me/"]) {
+    display: flex;
+    align-items: center;
+    height: var(--yt-action-size);
+    line-height: 1;
+}
+.pc-desktop-navigation__buttons a[title="GitHub"] > picture {
+    display: flex;
+}
+.pc-desktop-navigation__buttons :is(a[title="GitHub"], a[href^="https://t.me/"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex: 0 0 var(--yt-action-size);
+    width: var(--yt-action-size);
+    height: var(--yt-action-size);
+}
+.pc-desktop-navigation__buttons :is(a[title="GitHub"], a[href^="https://t.me/"]) .pc-content-wrapper__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.pc-desktop-navigation__buttons a[title="GitHub"] .pc-content-wrapper__icon { margin: 0; }
+/* GitHub is an external black SVG. The Telegram glyph inherits the link color. */
+.g-root_theme_dark .pc-desktop-navigation__buttons a[title="GitHub"] img.pc-content-wrapper__icon {
+    filter: brightness(0) invert(1);
+}
+.pc-desktop-navigation__buttons a[href^="https://t.me/"]::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: currentColor;
+    clip-path: path("M21.8 3.2c-.3-.3-.8-.3-1.5 0L2.7 10c-1.4.5-1.4 1.3-.2 1.7l4.6 1.4 10.7-6.7c.5-.3.9-.1.5.3L9.6 14.6l-.3 4.5c.5 0 .7-.2 1-.5l2.2-2.1 4.7 3.5c.9.5 1.6.2 1.8-.9l3-14.4c.1-.7.1-1.2-.2-1.5Z");
+    transform: scale(.9167);
+}
+@media (max-width: 768px) {
+    /* The mobile header has its own search and settings. */
+    .pc-navigation .pc-desktop-navigation__buttons { display: flex; }
+    .pc-navigation .pc-desktop-navigation__buttons > li:not(:has(a[title="GitHub"], a[href^="https://t.me/"])) {
+        display: none;
+    }
+}
+
+/* Only the expanded header search replaces the social links. */
+html:not(:has(.yt-landing-search)) .pc-navigation .pc-desktop-navigation__right:is(
+    .dc-root_focused-search *,
+    :has(.dc-search-suggest__wrapper_focused, .dc-search-suggest__wrapper input:focus, .Suggest input:focus)
+) .pc-desktop-navigation__buttons > li:has(> a[title="GitHub"], > a[href^="https://t.me/"]) {
+    display: none;
+}
+
+/* Keep the module next to the logo and center the three menus in the
+   remaining space. Use native horizontal scrolling for narrow windows. */
+@media (min-width: 769px) {
+    .pc-navigation .pc-desktop-navigation__logo {
+        margin-right: 12px;
+    }
+    .pc-navigation .pc-desktop-navigation__logo .pc-logo__icon {
+        height: 30px;
+        width: auto;
+        margin: 0;
+        transform: translateY(-2px);
+    }
+    /* Measured: Viewer lets the icons+search group grow to fill whatever is
+       left in the row, so the menu is squeezed first and falls back to its
+       scroller well before a 13-inch window actually runs out of width.
+       Keep that group at its own content size and let the menu claim the
+       rest, same as the logo already does. */
+    .pc-navigation .pc-desktop-navigation__navigation-container {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-right: 12px;
+    }
+    .pc-navigation .pc-desktop-navigation__right {
+        flex: 0 0 auto;
+    }
+    /* Keep overflowing items reachable by touch, trackpad and keyboard
+       without the extra arrow or its reserved space. */
+    .pc-desktop-navigation__navigation-container > .pc-overflow-scroller__container {
+        padding-inline: 0;
+    }
+    .pc-desktop-navigation__navigation-container .pc-overflow-scroller__arrow {
+        display: none;
+    }
+    .pc-navigation .pc-desktop-navigation__navigation.pc-overflow-scroller {
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+    .pc-navigation .pc-desktop-navigation__navigation > .pc-overflow-scroller__wrapper {
+        flex: none;
+        /* OverflowScroller shows an arrow even for equal offsetWidths. */
+        min-width: calc(100% - 1px);
+        width: max-content;
+    }
+    .pc-navigation .pc-desktop-navigation__links {
+        column-gap: 6px;
+    }
+    .pc-navigation .pc-desktop-navigation__links::before,
+    .pc-navigation .pc-desktop-navigation__links::after {
+        content: "";
+        flex: 1;
+    }
+    .pc-navigation .pc-desktop-navigation__links > li:has(> .pc-navigation-dropdown) {
+        display: flex;
+        align-items: center;
+        /* Viewer sets each item to 100%. Leave free space to the two spacers. */
+        width: auto;
+        flex: none;
+        margin: 0;
+    }
+    .pc-navigation .pc-desktop-navigation__links > li:has(> [data-yt-module]) {
+        order: -1;
+        padding-right: 4px;
+    }
+    /* The Viewer marks the active section with an inset line. The module
+       picker already has a border and its own expanded state. */
+    .pc-navigation .pc-desktop-navigation__links > li:has(> [data-yt-module]),
+    .pc-navigation .pc-desktop-navigation__links > li > button[data-yt-module] {
+        box-shadow: none !important;
+    }
+    .pc-navigation .pc-desktop-navigation__links > li:has(> [data-yt-module])::after,
+    .pc-navigation .pc-desktop-navigation__links > li > button[data-yt-module]::after {
+        content: none;
+    }
+    .pc-navigation .pc-desktop-navigation__links > li > button[data-yt-module]:focus-visible {
+        outline: 2px solid var(--g-color-line-focus);
+        outline-offset: -2px;
+    }
+    .pc-desktop-navigation__links .pc-navigation-dropdown {
+        box-sizing: border-box;
+        height: 40px;
+        padding-inline: clamp(6px, 1.8vw - 16px, 14px);
+        border-radius: 8px;
+        font: 500 15px/20px var(--g-font-family-sans, sans-serif);
+    }
+    .pc-desktop-navigation__links .pc-navigation-dropdown[data-yt-module] {
+        height: 36px;
+        padding-inline: 10px;
+        border: 1px solid var(--g-color-line-generic-accent, #cbd2df);
+        font: 300 17px/20px "Helvetica Neue", "Segoe UI", sans-serif;
+    }
+    .pc-desktop-navigation__links .pc-navigation-dropdown:is(:hover, [aria-expanded="true"]) {
+        background: var(--g-color-base-selection);
+        color: var(--g-color-text-link);
+    }
+    .pc-desktop-navigation__links .pc-navigation-dropdown[aria-expanded="true"] .pc-navigation-dropdown__arrow {
+        color: inherit;
+    }
+
+    /* The Viewer mounts the popups outside the header. Each topic has a
+       final untitled column for related links. The picker has just one list. */
+    .g-root .pc-navigation-popup:has(.dropdown-content) {
+        margin: 18px 0 0;
+        padding: 18px;
+        border: 1px solid var(--g-color-line-generic);
+        border-radius: 14px;
+        max-height: calc(100dvh - 92px);
+        overflow-y: auto;
+    }
+    .pc-navigation-popup .dropdown-content:has(> .dropdown-content__column:nth-child(3)) {
+        display: grid;
+        width: min(560px, 100vw - 80px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 18px;
+    }
+    .pc-navigation-popup .dropdown-content:has(> .dropdown-content__column:nth-child(4)) {
+        width: min(770px, 100vw - 80px);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .pc-navigation-popup .dropdown-content__section-title {
+        text-transform: none;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--g-color-text-primary);
+    }
+    .dropdown-content .pc-navigation-popup__link {
+        height: auto;
+        min-height: 36px;
+    }
+    /* The single-column module/version switcher does not match the
+       last-column pill list below, so it was left with no gap at all. */
+    .dropdown-content .pc-navigation-popup__link:not(:last-child) {
+        margin-bottom: 4px;
+    }
+    .dropdown-content .pc-navigation-link {
+        white-space: normal;
+        font-size: 14px;
+    }
+    .dropdown-content__column:last-child:not(:first-child) .pc-navigation-popup__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        justify-content: flex-start;
+    }
+    .dropdown-content__column:last-child:not(:first-child) .pc-navigation-popup__link + li {
+        position: relative;
+    }
+    .dropdown-content__column:last-child:not(:first-child) .pc-navigation-popup__link + li::before {
+        content: "";
+        position: absolute;
+        left: -6px;
+        top: 10px;
+        height: 16px;
+        border-left: 1px solid var(--g-color-line-generic);
+    }
+}
+.dropdown-content > .dropdown-content__column:last-child:not(:first-child) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--g-color-line-generic);
+    padding-top: 12px;
+}
+.dropdown-content__column:last-child:not(:first-child) .pc-navigation-link,
+.dropdown-content .pc-navigation-link[aria-current="true"] {
+    color: var(--g-color-text-link);
+}
+.dropdown-content .pc-navigation-popup__link:has(> a[data-yt-subtitle]) {
+    height: auto;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.dropdown-content .pc-navigation-popup__link > a[data-yt-subtitle] {
+    border-radius: inherit;
+    outline-offset: -2px;
+}
+.dropdown-content .pc-navigation-popup__link > a[data-yt-subtitle][aria-current="true"] {
+    background: var(--g-color-base-selection);
+}
+.dropdown-content a[data-yt-subtitle] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    font-weight: 500;
+}
+.dropdown-content a[data-yt-subtitle]::after {
+    content: attr(data-yt-subtitle);
+    grid-column: 1;
+    color: var(--g-color-text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+}
+.dropdown-content a[data-yt-subtitle][aria-current="true"]::before {
+    grid-area: 1 / 2 / 3 / 3;
+    content: "✓";
+    margin-inline-start: auto;
+    padding-inline-start: 16px;
+}
+/* Only the Latin command in the Russian label uses a monospace font. */
+@font-face {
+    font-family: "YT command";
+    src: local("Menlo"), local("Consolas"), local("DejaVu Sans Mono");
+    unicode-range: U+0061-007A;
+}
+.dropdown-content a[title="Команды yt admin"] {
+    font-family: "YT command", var(--g-font-family-sans, sans-serif);
+}

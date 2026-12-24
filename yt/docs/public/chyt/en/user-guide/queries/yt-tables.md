@@ -1,0 +1,1 @@
+{% include [Working with {{product-name}} tables](../../common/_includes/reference/yt-tables.md) %}

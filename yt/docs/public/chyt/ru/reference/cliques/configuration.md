@@ -1,0 +1,1 @@
+{% include [Конфигурация инстанса](../../common/_includes/reference/cliques/configuration.md) %}

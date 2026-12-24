@@ -1,0 +1,872 @@
+common:
+  - from: /reference/clique-ui
+    to: /user-guide/cliques/ui/clique-ui
+    type: redirect
+  - from: /reference/clique-ui.md
+    to: /user-guide/cliques/ui/clique-ui.md
+    type: redirect
+  - from: /reference/operation-ui
+    to: /user-guide/cliques/ui/operation-ui
+    type: redirect
+  - from: /reference/operation-ui.md
+    to: /user-guide/cliques/ui/operation-ui.md
+    type: redirect
+  - from: /reference/data-types
+    to: /reference/types-and-functions/data-types
+    type: redirect
+  - from: /reference/data-types.md
+    to: /reference/types-and-functions/data-types.md
+    type: redirect
+  - from: /reference/functions
+    to: /reference/types-and-functions/functions
+    type: redirect
+  - from: /reference/functions.md
+    to: /reference/types-and-functions/functions.md
+    type: redirect
+  - from: /reference/controller
+    to: /reference/cliques/controller
+    type: redirect
+  - from: /reference/controller.md
+    to: /reference/cliques/controller.md
+    type: redirect
+  - from: /reference/clique-settings
+    to: /reference/cliques/clique-settings
+    type: redirect
+  - from: /reference/clique-settings.md
+    to: /reference/cliques/clique-settings.md
+    type: redirect
+  - from: /reference/configuration
+    to: /reference/cliques/configuration
+    type: redirect
+  - from: /reference/configuration.md
+    to: /reference/cliques/configuration.md
+    type: redirect
+  - from: /reference/execute
+    to: /reference/queries/execute
+    type: redirect
+  - from: /reference/execute.md
+    to: /reference/queries/execute.md
+    type: redirect
+  - from: /reference/query-settings
+    to: /reference/queries/query-settings
+    type: redirect
+  - from: /reference/query-settings.md
+    to: /reference/queries/query-settings.md
+    type: redirect
+  - from: /reference/coordinator-selection
+    to: /reference/queries/coordinator-selection
+    type: redirect
+  - from: /reference/coordinator-selection.md
+    to: /reference/queries/coordinator-selection.md
+    type: redirect
+  - from: /reference/release-notes
+    to: /release-notes
+    type: redirect
+  - from: /reference/release-notes.md
+    to: /release-notes.md
+    type: redirect
+  - from: /admin-guide/how-to-guides/install-chyt
+    to: /admin-guide/install-and-update/install-chyt
+    type: redirect
+  - from: /admin-guide/how-to-guides/install-chyt.md
+    to: /admin-guide/install-and-update/install-chyt.md
+    type: redirect
+  - from: /admin-guide/how-to-guides/integrate-external-systems
+    to: /admin-guide/integrate-trino
+    type: redirect
+  - from: /admin-guide/how-to-guides/integrate-external-systems.md
+    to: /admin-guide/integrate-trino.md
+    type: redirect
+  - from: /admin-guide/install-chyt
+    to: /admin-guide/install-and-update/install-chyt
+    type: redirect
+  - from: /admin-guide/install-chyt.md
+    to: /admin-guide/install-and-update/install-chyt.md
+    type: redirect
+  - from: /admin-guide/integration-chyt
+    to: /admin-guide/integrate-trino
+    type: redirect
+  - from: /admin-guide/integration-chyt.md
+    to: /admin-guide/integrate-trino.md
+    type: redirect
+  - from: /admin-guide/update/update-chyt
+    to: /admin-guide/install-and-update/update-chyt
+    type: redirect
+  - from: /admin-guide/update/update-chyt.md
+    to: /admin-guide/install-and-update/update-chyt.md
+    type: redirect
+  - from: /chyt/cliques/index
+    to: /concepts/architecture/clique-lifecycle
+    type: redirect
+  - from: /chyt/cliques/index.md
+    to: /concepts/architecture/clique-lifecycle.md
+    type: redirect
+  - from: /chyt/how-to-guides/index
+    to: /user-guide/cliques/cliques-overview
+    type: redirect
+  - from: /chyt/how-to-guides/index.md
+    to: /user-guide/cliques/cliques-overview.md
+    type: redirect
+  - from: /chyt/index
+    to: /getting-started/about-chyt
+    type: redirect
+  - from: /chyt/index.md
+    to: /getting-started/about-chyt.md
+    type: redirect
+  - from: /chyt/reference/index
+    to: /reference/index
+    type: redirect
+  - from: /chyt/reference/index.md
+    to: /reference/index.md
+    type: redirect
+  - from: /concepts/about-chyt
+    to: /getting-started/about-chyt
+    type: redirect
+  - from: /concepts/about-chyt.md
+    to: /getting-started/about-chyt.md
+    type: redirect
+  - from: /concepts/cliques/index
+    to: /concepts/architecture/clique-lifecycle
+    type: redirect
+  - from: /concepts/cliques/index.md
+    to: /concepts/architecture/clique-lifecycle.md
+    type: redirect
+  - from: /concepts/cliques/overview
+    to: /concepts/architecture/clique-lifecycle
+    type: redirect
+  - from: /concepts/cliques/overview.md
+    to: /concepts/architecture/clique-lifecycle.md
+    type: redirect
+  - from: /concepts/controller
+    to: /reference/cliques/controller
+    type: redirect
+  - from: /concepts/controller.md
+    to: /reference/cliques/controller.md
+    type: redirect
+  - from: /concepts/general
+    to: /concepts/cliques
+    type: redirect
+  - from: /concepts/general.md
+    to: /concepts/cliques.md
+    type: redirect
+  - from: /concepts/queries/anatomy
+    to: /concepts/query-anatomy
+    type: redirect
+  - from: /concepts/queries/anatomy.md
+    to: /concepts/query-anatomy.md
+    type: redirect
+  - from: /concepts/queries/joins
+    to: /concepts/architecture/joins
+    type: redirect
+  - from: /concepts/queries/joins.md
+    to: /concepts/architecture/joins.md
+    type: redirect
+  - from: /concepts/resources
+    to: /concepts/architecture/resources
+    type: redirect
+  - from: /concepts/resources.md
+    to: /concepts/architecture/resources.md
+    type: redirect
+  - from: /how-to-guides/check-versions
+    to: /user-guide/cliques/versions
+    type: redirect
+  - from: /how-to-guides/check-versions.md
+    to: /user-guide/cliques/versions.md
+    type: redirect
+  - from: /how-to-guides/cliques/configure-advanced-settings
+    to: /user-guide/cliques/manage-advanced-settings
+    type: redirect
+  - from: /how-to-guides/cliques/configure-advanced-settings.md
+    to: /user-guide/cliques/manage-advanced-settings.md
+    type: redirect
+  - from: /how-to-guides/cliques/create-start-stop
+    to: /user-guide/cliques/create-start
+    type: redirect
+  - from: /how-to-guides/cliques/create-start-stop.md
+    to: /user-guide/cliques/create-start.md
+    type: redirect
+  - from: /how-to-guides/cliques/index
+    to: /user-guide/cliques/cliques-overview
+    type: redirect
+  - from: /how-to-guides/cliques/index.md
+    to: /user-guide/cliques/cliques-overview.md
+    type: redirect
+  - from: /how-to-guides/cliques/install-custom-version
+    to: /user-guide/cliques/custom-chyt-version
+    type: redirect
+  - from: /how-to-guides/cliques/install-custom-version.md
+    to: /user-guide/cliques/custom-chyt-version.md
+    type: redirect
+  - from: /how-to-guides/cliques/manage-access
+    to: /user-guide/cliques/acl
+    type: redirect
+  - from: /how-to-guides/cliques/manage-access.md
+    to: /user-guide/cliques/acl.md
+    type: redirect
+  - from: /how-to-guides/cliques/manage-resources
+    to: /user-guide/cliques/manage-resources
+    type: redirect
+  - from: /how-to-guides/cliques/manage-resources.md
+    to: /user-guide/cliques/manage-resources.md
+    type: redirect
+  - from: /how-to-guides/cliques/overview
+    to: /user-guide/cliques/cliques-overview
+    type: redirect
+  - from: /how-to-guides/cliques/overview.md
+    to: /user-guide/cliques/cliques-overview.md
+    type: redirect
+  - from: /how-to-guides/index
+    to: /user-guide/cliques/cliques-overview
+    type: redirect
+  - from: /how-to-guides/index.md
+    to: /user-guide/cliques/cliques-overview.md
+    type: redirect
+  - from: /how-to-guides/install-chyt
+    to: /admin-guide/install-and-update/install-chyt
+    type: redirect
+  - from: /how-to-guides/install-chyt.md
+    to: /admin-guide/install-and-update/install-chyt.md
+    type: redirect
+  - from: /how-to-guides/integrate-external-systems
+    to: /admin-guide/integrate-trino
+    type: redirect
+  - from: /how-to-guides/integrate-external-systems.md
+    to: /admin-guide/integrate-trino.md
+    type: redirect
+  - from: /how-to-guides/optimize-performance
+    to: /user-guide/diagnostics/queries/performance
+    type: redirect
+  - from: /how-to-guides/optimize-performance.md
+    to: /user-guide/diagnostics/queries/performance.md
+    type: redirect
+  - from: /how-to-guides/queries/get-query-logs
+    to: /user-guide/diagnostics/queries/query-logs
+    type: redirect
+  - from: /how-to-guides/queries/get-query-logs.md
+    to: /user-guide/diagnostics/queries/query-logs.md
+    type: redirect
+  - from: /how-to-guides/queries/index
+    to: /user-guide/diagnostics/queries/performance
+    type: redirect
+  - from: /how-to-guides/queries/index.md
+    to: /user-guide/diagnostics/queries/performance.md
+    type: redirect
+  - from: /how-to-guides/troubleshoot-failed-jobs
+    to: /user-guide/diagnostics/cliques/failed-jobs
+    type: redirect
+  - from: /how-to-guides/troubleshoot-failed-jobs.md
+    to: /user-guide/diagnostics/cliques/failed-jobs.md
+    type: redirect
+  - from: /how-to-guides/try-chyt
+    to: /getting-started/try-chyt
+    type: redirect
+  - from: /how-to-guides/try-chyt.md
+    to: /getting-started/try-chyt.md
+    type: redirect
+  - from: /how-to-guides/update-chyt
+    to: /admin-guide/install-and-update/update-chyt
+    type: redirect
+  - from: /how-to-guides/update-chyt.md
+    to: /admin-guide/install-and-update/update-chyt.md
+    type: redirect
+  - from: /reference/cli-and-api
+    to: /user-guide/queries/cli-and-api
+    type: redirect
+  - from: /reference/cli-and-api.md
+    to: /user-guide/queries/cli-and-api.md
+    type: redirect
+  - from: /reference/cliques/access
+    to: /concepts/architecture/access
+    type: redirect
+  - from: /reference/cliques/access.md
+    to: /concepts/architecture/access.md
+    type: redirect
+  - from: /reference/cliques/configs
+    to: /reference/cliques/clique-settings
+    type: redirect
+  - from: /reference/cliques/configs.md
+    to: /reference/cliques/clique-settings.md
+    type: redirect
+  - from: /reference/cliques/index
+    to: /reference/cliques/clique-settings
+    type: redirect
+  - from: /reference/cliques/index.md
+    to: /reference/cliques/clique-settings.md
+    type: redirect
+  - from: /reference/cliques/ui
+    to: /user-guide/cliques/ui/clique-ui
+    type: redirect
+  - from: /reference/cliques/ui.md
+    to: /user-guide/cliques/ui/clique-ui.md
+    type: redirect
+  - from: /reference/cliques/yt-operation-ui
+    to: /user-guide/cliques/ui/operation-ui
+    type: redirect
+  - from: /reference/cliques/yt-operation-ui.md
+    to: /user-guide/cliques/ui/operation-ui.md
+    type: redirect
+  - from: /reference/faq
+    to: /getting-started/faq-chyt
+    type: redirect
+  - from: /reference/faq.md
+    to: /getting-started/faq-chyt.md
+    type: redirect
+  - from: /reference/odbc
+    to: /user-guide/external-db-odbc
+    type: redirect
+  - from: /reference/odbc.md
+    to: /user-guide/external-db-odbc.md
+    type: redirect
+  - from: /reference/queries/index
+    to: /reference/queries/execute
+    type: redirect
+  - from: /reference/queries/index.md
+    to: /reference/queries/execute.md
+    type: redirect
+  - from: /reference/queries/instance-pick
+    to: /reference/queries/coordinator-selection
+    type: redirect
+  - from: /reference/queries/instance-pick.md
+    to: /reference/queries/coordinator-selection.md
+    type: redirect
+  - from: /reference/queries/settings
+    to: /reference/queries/query-settings
+    type: redirect
+  - from: /reference/queries/settings.md
+    to: /reference/queries/query-settings.md
+    type: redirect
+  - from: /reference/user-defined-functions
+    to: /user-guide/queries/user-defined-functions
+    type: redirect
+  - from: /reference/user-defined-functions.md
+    to: /user-guide/queries/user-defined-functions.md
+    type: redirect
+  - from: /reference/yt-tables
+    to: /user-guide/queries/yt-tables
+    type: redirect
+  - from: /reference/yt-tables.md
+    to: /user-guide/queries/yt-tables.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/about-chyt
+    to: /getting-started/about-chyt
+    type: redirect
+  - from: /user-guide/data-processing/chyt/about-chyt.md
+    to: /getting-started/about-chyt.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cli-and-api
+    to: /user-guide/queries/cli-and-api
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cli-and-api.md
+    to: /user-guide/queries/cli-and-api.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/access
+    to: /concepts/architecture/access
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/access.md
+    to: /concepts/architecture/access.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/configs
+    to: /reference/cliques/clique-settings
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/configs.md
+    to: /reference/cliques/clique-settings.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/index
+    to: /concepts/architecture/clique-lifecycle
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/index.md
+    to: /concepts/architecture/clique-lifecycle.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/overview
+    to: /concepts/architecture/clique-lifecycle
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/overview.md
+    to: /concepts/architecture/clique-lifecycle.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/ui
+    to: /user-guide/cliques/ui/clique-ui
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/ui.md
+    to: /user-guide/cliques/ui/clique-ui.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/yt-operation-ui
+    to: /user-guide/cliques/ui/operation-ui
+    type: redirect
+  - from: /user-guide/data-processing/chyt/cliques/yt-operation-ui.md
+    to: /user-guide/cliques/ui/operation-ui.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/controller
+    to: /reference/cliques/controller
+    type: redirect
+  - from: /user-guide/data-processing/chyt/controller.md
+    to: /reference/cliques/controller.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/faq-chyt
+    to: /getting-started/faq-chyt
+    type: redirect
+  - from: /user-guide/data-processing/chyt/faq-chyt.md
+    to: /getting-started/faq-chyt.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/general
+    to: /concepts/cliques
+    type: redirect
+  - from: /user-guide/data-processing/chyt/general.md
+    to: /concepts/cliques.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/acl
+    to: /user-guide/cliques/acl
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/acl.md
+    to: /user-guide/cliques/acl.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/create-start
+    to: /user-guide/cliques/create-start
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/create-start.md
+    to: /user-guide/cliques/create-start.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/custom-chyt-version
+    to: /user-guide/cliques/custom-chyt-version
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/custom-chyt-version.md
+    to: /user-guide/cliques/custom-chyt-version.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/failed-jobs
+    to: /user-guide/diagnostics/cliques/failed-jobs
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/failed-jobs.md
+    to: /user-guide/diagnostics/cliques/failed-jobs.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/index
+    to: /user-guide/cliques/cliques-overview
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/index.md
+    to: /user-guide/cliques/cliques-overview.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/manage-advanced-settings
+    to: /user-guide/cliques/manage-advanced-settings
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/manage-advanced-settings.md
+    to: /user-guide/cliques/manage-advanced-settings.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/manage-resources
+    to: /user-guide/cliques/manage-resources
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/manage-resources.md
+    to: /user-guide/cliques/manage-resources.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/overview
+    to: /user-guide/cliques/cliques-overview
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/overview.md
+    to: /user-guide/cliques/cliques-overview.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/query-logs
+    to: /user-guide/diagnostics/queries/query-logs
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/query-logs.md
+    to: /user-guide/diagnostics/queries/query-logs.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/versions
+    to: /user-guide/cliques/versions
+    type: redirect
+  - from: /user-guide/data-processing/chyt/how-to-guides/versions.md
+    to: /user-guide/cliques/versions.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/index
+    to: /getting-started/about-chyt
+    type: redirect
+  - from: /user-guide/data-processing/chyt/index.md
+    to: /getting-started/about-chyt.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/queries/anatomy
+    to: /concepts/query-anatomy
+    type: redirect
+  - from: /user-guide/data-processing/chyt/queries/anatomy.md
+    to: /concepts/query-anatomy.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/queries/instance-pick
+    to: /reference/queries/coordinator-selection
+    type: redirect
+  - from: /user-guide/data-processing/chyt/queries/instance-pick.md
+    to: /reference/queries/coordinator-selection.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/queries/joins
+    to: /concepts/architecture/joins
+    type: redirect
+  - from: /user-guide/data-processing/chyt/queries/joins.md
+    to: /concepts/architecture/joins.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/configuration
+    to: /reference/cliques/configuration
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/configuration.md
+    to: /reference/cliques/configuration.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/data-types
+    to: /reference/types-and-functions/data-types
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/data-types.md
+    to: /reference/types-and-functions/data-types.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/execute
+    to: /reference/queries/execute
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/execute.md
+    to: /reference/queries/execute.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/functions
+    to: /reference/types-and-functions/functions
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/functions.md
+    to: /reference/types-and-functions/functions.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/index
+    to: /reference/index
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/index.md
+    to: /reference/index.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/odbc
+    to: /user-guide/external-db-odbc
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/odbc.md
+    to: /user-guide/external-db-odbc.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/performance
+    to: /user-guide/diagnostics/queries/performance
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/performance.md
+    to: /user-guide/diagnostics/queries/performance.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/settings
+    to: /reference/queries/query-settings
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/settings.md
+    to: /reference/queries/query-settings.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/user-defined-functions
+    to: /user-guide/queries/user-defined-functions
+    type: redirect
+  - from: /user-guide/data-processing/chyt/reference/user-defined-functions.md
+    to: /user-guide/queries/user-defined-functions.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/resources
+    to: /concepts/architecture/resources
+    type: redirect
+  - from: /user-guide/data-processing/chyt/resources.md
+    to: /concepts/architecture/resources.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/try-chyt
+    to: /getting-started/try-chyt
+    type: redirect
+  - from: /user-guide/data-processing/chyt/try-chyt.md
+    to: /getting-started/try-chyt.md
+    type: redirect
+  - from: /user-guide/data-processing/chyt/yt-tables
+    to: /user-guide/queries/yt-tables
+    type: redirect
+  - from: /user-guide/data-processing/chyt/yt-tables.md
+    to: /user-guide/queries/yt-tables.md
+    type: redirect
+  - from: /user-guide/explanation/about-chyt
+    to: /getting-started/about-chyt
+    type: redirect
+  - from: /user-guide/explanation/about-chyt.md
+    to: /getting-started/about-chyt.md
+    type: redirect
+  - from: /user-guide/explanation/cliques/overview
+    to: /concepts/architecture/clique-lifecycle
+    type: redirect
+  - from: /user-guide/explanation/cliques/overview.md
+    to: /concepts/architecture/clique-lifecycle.md
+    type: redirect
+  - from: /user-guide/explanation/controller
+    to: /reference/cliques/controller
+    type: redirect
+  - from: /user-guide/explanation/controller.md
+    to: /reference/cliques/controller.md
+    type: redirect
+  - from: /user-guide/explanation/general
+    to: /concepts/cliques
+    type: redirect
+  - from: /user-guide/explanation/general.md
+    to: /concepts/cliques.md
+    type: redirect
+  - from: /user-guide/explanation/queries/anatomy
+    to: /concepts/query-anatomy
+    type: redirect
+  - from: /user-guide/explanation/queries/anatomy.md
+    to: /concepts/query-anatomy.md
+    type: redirect
+  - from: /user-guide/explanation/queries/joins
+    to: /concepts/architecture/joins
+    type: redirect
+  - from: /user-guide/explanation/queries/joins.md
+    to: /concepts/architecture/joins.md
+    type: redirect
+  - from: /user-guide/explanation/resources
+    to: /concepts/architecture/resources
+    type: redirect
+  - from: /user-guide/explanation/resources.md
+    to: /concepts/architecture/resources.md
+    type: redirect
+  - from: /user-guide/how-to-guides/check-versions
+    to: /user-guide/cliques/versions
+    type: redirect
+  - from: /user-guide/how-to-guides/check-versions.md
+    to: /user-guide/cliques/versions.md
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/configure-advanced-settings
+    to: /user-guide/cliques/manage-advanced-settings
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/configure-advanced-settings.md
+    to: /user-guide/cliques/manage-advanced-settings.md
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/create-start-stop
+    to: /user-guide/cliques/create-start
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/create-start-stop.md
+    to: /user-guide/cliques/create-start.md
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/install-custom-version
+    to: /user-guide/cliques/custom-chyt-version
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/install-custom-version.md
+    to: /user-guide/cliques/custom-chyt-version.md
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/manage-access
+    to: /user-guide/cliques/acl
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/manage-access.md
+    to: /user-guide/cliques/acl.md
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/manage-resources
+    to: /user-guide/cliques/manage-resources
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/manage-resources.md
+    to: /user-guide/cliques/manage-resources.md
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/overview
+    to: /user-guide/cliques/cliques-overview
+    type: redirect
+  - from: /user-guide/how-to-guides/cliques/overview.md
+    to: /user-guide/cliques/cliques-overview.md
+    type: redirect
+  - from: /user-guide/how-to-guides/optimize-performance
+    to: /user-guide/diagnostics/queries/performance
+    type: redirect
+  - from: /user-guide/how-to-guides/optimize-performance.md
+    to: /user-guide/diagnostics/queries/performance.md
+    type: redirect
+  - from: /user-guide/how-to-guides/queries/get-query-logs
+    to: /user-guide/diagnostics/queries/query-logs
+    type: redirect
+  - from: /user-guide/how-to-guides/queries/get-query-logs.md
+    to: /user-guide/diagnostics/queries/query-logs.md
+    type: redirect
+  - from: /user-guide/how-to-guides/troubleshoot-failed-jobs
+    to: /user-guide/diagnostics/cliques/failed-jobs
+    type: redirect
+  - from: /user-guide/how-to-guides/troubleshoot-failed-jobs.md
+    to: /user-guide/diagnostics/cliques/failed-jobs.md
+    type: redirect
+  - from: /user-guide/how-to-guides/try-chyt
+    to: /getting-started/try-chyt
+    type: redirect
+  - from: /user-guide/how-to-guides/try-chyt.md
+    to: /getting-started/try-chyt.md
+    type: redirect
+  - from: /user-guide/reference/cli-and-api
+    to: /user-guide/queries/cli-and-api
+    type: redirect
+  - from: /user-guide/reference/cli-and-api.md
+    to: /user-guide/queries/cli-and-api.md
+    type: redirect
+  - from: /user-guide/reference/cliques/access
+    to: /concepts/architecture/access
+    type: redirect
+  - from: /user-guide/reference/cliques/access.md
+    to: /concepts/architecture/access.md
+    type: redirect
+  - from: /user-guide/reference/cliques/configs
+    to: /reference/cliques/clique-settings
+    type: redirect
+  - from: /user-guide/reference/cliques/configs.md
+    to: /reference/cliques/clique-settings.md
+    type: redirect
+  - from: /user-guide/reference/cliques/configuration
+    to: /reference/cliques/configuration
+    type: redirect
+  - from: /user-guide/reference/cliques/configuration.md
+    to: /reference/cliques/configuration.md
+    type: redirect
+  - from: /user-guide/reference/cliques/ui
+    to: /user-guide/cliques/ui/clique-ui
+    type: redirect
+  - from: /user-guide/reference/cliques/ui.md
+    to: /user-guide/cliques/ui/clique-ui.md
+    type: redirect
+  - from: /user-guide/reference/cliques/yt-operation-ui
+    to: /user-guide/cliques/ui/operation-ui
+    type: redirect
+  - from: /user-guide/reference/cliques/yt-operation-ui.md
+    to: /user-guide/cliques/ui/operation-ui.md
+    type: redirect
+  - from: /user-guide/reference/data-types
+    to: /reference/types-and-functions/data-types
+    type: redirect
+  - from: /user-guide/reference/data-types.md
+    to: /reference/types-and-functions/data-types.md
+    type: redirect
+  - from: /user-guide/reference/faq
+    to: /getting-started/faq-chyt
+    type: redirect
+  - from: /user-guide/reference/faq.md
+    to: /getting-started/faq-chyt.md
+    type: redirect
+  - from: /user-guide/reference/functions
+    to: /reference/types-and-functions/functions
+    type: redirect
+  - from: /user-guide/reference/functions.md
+    to: /reference/types-and-functions/functions.md
+    type: redirect
+  - from: /user-guide/reference/queries/execute
+    to: /reference/queries/execute
+    type: redirect
+  - from: /user-guide/reference/queries/execute.md
+    to: /reference/queries/execute.md
+    type: redirect
+  - from: /user-guide/reference/queries/instance-pick
+    to: /reference/queries/coordinator-selection
+    type: redirect
+  - from: /user-guide/reference/queries/instance-pick.md
+    to: /reference/queries/coordinator-selection.md
+    type: redirect
+  - from: /user-guide/reference/queries/settings
+    to: /reference/queries/query-settings
+    type: redirect
+  - from: /user-guide/reference/queries/settings.md
+    to: /reference/queries/query-settings.md
+    type: redirect
+  - from: /user-guide/reference/release-notes
+    to: /release-notes
+    type: redirect
+  - from: /user-guide/reference/release-notes.md
+    to: /release-notes.md
+    type: redirect
+  - from: /user-guide/reference/user-defined-functions
+    to: /user-guide/queries/user-defined-functions
+    type: redirect
+  - from: /user-guide/reference/user-defined-functions.md
+    to: /user-guide/queries/user-defined-functions.md
+    type: redirect
+  - from: /user-guide/reference/yt-tables
+    to: /user-guide/queries/yt-tables
+    type: redirect
+  - from: /user-guide/reference/yt-tables.md
+    to: /user-guide/queries/yt-tables.md
+    type: redirect
+ru:
+  - from: /admin-guide/how-to-guides/update-chyt
+    to: /admin-guide/install-and-update/update-chyt
+    type: redirect
+  - from: /admin-guide/how-to-guides/update-chyt.md
+    to: /admin-guide/install-and-update/update-chyt.md
+    type: redirect
+  - from: /description/chyt/about_chyt
+    to: /getting-started/about-chyt
+    type: redirect
+  - from: /description/chyt/about_chyt.md
+    to: /getting-started/about-chyt.md
+    type: redirect
+  - from: /description/chyt/cli_and_api
+    to: /user-guide/queries/cli-and-api
+    type: redirect
+  - from: /description/chyt/cli_and_api.md
+    to: /user-guide/queries/cli-and-api.md
+    type: redirect
+  - from: /description/chyt/cliques/access
+    to: /concepts/architecture/access
+    type: redirect
+  - from: /description/chyt/cliques/access.md
+    to: /concepts/architecture/access.md
+    type: redirect
+  - from: /description/chyt/cliques/ui
+    to: /user-guide/cliques/ui/clique-ui
+    type: redirect
+  - from: /description/chyt/cliques/ui.md
+    to: /user-guide/cliques/ui/clique-ui.md
+    type: redirect
+  - from: /description/chyt/controller
+    to: /reference/cliques/controller
+    type: redirect
+  - from: /description/chyt/controller.md
+    to: /reference/cliques/controller.md
+    type: redirect
+  - from: /description/chyt/philosophy
+    to: /concepts/cliques
+    type: redirect
+  - from: /description/chyt/philosophy.md
+    to: /concepts/cliques.md
+    type: redirect
+  - from: /description/chyt/queries/anatomy
+    to: /concepts/query-anatomy
+    type: redirect
+  - from: /description/chyt/queries/anatomy.md
+    to: /concepts/query-anatomy.md
+    type: redirect
+  - from: /description/chyt/queries/joins
+    to: /concepts/architecture/joins
+    type: redirect
+  - from: /description/chyt/queries/joins.md
+    to: /concepts/architecture/joins.md
+    type: redirect
+  - from: /description/chyt/reference/configuration
+    to: /reference/cliques/configuration
+    type: redirect
+  - from: /description/chyt/reference/configuration.md
+    to: /reference/cliques/configuration.md
+    type: redirect
+  - from: /description/chyt/reference/data_types
+    to: /reference/types-and-functions/data-types
+    type: redirect
+  - from: /description/chyt/reference/data_types.md
+    to: /reference/types-and-functions/data-types.md
+    type: redirect
+  - from: /description/chyt/reference/execute
+    to: /reference/queries/execute
+    type: redirect
+  - from: /description/chyt/reference/execute.md
+    to: /reference/queries/execute.md
+    type: redirect
+  - from: /description/chyt/reference/functions
+    to: /reference/types-and-functions/functions
+    type: redirect
+  - from: /description/chyt/reference/functions.md
+    to: /reference/types-and-functions/functions.md
+    type: redirect
+  - from: /description/chyt/reference/performance
+    to: /user-guide/diagnostics/queries/performance
+    type: redirect
+  - from: /description/chyt/reference/performance.md
+    to: /user-guide/diagnostics/queries/performance.md
+    type: redirect
+  - from: /description/chyt/reference/settings
+    to: /reference/queries/query-settings
+    type: redirect
+  - from: /description/chyt/reference/settings.md
+    to: /reference/queries/query-settings.md
+    type: redirect
+  - from: /description/chyt/resources
+    to: /concepts/architecture/resources
+    type: redirect
+  - from: /description/chyt/resources.md
+    to: /concepts/architecture/resources.md
+    type: redirect
+  - from: /description/chyt/yt_tables
+    to: /user-guide/queries/yt-tables
+    type: redirect
+  - from: /description/chyt/yt_tables.md
+    to: /user-guide/queries/yt-tables.md
+    type: redirect

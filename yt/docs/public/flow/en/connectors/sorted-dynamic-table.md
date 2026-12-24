@@ -1,0 +1,1 @@
+{% include [Sorted Dynamic Table Sink in {{product-name}} Flow](../common/_includes/connectors/sorted-dynamic-table.md) %}

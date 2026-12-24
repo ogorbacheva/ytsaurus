@@ -1,0 +1,12 @@
+default:
+  ipa: "_вай-ти-за́у-рус_"
+
+public:
+  lang: "ru"
+  navigation-language-path: "/ru"
+  source-root: "https://github.com/ytsaurus/ytsaurus/tree/main"
+  package-name: "ytsaurus-client"
+  pool-tree: "default"
+  web-interface: "веб-интерфейс"
+  cluster-ui: "https://<host-root>/<cluster-name>"
+  community-tg: "https://t.me/ytsaurus_ru"

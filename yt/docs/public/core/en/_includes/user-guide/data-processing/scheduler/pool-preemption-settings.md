@@ -1,0 +1,2 @@
+- `enable_aggressive_starvation` (false): Enables [aggressive preemption](../../../../concepts/data-processing/scheduler/preemption.md#aggressive-preemption) for operations within a specific pool and its descendants.
+- `allow_aggressive_preemption` (true): Allows [aggressive preemption](../../../../concepts/data-processing/scheduler/preemption.md#aggressive-preemption) of allocations for all operations within a specific pool and its descendants.

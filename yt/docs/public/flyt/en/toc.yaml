@@ -1,0 +1,287 @@
+title: FLYT
+href: index.md
+# BEGIN GENERATED GLOBAL NAVIGATION
+navigation:
+  logo:
+    url: "{{ navigation-landing-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+    urlTitle: "Go to the documentation home page"
+    dark:
+      icon: "_assets/navigation/logo-dark.svg"
+    light:
+      icon: "_assets/navigation/logo-light.svg"
+  header:
+    leftItems:
+      - type: dropdown
+        text: "FLYT"
+        data-yt-module: "flyt"
+        items:
+          - type: link
+            text: "Core"
+            url: "{{ navigation-core-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Storage and MapReduce"
+          - type: link
+            text: "YQL"
+            url: "{{ navigation-yql-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Query language"
+          - type: link
+            text: "SPYT"
+            url: "{{ navigation-spyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Apache Spark"
+          - type: link
+            text: "CHYT"
+            url: "{{ navigation-chyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "ClickHouse"
+          - type: link
+            text: "Flow"
+            url: "{{ navigation-flow-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Streaming pipelines"
+          - type: link
+            text: "FLYT"
+            url: "{{ navigation-flyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Apache Flink"
+            aria-current: "true"
+      - type: dropdown
+        text: "Administration"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "YTsaurus cluster"
+                items:
+                  - type: link
+                    text: "Cluster components"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/components{{ docs-revision-query }}"
+                  - type: link
+                    text: "Preparing the specification"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/specification/prepare-spec{{ docs-revision-query }}"
+                  - type: link
+                    text: "Installing YTsaurus"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/install-ytsaurus{{ docs-revision-query }}"
+                  - type: link
+                    text: "Updating YTsaurus"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/update/update-ytsaurus{{ docs-revision-query }}"
+                  - type: link
+                    text: "External access"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster-access-proxy/overview{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Operations"
+                items:
+                  - type: link
+                    text: "Cluster operations"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster-operations{{ docs-revision-query }}"
+                  - type: link
+                    text: "Managing nodes"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/resources/node-maintenance{{ docs-revision-query }}"
+                  - type: link
+                    text: "Configuring pool trees"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/resources/pool-settings{{ docs-revision-query }}"
+                  - type: link
+                    text: "Cluster monitoring"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/monitoring/monitoring{{ docs-revision-query }}"
+                  - type: link
+                    text: "Backing up a table"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/tutorials/dynamic-tables/backup-table{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "yt admin commands"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/cli-admin{{ docs-revision-query }}"
+              - type: link
+                text: "Troubleshooting"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/problems{{ docs-revision-query }}"
+              - type: link
+                text: "Version compatibility"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/compatibility{{ docs-revision-query }}"
+      - type: dropdown
+        text: "Data and operations"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "Storage and formats"
+                items:
+                  - type: link
+                    text: "Cypress"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/storage/cypress{{ docs-revision-query }}"
+                  - type: link
+                    text: "Static tables"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/storage/static-tables{{ docs-revision-query }}"
+                  - type: link
+                    text: "Table schema"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/static-schema{{ docs-revision-query }}"
+                  - type: link
+                    text: "Data types"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/data-types{{ docs-revision-query }}"
+                  - type: link
+                    text: "YSON"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/yson{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Dynamic tables"
+                items:
+                  - type: link
+                    text: "Overview"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/overview{{ docs-revision-query }}"
+                  - type: link
+                    text: "Sorted tables"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/sorted-dynamic-tables{{ docs-revision-query }}"
+                  - type: link
+                    text: "Transactions"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/transactions{{ docs-revision-query }}"
+                  - type: link
+                    text: "Queues and Queue API"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/dynamic-tables/queues{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Operations"
+                items:
+                  - type: link
+                    text: "Operation types"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/overview{{ docs-revision-query }}"
+                  - type: link
+                    text: "Operation settings"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/operations-options{{ docs-revision-query }}"
+                  - type: link
+                    text: "Vanilla operation"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/vanilla{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "Scheduler and pools"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/data-processing/scheduler/scheduler-and-pools{{ docs-revision-query }}"
+              - type: link
+                text: "Accounts and quotas"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/accounts{{ docs-revision-query }}"
+              - type: link
+                text: "Authentication"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/auth{{ docs-revision-query }}"
+      - type: dropdown
+        text: "APIs and SDKs"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "Platform APIs"
+                items:
+                  - type: link
+                    text: "API commands"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/commands{{ docs-revision-query }}"
+                  - type: link
+                    text: "Query parameters"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/query-parameters{{ docs-revision-query }}"
+                  - type: link
+                    text: "HTTP proxy"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/http-reference{{ docs-revision-query }}"
+                  - type: link
+                    text: "gRPC proxy"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/grpc{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Core SDKs and clients"
+                items:
+                  - type: link
+                    text: "Python"
+                    url: "https://pydoc.ytsaurus.tech"
+                  - type: link
+                    text: "C++"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/cpp-api{{ docs-revision-query }}"
+                  - type: link
+                    text: "Java examples"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/api/java/examples{{ docs-revision-query }}"
+                  - type: link
+                    text: "Go"
+                    url: "https://pkg.go.dev/go.ytsaurus.tech/yt/go"
+                  - type: link
+                    text: "JavaScript Wrapper"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/api/js-wrapper{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "By module"
+                items:
+                  - type: link
+                    text: "CHYT · Python API"
+                    url: "{{ navigation-chyt-root }}{{ navigation-language-path }}/reference/queries/execute{{ docs-revision-query }}#python"
+                  - type: link
+                    text: "Flow · Python SDK"
+                    url: "{{ navigation-flow-root }}{{ navigation-language-path }}/python/getting-started{{ docs-revision-query }}"
+                  - type: link
+                    text: "SPYT · Python"
+                    url: "{{ navigation-spyt-root }}{{ navigation-language-path }}/user-guide/development/python{{ docs-revision-query }}"
+                  - type: link
+                    text: "FLYT · Flink Connector"
+                    url: "{{ navigation-flyt-root }}{{ navigation-language-path }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "CLI commands"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/cli/commands{{ docs-revision-query }}"
+              - type: link
+                text: "Error codes"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/error-codes{{ docs-revision-query }}"
+    rightItems:
+      - type: search
+      - type: link
+        text: "GitHub"
+        url: "https://github.com/ytsaurus/ytsaurus"
+        icon: "_assets/navigation/github.svg"
+        target: "_blank"
+      - type: link
+        text: "YTsaurus Telegram chat"
+        url: "https://t.me/ytsaurus"
+        target: "_blank"
+      - type: controls
+# END GENERATED GLOBAL NAVIGATION
+items:
+  - name: GET STARTED
+    labeled: true
+    items:
+      - name: FLYT overview
+        href: concepts/index.md
+      - name: Try FLYT
+        href: "{{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#quick-start-guide"
+      - name: Contact support
+        href: "{{ community-tg }}"
+
+  - name: User guide
+    labeled: true
+    href: reference/flink-connector-ytsaurus.md
+    items:
+      - name: Connect Apache Flink to YTsaurus
+        href: "{{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#quick-start-guide"
+      - name: Connector usage examples
+        href: "{{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#examples"
+
+  - name: Administrator guide
+    labeled: true
+    href: reference/flink-connector-ytsaurus.md
+    items:
+      - name: Install the connector
+        href: "{{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#installation"
+      - name: Configure the connector
+        href: "{{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#configuration-options"
+      - name: Configure authentication
+        href: "{{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#authentication"
+      - name: Configure table resharding
+        href: "{{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#table-resharding"
+
+  - name: Reference
+    labeled: true
+    items:
+      - name: Reference overview
+        href: reference/index.md
+      - name: Apache Flink Connector YTsaurus
+        href: reference/flink-connector-ytsaurus.md
+      - name: YSON Formatter for Apache Flink
+        href: reference/flink-yson.md

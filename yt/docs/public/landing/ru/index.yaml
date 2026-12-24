@@ -1,0 +1,176 @@
+fullScreen: true
+blocks:
+  - type: header-block
+    className: yt-landing-heading
+    title: 'Документация YTsaurus'
+    description: |-
+      <div class="yt-landing-search" role="search"><input type="search" name="query" placeholder="Что вы хотите найти?" title="Что вы хотите найти?" enterkeyhint="search" autocomplete="off"></div>
+    verticalOffset: s
+    resetPaddings: true
+
+  - type: card-layout-block
+    className: yt-landing-intro
+    animated: false
+    resetPaddings: true
+    colSizes:
+      all: 12
+      md: 6
+    children:
+      - type: basic-card
+        className: yt-landing-platform
+        animated: false
+        border: none
+        title: Как устроен YTsaurus
+        text: |-
+          Как кластер хранит таблицы и распределяет вычисления между узлами.
+
+          [Обзор платформы]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }})
+
+          [Типы кластеров]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }}#clusters) · [Компоненты кластера]({{ core-docs-root }}/{{ lang }}/reference/components{{ docs-revision-query }})
+      - type: basic-card
+        className: yt-landing-quickstart
+        animated: false
+        border: none
+        title: Быстрый старт
+        text: |-
+          **Попробовать локально**
+          [Запустить учебный кластер]({{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }})
+
+          **Начать на готовом кластере**
+          [Выполнить первый запрос к таблице]({{ yql-docs-root }}/{{ lang }}/yql/{{ docs-revision-query }}#kak-poprobovat) · [Подключиться из Python]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }})
+
+          **Установить кластер**
+          [Установка в Kubernetes]({{ core-docs-root }}/{{ lang }}/how-to-guides/install-ytsaurus{{ docs-revision-query }})
+
+  - type: card-layout-block
+    title: 'Выбрать по задаче'
+    colSizes:
+      all: 12
+      md: 4
+      sm: 6
+    children:
+      - type: basic-card
+        title: 'Начать работу с YTsaurus'
+        text: 'Запустить локальный кластер и выполнить первые команды.'
+        url: '{{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Хранить и организовывать данные'
+        text: 'Кипарис, статические таблицы, схемы, транзакции и файлы.'
+        url: '{{ core-docs-root }}/{{ lang }}/concepts/storage/cypress{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Построить low-latency сервис или очередь'
+        text: 'Динамические таблицы, транзакции, репликация и очереди.'
+        url: '{{ core-docs-root }}/{{ lang }}/concepts/dynamic-tables/overview{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Запустить пакетные вычисления'
+        text: 'Map, Reduce, MapReduce, Sort, Merge и Vanilla.'
+        url: '{{ core-docs-root }}/{{ lang }}/reference/data-processing/operations/overview{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Выполнить SQL-запрос'
+        text: 'Запускать запросы и смотреть историю через Query Tracker.'
+        url: '{{ core-docs-root }}/{{ lang }}/concepts/query-tracker/about{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Работать со Spark'
+        text: 'Запускать Spark-задачи поверх данных YTsaurus.'
+        url: '{{ spyt-docs-root }}/{{ lang }}/getting-started/launch{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Построить streaming pipeline'
+        text: 'Обрабатывать потоки через Spark Structured Streaming.'
+        url: '{{ spyt-docs-root }}/{{ lang }}/user-guide/streaming/index{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Обрабатывать события непрерывно'
+        text: 'Строить stateful-пайплайны потоковой обработки в YTsaurus Flow.'
+        url: '{{ flow-docs-root }}/{{ lang }}/quickstart{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Подключиться через API и инструменты'
+        text: 'Начать работу с Python API и клиентскими библиотеками.'
+        url: '{{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }}'
+      - type: basic-card
+        title: 'Установить и администрировать платформу'
+        text: 'Развернуть кластер, настроить компоненты и эксплуатацию.'
+        url: '{{ core-docs-root }}/{{ lang }}/how-to-guides/cluster-operations{{ docs-revision-query }}'
+
+  - type: card-layout-block
+    title: 'Выбрать компонент'
+    colSizes:
+      all: 12
+      md: 4
+      sm: 6
+    children:
+      - type: layout-item
+        content:
+          title: 'YTsaurus Core'
+          text: 'Кипарис, хранение, динамические таблицы, MapReduce, API и эксплуатация базового кластера.'
+          links:
+            - text: 'Открыть документацию'
+              url: '{{ core-docs-root }}/{{ lang }}/{{ docs-revision-query }}'
+              theme: normal
+              arrow: true
+        media:
+          image: '_assets/hub/pict1.svg'
+        border: true
+      - type: layout-item
+        content:
+          title: 'CHYT'
+          text: 'ClickHouse поверх YTsaurus: OLAP-запросы, клики, API, установка и эксплуатация.'
+          links:
+            - text: 'Открыть документацию'
+              url: '{{ chyt-docs-root }}/{{ lang }}/{{ docs-revision-query }}'
+              theme: normal
+              arrow: true
+        media:
+          image: '_assets/hub/pict3.svg'
+        border: true
+      - type: layout-item
+        content:
+          title: 'SPYT'
+          text: 'Apache Spark поверх YTsaurus: Spark SQL, Structured Streaming, кластеры и Jupyter.'
+          links:
+            - text: 'Открыть документацию'
+              url: '{{ spyt-docs-root }}/{{ lang }}/{{ docs-revision-query }}'
+              theme: normal
+              arrow: true
+        media:
+          image: '_assets/hub/pict4.svg'
+        border: true
+      - type: layout-item
+        content:
+          title: 'YQL'
+          text: 'Язык запросов, встроенные функции, рецепты, UDF и YQL Agent.'
+          links:
+            - text: 'Открыть документацию'
+              url: '{{ yql-docs-root }}/{{ lang }}/{{ docs-revision-query }}'
+              theme: normal
+              arrow: true
+        media:
+          image: '_assets/hub/pict2.svg'
+        border: true
+      - type: layout-item
+        content:
+          title: 'FLYT'
+          text: 'Интеграция Apache Flink с YTsaurus для потоковой обработки данных.'
+          links:
+            - text: 'Открыть документацию'
+              url: '{{ flyt-docs-root }}/{{ lang }}/{{ docs-revision-query }}'
+              theme: normal
+              arrow: true
+        media:
+          image: '_assets/hub/pict5.svg'
+        border: true
+      - type: layout-item
+        content:
+          title: 'Flow'
+          text: 'Потоковая обработка данных: пайплайны, состояния, гарантии, коннекторы и SDK для нескольких языков.'
+          links:
+            - text: 'Открыть документацию'
+              url: '{{ flow-docs-root }}/{{ lang }}/{{ docs-revision-query }}'
+              theme: normal
+              arrow: true
+        media:
+          image: '_assets/hub/pict6.svg'
+        border: true
+
+  - type: content-layout-block
+    size: s
+    textContent:
+      text: "_"

@@ -1,0 +1,6 @@
+default:
+  ipa: _вай-ти-за́у-рус_
+
+public:
+  lang: ru
+  navigation-language-path: /ru

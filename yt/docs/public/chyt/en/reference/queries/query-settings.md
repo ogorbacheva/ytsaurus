@@ -1,0 +1,1 @@
+{% include [Query settings](../../common/_includes/reference/queries/settings.md) %}

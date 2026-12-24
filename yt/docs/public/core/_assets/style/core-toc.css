@@ -1,0 +1,15 @@
+/* Divide top-level sections, starting with the second. */
+.dc-toc__list-item_main.dc-toc__list-item_labeled ~ .dc-toc__list-item_main.dc-toc__list-item_labeled {
+    border-block-start: 1px solid var(--g-color-line-generic, #d8dce0);
+    margin-block-start: 12px;
+    padding-block-start: 8px;
+}
+
+/* Standalone report link in the left-hand Core TOC, RU and EN. */
+.dc-toc__list-item_main > a.dc-toc-item__link[href*="how-to-guides/problems/how-to-report"] {
+    margin-block-start: 16px;
+    padding-block-start: 10px;
+    border-block-start: 1px solid var(--g-color-line-generic, #d8dce0);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+}

@@ -1,0 +1,1 @@
+{% include [JOIN in CHYT](../../common/_includes/concepts/queries/joins.md) %}

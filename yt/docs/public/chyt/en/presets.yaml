@@ -1,0 +1,12 @@
+default:
+  ipa: "_wai-tee-saw-ruhs_"
+
+public:
+  lang: "en"
+  navigation-language-path: "/en"
+  source-root: "https://github.com/ytsaurus/ytsaurus/tree/main"
+  package-name: "ytsaurus-client"
+  pool-tree: "default"
+  web-interface: "web interface"
+  cluster-ui: "https://<host-root>/<cluster-name>"
+  community-tg: "https://t.me/ytsaurus"

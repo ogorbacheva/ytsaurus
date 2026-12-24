@@ -1,0 +1,9 @@
+default:
+
+public:
+  lang: en
+  navigation-language-path: /en
+  source-root: https://github.com/ytsaurus/ytsaurus/tree/main
+  core-docs-root: https://ytsaurus.tech/docs/core
+  flyt-docs-root: https://ytsaurus.tech/docs/flyt
+  community-tg: https://t.me/ytsaurus

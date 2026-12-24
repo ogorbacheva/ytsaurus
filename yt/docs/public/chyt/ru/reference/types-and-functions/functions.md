@@ -1,0 +1,1 @@
+{% include [Функции](../../common/_includes/reference/types-and-functions/functions.md) %}

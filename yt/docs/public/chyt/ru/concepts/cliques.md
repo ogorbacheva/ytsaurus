@@ -1,0 +1,1 @@
+{% include [Концепции](../common/_includes/concepts/general.md) %}

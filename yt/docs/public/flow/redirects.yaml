@@ -1,0 +1,39 @@
+common: []
+ru:
+  - from: /kotlin/index.md
+    to: /kotlin/getting-started.md
+    type: redirect
+en:
+  - from: /kotlin/index.md
+    to: /kotlin/getting-started.md
+    type: redirect
+  - from: /release/auth
+    to: /devops/vanilla/security#authentication
+    type: redirect
+  - from: /release/basic-rules
+    to: /devops/index#deployment
+    type: redirect
+  - from: /release/cli
+    to: /tools/cli
+    type: redirect
+  - from: /release/flow-core-target
+    to: /devops/vanilla/releases#flow-core-target
+    type: redirect
+  - from: /release/launch-vanilla
+    to: /devops/vanilla/initial-deploy
+    type: redirect
+  - from: /release/logs
+    to: /devops/vanilla/diagnostics/logs
+    type: redirect
+  - from: /release/pipeline-operations
+    to: /devops/vanilla/pipeline-operations
+    type: redirect
+  - from: /release/releases
+    to: /devops/vanilla/releases
+    type: redirect
+  - from: /release/security
+    to: /devops/vanilla/security
+    type: redirect
+  - from: /release/yt-sync-rules
+    to: /devops/vanilla/releases#yt-sync
+    type: redirect

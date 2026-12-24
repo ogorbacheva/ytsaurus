@@ -1,0 +1,676 @@
+# Sidebar is maintained here; build_global_navigation.py updates only the marked header.
+title: "YTsaurus Core"
+href: "index.md"
+# BEGIN GENERATED GLOBAL NAVIGATION
+navigation:
+  logo:
+    url: "{{ navigation-landing-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+    urlTitle: "Перейти на главную документации"
+    dark:
+      icon: "_assets/navigation/logo-dark.svg"
+    light:
+      icon: "_assets/navigation/logo-light.svg"
+  header:
+    leftItems:
+      - type: dropdown
+        text: "Core"
+        data-yt-module: "core"
+        items:
+          - type: link
+            text: "Core"
+            url: "{{ navigation-core-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Хранение и MapReduce"
+            aria-current: "true"
+          - type: link
+            text: "YQL"
+            url: "{{ navigation-yql-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Язык запросов"
+          - type: link
+            text: "SPYT"
+            url: "{{ navigation-spyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Apache Spark"
+          - type: link
+            text: "CHYT"
+            url: "{{ navigation-chyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "ClickHouse"
+          - type: link
+            text: "Flow"
+            url: "{{ navigation-flow-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Потоковые пайплайны"
+          - type: link
+            text: "FLYT"
+            url: "{{ navigation-flyt-root }}{{ navigation-language-path }}{{ docs-revision-query }}"
+            target: "_self"
+            data-yt-subtitle: "Apache Flink"
+      - type: dropdown
+        text: "Администрирование"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "Кластер YTsaurus"
+                items:
+                  - type: link
+                    text: "Компоненты кластера"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/components{{ docs-revision-query }}"
+                  - type: link
+                    text: "Подготовка спецификации"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/specification/prepare-spec{{ docs-revision-query }}"
+                  - type: link
+                    text: "Установка YTsaurus"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/install-ytsaurus{{ docs-revision-query }}"
+                  - type: link
+                    text: "Обновление YTsaurus"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/update/update-ytsaurus{{ docs-revision-query }}"
+                  - type: link
+                    text: "Внешний доступ"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster-access-proxy/overview{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Эксплуатация"
+                items:
+                  - type: link
+                    text: "Эксплуатация кластера"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster-operations{{ docs-revision-query }}"
+                  - type: link
+                    text: "Управление нодами"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/resources/node-maintenance{{ docs-revision-query }}"
+                  - type: link
+                    text: "Настройка деревьев пулов"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/resources/pool-settings{{ docs-revision-query }}"
+                  - type: link
+                    text: "Мониторинг кластера"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/cluster/monitoring/monitoring{{ docs-revision-query }}"
+                  - type: link
+                    text: "Резервная копия таблицы"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/tutorials/dynamic-tables/backup-table{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "Команды yt admin"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/cli-admin{{ docs-revision-query }}"
+              - type: link
+                text: "Диагностика проблем"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/problems{{ docs-revision-query }}"
+              - type: link
+                text: "Совместимость версий"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/compatibility{{ docs-revision-query }}"
+      - type: dropdown
+        text: "Данные и операции"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "Хранение и форматы"
+                items:
+                  - type: link
+                    text: "Кипарис"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/storage/cypress{{ docs-revision-query }}"
+                  - type: link
+                    text: "Статические таблицы"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/storage/static-tables{{ docs-revision-query }}"
+                  - type: link
+                    text: "Схема таблицы"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/static-schema{{ docs-revision-query }}"
+                  - type: link
+                    text: "Типы данных"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/data-types{{ docs-revision-query }}"
+                  - type: link
+                    text: "YSON"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/yson{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Динамические таблицы"
+                items:
+                  - type: link
+                    text: "Обзор"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/overview{{ docs-revision-query }}"
+                  - type: link
+                    text: "Сортированные таблицы"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/sorted-dynamic-tables{{ docs-revision-query }}"
+                  - type: link
+                    text: "Транзакции"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/dynamic-tables/transactions{{ docs-revision-query }}"
+                  - type: link
+                    text: "Очереди и Queue API"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/dynamic-tables/queues{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "Операции"
+                items:
+                  - type: link
+                    text: "Типы операций"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/overview{{ docs-revision-query }}"
+                  - type: link
+                    text: "Настройки операций"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/operations-options{{ docs-revision-query }}"
+                  - type: link
+                    text: "Операция Vanilla"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/data-processing/operations/vanilla{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "Планировщик и пулы"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/concepts/data-processing/scheduler/scheduler-and-pools{{ docs-revision-query }}"
+              - type: link
+                text: "Аккаунты и квоты"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/accounts{{ docs-revision-query }}"
+              - type: link
+                text: "Аутентификация"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/storage/auth{{ docs-revision-query }}"
+      - type: dropdown
+        text: "API и SDK"
+        items:
+          - type: column
+            items:
+              - type: section
+                title: "API платформы"
+                items:
+                  - type: link
+                    text: "Команды API"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/commands{{ docs-revision-query }}"
+                  - type: link
+                    text: "Параметры запросов"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/query-parameters{{ docs-revision-query }}"
+                  - type: link
+                    text: "HTTP-прокси"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/http-reference{{ docs-revision-query }}"
+                  - type: link
+                    text: "gRPC-прокси"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/grpc{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "SDK и клиенты Core"
+                items:
+                  - type: link
+                    text: "Python"
+                    url: "https://pydoc.ytsaurus.tech"
+                  - type: link
+                    text: "C++"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/cpp-api{{ docs-revision-query }}"
+                  - type: link
+                    text: "Java · Примеры"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/api/java/examples{{ docs-revision-query }}"
+                  - type: link
+                    text: "Go"
+                    url: "https://pkg.go.dev/go.ytsaurus.tech/yt/go"
+                  - type: link
+                    text: "JavaScript Wrapper"
+                    url: "{{ navigation-core-root }}{{ navigation-language-path }}/how-to-guides/api/js-wrapper{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: section
+                title: "По модулям"
+                items:
+                  - type: link
+                    text: "CHYT · Python API"
+                    url: "{{ navigation-chyt-root }}{{ navigation-language-path }}/reference/queries/execute{{ docs-revision-query }}#python"
+                  - type: link
+                    text: "Flow · Python SDK"
+                    url: "{{ navigation-flow-root }}{{ navigation-language-path }}/python/getting-started{{ docs-revision-query }}"
+                  - type: link
+                    text: "SPYT · Python"
+                    url: "{{ navigation-spyt-root }}{{ navigation-language-path }}/user-guide/development/python{{ docs-revision-query }}"
+                  - type: link
+                    text: "FLYT · Flink Connector"
+                    url: "{{ navigation-flyt-root }}{{ navigation-language-path }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}"
+          - type: column
+            items:
+              - type: link
+                text: "Команды CLI"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/cli/commands{{ docs-revision-query }}"
+              - type: link
+                text: "Коды ошибок"
+                url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/error-codes{{ docs-revision-query }}"
+    rightItems:
+      - type: search
+      - type: link
+        text: "GitHub"
+        url: "https://github.com/ytsaurus/ytsaurus"
+        icon: "_assets/navigation/github.svg"
+        target: "_blank"
+      - type: link
+        text: "Чат YTsaurus в Telegram"
+        url: "https://t.me/ytsaurus_ru"
+        target: "_blank"
+      - type: controls
+# END GENERATED GLOBAL NAVIGATION
+items:
+  - name: "Начало работы"
+    labeled: true
+    items:
+      - name: "Обзор"
+        href: "concepts/overview.md"
+      - name: "Как попробовать"
+        href: "tutorials/quick-start.md"
+      - name: "FAQ"
+        href: "reference/faq.md"
+      - name: "Список изменений"
+        href: "reference/releases.md"
+  - name: "Концепции"
+    labeled: true
+    items:
+      - name: "Хранение данных и Кипарис"
+        items:
+          - name: "Кипарис — дерево метаинформации"
+            href: "concepts/storage/cypress.md"
+          - name: "Объекты Кипариса"
+            href: "concepts/storage/objects.md"
+          - name: "Атрибуты"
+            href: "reference/data/attributes.md"
+          - name: "YPath"
+            href: "reference/storage/ypath.md"
+          - name: "Статические таблицы"
+            href: "concepts/storage/static-tables.md"
+          - name: "Файлы"
+            href: "concepts/storage/files.md"
+          - name: "Ссылки"
+            href: "concepts/storage/links.md"
+          - name: "YSON-документы"
+            href: "concepts/storage/yson-docs.md"
+          - name: "Транзакции в Кипарисе"
+            href: "concepts/storage/transactions.md"
+          - name: "Чанки"
+            href: "concepts/storage/chunks.md"
+          - name: "Бинарные данные в таблицах"
+            href: "concepts/storage/blobtables.md"
+          - name: "Сжатие"
+            href: "reference/storage/compression.md"
+          - name: "Репликация и erasure-кодирование"
+            href: "reference/storage/replication.md"
+          - name: "Медиумы"
+            href: "reference/storage/media.md"
+          - name: "Распределённые блокировки"
+            href: "concepts/storage/cypress-as-locking-service.md"
+      - name: "Схемы и форматы данных"
+        items:
+          - name: "Схема данных"
+            href: "reference/storage/static-schema.md"
+          - name: "Типы данных"
+            href: "reference/storage/data-types.md"
+          - name: "Форматы данных"
+            href: "reference/storage/formats.md"
+          - name: "YSON"
+            href: "reference/storage/yson.md"
+          - name: "Формат Skiff"
+            href: "reference/data/skiff.md"
+      - name: "Как устроены динамические таблицы"
+        items:
+          - name: "Обзор"
+            href: "concepts/dynamic-tables/overview.md"
+          - name: "Основные понятия"
+            href: "concepts/dynamic-tables/concepts.md"
+          - name: "Сортированные таблицы"
+            href: "concepts/dynamic-tables/sorted-dynamic-tables.md"
+          - name: "Упорядоченные таблицы"
+            href: "concepts/dynamic-tables/ordered-dynamic-tables.md"
+          - name: "Реплицированные таблицы"
+            href: "concepts/dynamic-tables/replicated-dynamic-tables.md"
+          - name: "Хаосные реплицированные таблицы"
+            href: "concepts/dynamic-tables/chaos-dynamic-tables.md"
+          - name: "Транзакции в динамических таблицах"
+            href: "concepts/dynamic-tables/transactions.md"
+          - name: "Версионированный формат взаимодействия с динамическими таблицами"
+            href: "reference/data/versioned-format.md"
+      - name: "Как выполняются операции и джобы"
+        items:
+          - name: "Обзор"
+            href: "concepts/data-processing/overview.md"
+          - name: "Отказоустойчивость"
+            href: "concepts/data-processing/reliability.md"
+          - name: "Динамический учёт потребления CPU"
+            href: "concepts/operations/job-cpu-monitor.md"
+          - name: "Подбор памяти для джобов"
+            href: "how-to-guides/data-processing/scheduler/memory-digest.md"
+          - name: "Типы операций"
+            items:
+              - name: "Обзор"
+                href: "reference/data-processing/operations/overview.md"
+              - name: "Map"
+                href: "reference/operations/map.md"
+              - name: "Reduce"
+                href: "reference/operations/reduce.md"
+              - name: "MapReduce"
+                href: "reference/data-processing/operations/mapreduce.md"
+              - name: "Sort"
+                href: "reference/data-processing/operations/sort.md"
+              - name: "Merge"
+                href: "reference/data-processing/operations/merge.md"
+              - name: "Erase"
+                href: "reference/operations/erase.md"
+              - name: "RemoteCopy"
+                href: "reference/operations/remote-copy.md"
+              - name: "Vanilla"
+                href: "reference/data-processing/operations/vanilla.md"
+          - name: "Джобы"
+            href: "concepts/operations/jobs.md"
+          - name: "Как квоты сетевой полосы влияют на операции"
+            href: "concepts/operations/cluster-throttlers.md"
+      - name: "Планировщик и распределение ресурсов"
+        items:
+          - name: "Как работают планировщик и пулы"
+            href: "concepts/data-processing/scheduler/scheduler-and-pools.md"
+          - name: "Вычисление fair share ratio"
+            href: "concepts/scheduler/fair-share.md"
+          - name: "Вытеснение"
+            href: "concepts/data-processing/scheduler/preemption.md"
+          - name: "Интегральные гарантии"
+            href: "concepts/scheduler/integral-guarantees.md"
+          - name: "Квоты на хранение и вычисления"
+            href: "reference/quotas/quotas.md"
+          - name: "Лимиты на количество операций"
+            href: "reference/quotas/operations-limits.md"
+      - name: "Как устроен контроль доступа"
+        href: "concepts/storage/access-control.md"
+  - name: "Руководство пользователя"
+    labeled: true
+    items:
+      - name: "Работа с Кипарисом и файлами"
+        items:
+          - name: "Аннотации"
+            href: "how-to-guides/storage/annotations.md"
+          - name: "Кеш"
+            href: "how-to-guides/storage/file-cache.md"
+          - name: "Работа с деревом метаинформации"
+            href: "how-to-guides/storage/cypress-example.md"
+          - name: "Работа с объектами дерева метаинформации"
+            href: "how-to-guides/storage/examples.md"
+          - name: "Пакетная обработка запросов"
+            href: "how-to-guides/storage/batch-requests.md"
+          - name: "FAQ по хранению данных"
+            href: "how-to-guides/storage/faq.md"
+          - name: "Медленное чтение файлов и таблиц"
+            href: "how-to-guides/storage/slow-read.md"
+      - name: "Динамические таблицы и очереди"
+        items:
+          - name: "Монтирование, заморозка и копирование таблиц"
+            href: "reference/dynamic-tables/operations.md"
+          - name: "Запросы к динамическим таблицам (select-rows)"
+            href: "reference/dynamic-tables/dyn-query-language.md"
+          - name: "Шардирование"
+            href: "how-to-guides/dynamic-tables/resharding.md"
+          - name: "Автоматическое шардирование и балансировка таблиц"
+            href: "how-to-guides/dynamic-tables/tablet-balancing.md"
+          - name: "Фоновая компактификация"
+            href: "how-to-guides/dynamic-tables/compaction.md"
+          - name: "MapReduce по динамическим таблицам"
+            href: "how-to-guides/dynamic-tables/mapreduce.md"
+          - name: "Вставка из операций"
+            href: "how-to-guides/dynamic-tables/bulk-insert.md"
+          - name: "Вторичные индексы"
+            href: "how-to-guides/dynamic-tables/secondary-indices.md"
+          - name: "Ханки"
+            href: "how-to-guides/dynamic-tables/hunks-guide.md"
+          - name: "FAQ по динамическим таблицам"
+            href: "reference/dynamic-tables/faq.md"
+          - name: "Очереди (Queue API)"
+            href: "reference/dynamic-tables/queues.md"
+          - name: "Пошаговые инструкции и примеры"
+            items:
+              - name: "Создание веб-сервиса"
+                href: "how-to-guides/dynamic-tables/dyn-tables-tutorial.md"
+              - name: "Использование динамической таблицы как очереди"
+                href: "how-to-guides/dynamic-tables/dynamic-table-queue.md"
+              - name: "Вставка и удаление данных из консоли"
+                href: "tutorials/dynamic-tables/add-remove-line.md"
+              - name: "Конвертация динамической таблицы в статическую"
+                href: "how-to-guides/dynamic-tables/dynamic-to-static.md"
+              - name: "Создание резервной копии динамической таблицы"
+                href: "tutorials/dynamic-tables/backup-table.md"
+      - name: "Запуск и настройка операций"
+        items:
+          - name: "Настройки операций"
+            href: "reference/data-processing/operations/operations-options.md"
+          - name: "Настройки ввода и вывода"
+            href: "reference/storage/io-configuration.md"
+          - name: "Коллективы джобов"
+            href: "how-to-guides/operations/job-collectives.md"
+          - name: "Автоматическое слияние чанков на выходе операций"
+            href: "reference/data-processing/operations/automerge.md"
+          - name: "Автоматическое укрупнение чанков"
+            href: "how-to-guides/operations/chunk-merger.md"
+          - name: "Рекомендации по обработке данных"
+            href: "how-to-guides/operations/recommendations.md"
+          - name: "Образы ФС"
+            href: "reference/data-processing/layers/layer-paths.md"
+          - name: "Файловое окружение джобов"
+            href: "how-to-guides/operations/nbd-squashfs-layers.md"
+          - name: "Переключение таблиц"
+            href: "how-to-guides/operations/table-switch.md"
+          - name: "Доступ к веб-сервисам в операциях (Task-прокси)"
+            href: "how-to-guides/operations/task.md"
+      - name: "Ресурсы проекта и права доступа"
+        items:
+          - name: "Аккаунты и квоты на хранение"
+            href: "reference/storage/accounts.md"
+          - name: "Управление вычислительными пулами"
+            href: "how-to-guides/resources/manage-pools.md"
+          - name: "Управление доступом к колонкам таблиц"
+            href: "how-to-guides/resources/columnar-acl.md"
+          - name: "Управление доступом к строкам таблиц"
+            href: "reference/storage/row-level-security.md"
+      - name: "API, SDK и CLI"
+        items:
+          - name: "Доступ к API"
+            items:
+              - name: "Аутентификация, пароли и токены"
+                href: "reference/storage/auth.md"
+              - name: "Выбор между HTTP и RPC"
+                href: "concepts/proxy/about.md"
+              - name: "HTTP-прокси"
+                href: "how-to-guides/api-access/http.md"
+              - name: "Справочник по HTTP-прокси"
+                href: "reference/api/http-reference.md"
+              - name: "RPC-прокси"
+                href: "how-to-guides/api-access/rpc.md"
+              - name: "Протокол gRPC"
+                href: "reference/api/grpc.md"
+          - name: "Командная строка (CLI)"
+            items:
+              - name: "Обзор"
+                href: "how-to-guides/api/cli/cli.md"
+              - name: "Установка"
+                href: "how-to-guides/api/cli/install.md"
+              - name: "Примеры"
+                href: "how-to-guides/api/cli/examples.md"
+              - name: "Команды CLI"
+                href: "reference/api/cli/commands.md"
+          - name: "Python API"
+            items:
+              - name: "Начало работы"
+                href: "how-to-guides/api/python/start.md"
+              - name: "Пользовательская документация"
+                href: "how-to-guides/api/python/userdoc.md"
+              - name: "Датаклассы"
+                href: "how-to-guides/api/python/dataclass.md"
+              - name: "Примеры"
+                href: "how-to-guides/api/python/examples.md"
+              - name: "Справочник ↗"
+                href: "https://pydoc.ytsaurus.tech"
+          - name: "C++ API"
+            items:
+              - name: "Описание"
+                href: "reference/api/cpp-api.md"
+              - name: "Protobuf-представление таблиц"
+                href: "reference/api/protobuf.md"
+              - name: "Лямбда-выражения"
+                href: "how-to-guides/api/cpp/lambda.md"
+              - name: "Примеры"
+                href: "how-to-guides/api/cpp/examples.md"
+          - name: "Java API"
+            href: "how-to-guides/api/java/examples.md"
+          - name: "JavaScript Wrapper"
+            href: "how-to-guides/api/js-wrapper.md"
+          - name: "Go API ↗"
+            href: "https://pkg.go.dev/go.ytsaurus.tech/yt/go"
+          - name: "Общие команды"
+            href: "reference/api/commands.md"
+          - name: "Параметры запросов"
+            href: "reference/api/query-parameters.md"
+          - name: "Коды ошибок"
+            href: "reference/api/error-codes.md"
+      - name: "Query Tracker"
+        items:
+          - name: "Обзор"
+            href: "concepts/query-tracker/about.md"
+          - name: "Python UDF в YQL"
+            href: "how-to-guides/query-tracker/system-python-udf.md"
+      - name: "Инструменты и интеграции"
+        items:
+          - name: "Работа с Jupyter Notebooks"
+            href: "how-to-guides/integrations/jupyt.md"
+          - name: "Apache Airflow"
+            href: "how-to-guides/integrations/airflow.md"
+          - name: "Работа с данными Microsoft Excel"
+            href: "how-to-guides/integrations/excel.md"
+          - name: "Импорт из Hive, S3 и MongoDB через SPYT"
+            href: "{{ spyt-docs-root }}/{{ lang }}/user-guide/integrations/import-data{{ docs-revision-query }}"
+          - name: "Работа с MCP-сервером"
+            href: "how-to-guides/integrations/mcp-server.md"
+      - name: "Диагностика операций и джобов"
+        items:
+          - name: "Статистики джобов"
+            href: "reference/operations/jobstatistics.md"
+          - name: "Отладка MapReduce программ"
+            href: "how-to-guides/troubleshooting/mapreduce-debug.md"
+          - name: "Диагностика медленных джобов"
+            href: "how-to-guides/problems/jobshell-and-slowjobs.md"
+          - name: "Локальная отладка джобов"
+            href: "how-to-guides/troubleshooting/jobtool.md"
+  - name: "Руководство администратора"
+    labeled: true
+    items:
+      - name: "Компоненты кластера"
+        href: "reference/components.md"
+      - name: "Совместимость компонентов кластера"
+        href: "reference/compatibility.md"
+      - name: "Установка"
+        items:
+          - name: "YTsaurus"
+            href: "how-to-guides/install-ytsaurus.md"
+          - name: "CHYT"
+            href: "{{ chyt-docs-root }}/{{ lang }}/admin-guide/install-and-update/install-chyt{{ docs-revision-query }}"
+          - name: "SPYT"
+            href: "{{ spyt-docs-root }}/{{ lang }}/admin-guide/deployment/install{{ docs-revision-query }}"
+          - name: "Cron"
+            href: "how-to-guides/install-cron.md"
+          - name: "Odin"
+            href: "how-to-guides/install-odin.md"
+          - name: "Excel-интеграция"
+            href: "how-to-guides/install-excel.md"
+          - name: "Tutorial"
+            href: "how-to-guides/install-tutorial.md"
+          - name: "Микросервисы"
+            href: "how-to-guides/install-ytmsvc.md"
+          - name: "Установка и настройка мониторинга"
+            href: "how-to-guides/install-monitoring.md"
+          - name: "Task-прокси"
+            href: "how-to-guides/install-task-proxy.md"
+          - name: "MCP-сервер"
+            href: "how-to-guides/cluster/installation/install-mcp.md"
+      - name: "Подготовка спецификации YTsaurus"
+        items:
+          - name: "Основные параметры спецификации"
+            href: "how-to-guides/cluster/specification/prepare-spec.md"
+          - name: "Переопределение конфигурации"
+            href: "reference/config-overrides.md"
+          - name: "Разметка дисков и локаций"
+            href: "how-to-guides/cluster/specification/locations.md"
+          - name: "Поставка снапшотов в Кипарис"
+            href: "how-to-guides/persistence-uploader.md"
+      - name: "Обновление кластера"
+        items:
+          - name: "Стратегии обновления"
+            href: "how-to-guides/update/update_strategy.md"
+          - name: "YTsaurus"
+            href: "how-to-guides/update/update-ytsaurus.md"
+          - name: "CHYT"
+            href: "{{ chyt-docs-root }}/{{ lang }}/admin-guide/install-and-update/update-chyt{{ docs-revision-query }}"
+          - name: "SPYT"
+            href: "{{ spyt-docs-root }}/{{ lang }}/admin-guide/update{{ docs-revision-query }}"
+          - name: "Cron"
+            href: "how-to-guides/update/update-cron.md"
+          - name: "Odin"
+            href: "how-to-guides/update/update-odin.md"
+          - name: "Task-прокси"
+            href: "how-to-guides/update/update-task-proxy.md"
+          - name: "Обновление томов"
+            href: "how-to-guides/cluster/update/update-volumes.md"
+      - name: "Доступ и безопасность"
+        items:
+          - name: "Настройка внешнего доступа к кластеру"
+            items:
+              - name: "Обзор"
+                href: "how-to-guides/cluster-access-proxy/overview.md"
+              - name: "Решение проблемы сетевой изоляции"
+                href: "how-to-guides/cluster-access-proxy/network-isolation.md"
+              - name: "Разделение трафика"
+                href: "how-to-guides/cluster-access-proxy/manage-traffic.md"
+              - name: "Настройка доступа к SPYT"
+                href: "{{ spyt-docs-root }}/{{ lang }}/admin-guide/deployment/tcp-proxy{{ docs-revision-query }}"
+              - name: "FAQ"
+                href: "how-to-guides/cluster-access-proxy/faq.md"
+          - name: "Настройка SSO"
+            href: "how-to-guides/oauth.md"
+          - name: "Синхронизация пользователей и групп с внешней системой"
+            href: "how-to-guides/cluster/security/identity-sync.md"
+          - name: "Шифрование в нативном протоколе"
+            href: "how-to-guides/native-encryption.md"
+          - name: "Изоляция запросов в YQL‑агенте"
+            href: "how-to-guides/cluster/security/yql-query-isolation.md"
+      - name: "Эксплуатация и масштабирование"
+        items:
+          - name: "Эксплуатация кластера"
+            href: "how-to-guides/cluster-operations.md"
+          - name: "Административные команды CLI (yt admin)"
+            href: "reference/cli-admin.md"
+          - name: "Расширение мастер-сервера"
+            href: "how-to-guides/cluster/operations/cell-addition.md"
+          - name: "Управление бандлами динамических таблиц"
+            href: "how-to-guides/cluster/operations/bundle-controller.md"
+      - name: "Ноды и вычислительные ресурсы"
+        items:
+          - name: "Администрирование нод"
+            href: "how-to-guides/cluster/resources/node-maintenance.md"
+          - name: "Тегирование нод кластера"
+            href: "how-to-guides/cluster/resources/node-tags.md"
+          - name: "Настройка деревьев пулов"
+            href: "how-to-guides/cluster/resources/pool-settings.md"
+          - name: "CRI для контейнеризации джобов"
+            href: "how-to-guides/cluster/resources/node-cri.md"
+          - name: "Поддержка GPU"
+            href: "how-to-guides/cluster/resources/gpu.md"
+          - name: "NBD на кластере"
+            href: "how-to-guides/cluster/resources/nbd.md"
+      - name: "Интеграции и связи между кластерами"
+        items:
+          - name: "Интеграция CHYT с внешними системами"
+            href: "{{ chyt-docs-root }}/{{ lang }}/admin-guide/integrate-trino{{ docs-revision-query }}"
+          - name: "Чтение с удалённых кластеров через RPC Proxy"
+            href: "how-to-guides/cluster/integrations/multiproxy.md"
+          - name: "Квотирование межкластерной сетевой полосы"
+            href: "how-to-guides/cluster/integrations/cluster-throttlers.md"
+      - name: "Мониторинг и диагностика"
+        items:
+          - name: "Мониторинг состояния кластера"
+            href: "how-to-guides/cluster/monitoring/monitoring.md"
+          - name: "Настройка логирования"
+            href: "how-to-guides/cluster/monitoring/logging.md"
+          - name: "Диагностика проблем кластера"
+            href: "how-to-guides/problems.md"
+  - name: "Дополнительные материалы"
+    labeled: true
+    items:
+      - name: "Выступления на мероприятиях, публикации и семинары"
+        href: "reference/video-posts.md"
+  - name: "Как сообщить о проблеме"
+    href: "how-to-guides/problems/how-to-report.md"

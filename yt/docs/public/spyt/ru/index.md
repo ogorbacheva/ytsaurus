@@ -1,0 +1,93 @@
+---
+title: SPYT
+---
+
+# SPYT
+
+Apache Spark для обработки данных в {{product-name}}.
+
+::: page-constructor
+blocks:
+  - type: content-layout-block
+    size: s
+    textWidth: l
+    resetPaddings: true
+    textContent:
+      buttons:
+        - text: "Как запустить первую Spark-задачу"
+          url: "getting-started/launch.md"
+          theme: action
+          size: l
+  - type: card-layout-block
+    indent:
+      top: s
+      bottom: s
+    animated: false
+    colSizes:
+      all: 12
+      sm: 6
+      md: 4
+    children:
+      - type: basic-card
+        title: "Запуск Spark-задач"
+        gravityIcon: Play
+        links:
+          - text: "Выбор способа запуска"
+            url: "{{ spyt-docs-root }}/{{ lang }}/getting-started/overview{{ docs-revision-query }}#submit"
+            theme: normal
+          - text: "Прямой запуск через spark-submit"
+            url: "{{ spyt-docs-root }}/{{ lang }}/getting-started/launch{{ docs-revision-query }}#submit"
+            theme: normal
+          - text: "Запуск standalone-кластера"
+            url: "user-guide/standalone/start.md"
+            theme: normal
+          - text: "Параметры конфигурации"
+            url: "reference/configuration.md"
+            theme: normal
+      - type: basic-card
+        title: "Разработка и данные"
+        gravityIcon: Database
+        links:
+          - text: "Работа с данными через Spark SQL"
+            url: "user-guide/queries/spark-sql.md"
+            theme: normal
+          - text: "Приложения на Python"
+            url: "user-guide/development/python.md"
+            theme: normal
+          - text: "Работа в Jupyter"
+            url: "user-guide/development/jupyter.md"
+            theme: normal
+          - text: "Structured Streaming"
+            url: "user-guide/streaming/index.md"
+            theme: normal
+      - type: basic-card
+        title: "Диагностика"
+        gravityIcon: Magnifier
+        links:
+          - text: "Логи и Event log"
+            url: "user-guide/observability/logs.md"
+            theme: normal
+          - text: "История задач в History Server"
+            url: "user-guide/observability/history-server.md"
+            theme: normal
+          - text: "Диагностика прямого запуска"
+            url: "user-guide/diagnostics/direct-submit.md"
+            theme: normal
+          - text: "Проблемы standalone-кластера"
+            url: "user-guide/diagnostics/standalone-problems.md"
+            theme: normal
+  - type: content-layout-block
+    size: s
+    textWidth: l
+    indent:
+      top: s
+      bottom: "0"
+    textContent:
+      text: >-
+        [История изменений]({{ core-docs-root }}/{{ lang }}/reference/releases{{ docs-revision-query }}#spyt-releases)
+        · [Совместимость версий]({{ spyt-docs-root }}/{{ lang }}/getting-started/overview{{ docs-revision-query }}#spyt-compatibility)
+:::
+
+<!-- BEGIN GENERATED NAVIGATION ASSETS -->
+{% include [navigation-assets](../_includes/navigation-assets.md) %}
+<!-- END GENERATED NAVIGATION ASSETS -->
