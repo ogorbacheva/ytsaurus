@@ -28,7 +28,9 @@ permissions:
 
 jobs:
   release:
-    uses: ogorbacheva/ytsaurus/.github/workflows/docs-release-chyt-reusable.yaml@main
+    uses: ogorbacheva/ytsaurus/.github/workflows/docs-release-reusable.yaml@main
+    with:
+      component: chyt
     secrets:
       DIPLODOC_ACCESS_KEY_ID: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
       DIPLODOC_SECRET_ACCESS_KEY: ${{ secrets.DIPLODOC_SECRET_ACCESS_KEY }}
