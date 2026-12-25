@@ -1,0 +1,44 @@
+schema_version: 1
+
+trunk:
+  arcadia:
+    branch: trunk
+  github:
+    branch: main
+
+# "self" uses the repository that received the event. A fork cannot unlock
+# publication by finding a release in the upstream repository.
+components:
+  core:
+    source: release
+    arcadia:
+      branch: 'releases/yt/stable/{version}'
+    github:
+      repository: self
+      branch: 'stable/{version}'
+      release_tag: 'docker/ytsaurus/{version}.{patch}'
+  chyt:
+    source: release
+    arcadia:
+      branch: 'releases/yt/chyt/{version}'
+    github:
+      repository: self
+      branch: 'chyt/{version}'
+      release_tag: 'chyt/{version}.{patch}'
+  spyt:
+    source: release
+    arcadia:
+      branch: 'releases/yt-spyt/release-{version}'
+    github:
+      repository: ytsaurus/ytsaurus-spyt
+      branch: 'release-{version}'
+      release_tag: 'spyt/{version}.{patch}'
+      publish_enabled: false
+  yql:
+    source: trunk
+  flow:
+    source: trunk
+  flyt:
+    source: trunk
+  landing:
+    source: trunk

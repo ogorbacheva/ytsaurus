@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Run in the source checkout. The caller supplies one revision for the whole push.
+set -euo pipefail
+
+component=${1:?module}
+revision=${2:?revision}
+version=${3:-}
+tools=yt/docs/tools
+registry=$tools/docs-modules.json
+# Pre-export CHYT branches keep the same assembler interface in .github.
+if [[ ! -f "$tools/assemble-modular-docs.py" && -n "$version" ]]; then
+    tools=.github/scripts
+    registry=.github/docs-modules.json
+fi
+input="_docs-input/$component"
+output="build-output-md/$component"
+
+mode=(--public-head-preview)
+if [[ -n "$version" ]]; then
+    routes=$(jq -ce --arg version "$version" --arg component "$component" '
+        .modules | map({key: .name, value: (if .name == $component then "?version=" + $version else "" end)})
+        | from_entries' "$registry")
+    mode=(--public-version-preview --route-queries "$routes")
+fi
+
+python3 "$tools/assemble-modular-docs.py" --source-root yt/docs --registry "$registry" \
+    --module "$component" --output-root _docs-input --clean --docs-revision "$revision" \
+    --docs-revision-query '' "${mode[@]}"
+
+jq -e --arg component "$component" '
+    .modules | length == 1 and (.[0] |
+        .name == $component and .storage_prefix == $component and
+        .viewer_url == ("https://common-ytsaurus---" + $component + ".viewer.ydocs.io"))
+' _docs-input/assembly-manifest.json
+yfm -i "$input" -o "build-output-html/$component" --strict
+yfm -i "$input" -o "$output" --strict --output-format md --add-map-file --allow-custom-resources --no-search
+grep -Eq "^[[:space:]]*project-name: $component$" "$output/.yfm"
+grep -Fq 'no-index: true' "$output/.yfm"
+grep -Fq 'unrestrict-revision-access: true' "$output/.yfm"
+for lang in ru en; do
+    test -s "build-output-html/$component/$lang/index.html"
+    test -s "$output/$lang/index.md" || test -s "$output/$lang/index.yaml"
+    if [[ -n "$version" ]]; then
+        grep -Fq "?version=$version" "$output/$lang/toc.yaml"
+    fi
+done

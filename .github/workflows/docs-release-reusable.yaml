@@ -1,12 +1,12 @@
-name: Build and publish versioned docs to the test Viewer
+name: Build and publish modular docs to the test Viewer
 
 on:
   workflow_call:
     inputs:
       component:
-        description: Documentation project (chyt or core)
+        description: Compatibility with existing branch callers. Policy determines the actual component.
         type: string
-        required: true
+        required: false
     secrets:
       DIPLODOC_ACCESS_KEY_ID:
         required: true
@@ -16,134 +16,126 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: docs-release-${{ github.ref }}
-  cancel-in-progress: false
-
 env:
   CLI_VERSION: '5.56.0'
-  COMPONENT: ${{ inputs.component }}
 
 jobs:
   build:
-    # github.ref and github.sha refer to the push that triggered the caller.
-    if: github.event_name == 'push' && github.ref_type == 'branch' && !github.event.deleted
     runs-on: ubuntu-latest
     outputs:
-      version: ${{ steps.assemble.outputs.version }}
-      revision: ${{ steps.assemble.outputs.revision }}
+      components: ${{ steps.plan.outputs.components || '[]' }}
+      version: ${{ steps.select.outputs.version }}
+      revision: ${{ steps.plan.outputs.revision }}
+      commit: ${{ steps.plan.outputs.commit }}
+      policy: ${{ steps.policy.outputs.commit }}
     steps:
       - uses: actions/checkout@v4
+        id: policy
         with:
-          ref: ${{ github.sha }}
+          ref: main
+          path: policy
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            yt/docs/tools
+            yt/docs/public/config
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate release policy and select eligible components
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python3 policy/.github/scripts/test_docs_release.py
+          python3 policy/.github/scripts/docs_release.py select
+
+      - name: Check out the push commit or the branch identified by the release tag
+        if: steps.select.outputs.candidates != '[]'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'release' && steps.select.outputs.branch || github.sha }}
+          path: source
           persist-credentials: false
           sparse-checkout: |
             yt/docs
             .github
-            ${{ inputs.component == 'core' && 'yt/cpp/mapreduce/examples/tutorial' || '' }}
-            ${{ inputs.component == 'core' && 'yt/java/ytsaurus-client-examples' || '' }}
+            yt/cpp/mapreduce/examples/tutorial
+            yt/java/ytsaurus-client-examples
+            yt/yt/flow/examples
+            yt/yt/flow/tests/process_function_graph
 
-      - name: Assemble the requested project from the pushed commit
-        id: assemble
-        shell: bash
-        run: |
-          set -euo pipefail
-          case "$COMPONENT" in
-            chyt) prefix=chyt ;;
-            core) prefix=stable ;;
-            *) echo "::error::Unsupported documentation project"; exit 1 ;;
-          esac
-          if [[ ! "$GITHUB_REF_NAME" =~ ^${prefix}/([0-9]+\.[0-9]+)$ ]]; then
-            echo "::error::Expected a $prefix/X.Y release branch for $COMPONENT"
-            exit 1
-          fi
-          version=${BASH_REMATCH[1]}
-
-          # The version labels the Viewer page. Image tags come from the branch presets.
-          # One commit can appear on multiple branches with different navigation links.
-          revision=$(printf '%s' "$GITHUB_SHA:$GITHUB_REF_NAME" | shasum -a 256 | cut -c1-40)
-          # Use the exported tools when available, otherwise use the GitHub prototype.
-          assembler=yt/docs/tools/assemble-modular-docs.py
-          registry=yt/docs/tools/docs-modules.json
-          if [[ ! -f "$assembler" ]]; then
-            assembler=.github/scripts/assemble-modular-docs.py
-            registry=.github/docs-modules.json
-          fi
-          if [[ ! -f "$assembler" || ! -f "$registry" || ! -d "yt/docs/public/$COMPONENT" ]]; then
-            echo "::error::The release branch needs modular docs and their build tools"
-            exit 1
-          fi
-          routes=$(jq -ce --arg version "$version" --arg component "$COMPONENT" '
-            .modules | map({key: .name, value: (if .name == $component then "?version=" + $version else "" end)})
-            | from_entries' "$registry")
-          python3 "$assembler" --source-root yt/docs --registry "$registry" \
-            --module "$COMPONENT" --output-root _docs-input --clean \
-            --public-version-preview --docs-revision "$revision" \
-            --docs-revision-query '' --route-queries "$routes"
-          mkdir -p inputs
-          echo "$revision" > inputs/revision
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - name: Resolve changed documentation and code includes
+        if: steps.select.outputs.candidates != '[]'
+        id: plan
+        env:
+          CANDIDATES: ${{ steps.select.outputs.candidates }}
+          BRANCH: ${{ steps.select.outputs.branch }}
+          BEFORE: ${{ github.event.before }}
+        run: python3 policy/.github/scripts/docs_release.py plan
 
       - uses: actions/setup-node@v4
+        if: steps.plan.outputs.components && steps.plan.outputs.components != '[]'
         with:
           node-version: 24
-      - name: Install Diplodoc
-        # Transform 4.79 warns on legacy table alignment in Core. Keep strict builds
-        # on the CLI's original compatible version until the release branches migrate.
-        run: |
-          npm install --prefix "$RUNNER_TEMP/yfm" --no-audit --no-fund \
-            "@diplodoc/cli@$CLI_VERSION" "@diplodoc/transform@4.77.12"
-          echo "$RUNNER_TEMP/yfm/node_modules/.bin" >> "$GITHUB_PATH"
-
-      - name: Build HTML and Viewer files using the branch presets
-        shell: bash
+      - name: Build HTML and Viewer inputs from the selected branch
+        if: steps.plan.outputs.components && steps.plan.outputs.components != '[]'
+        working-directory: source
         env:
-          VERSION: ${{ steps.assemble.outputs.version }}
+          MODULES: ${{ steps.plan.outputs.components }}
+          VERSION: ${{ steps.select.outputs.version }}
+          REVISION: ${{ steps.plan.outputs.revision }}
         run: |
           set -euo pipefail
-          yfm -i "_docs-input/$COMPONENT" -o build-output-html --strict
-          yfm -i "_docs-input/$COMPONENT" -o build-output-md --strict \
-            --output-format md --add-map-file --allow-custom-resources --no-search
-          jq -e --arg component "$COMPONENT" '
-            .modules | length == 1 and (.[0] |
-              .name == $component and .storage_prefix == $component and
-              .viewer_url == ("https://common-ytsaurus---" + $component + ".viewer.ydocs.io"))
-          ' _docs-input/assembly-manifest.json
-          grep -Eq "^[[:space:]]*project-name: $COMPONENT$" build-output-md/.yfm
-          grep -Fq 'no-index: true' build-output-md/.yfm
-          grep -Fq 'unrestrict-revision-access: true' build-output-md/.yfm
-          for lang in ru en; do
-            test -s "build-output-html/$lang/index.html"
-            test -s "build-output-md/$lang/index.md"
-            grep -Fq "?version=$VERSION" "build-output-md/$lang/toc.yaml"
+          npm install --prefix "$RUNNER_TEMP/yfm" --no-audit --no-fund \
+            "@diplodoc/cli@$CLI_VERSION" "@diplodoc/transform@4.77.12"
+          export PATH="$RUNNER_TEMP/yfm/node_modules/.bin:$PATH"
+          mkdir -p inputs
+          echo "$REVISION" > inputs/revision
+          for component in $(jq -r '.[]' <<< "$MODULES"); do
+            bash ../policy/.github/scripts/build-docs.sh "$component" "$REVISION" "$VERSION"
           done
 
-      # docs-upload-action reads inputs/revision and build-output-md/.yfm.
+      # docs-upload-action expects two fixed artifact names. Each module has
+      # its own directory in the same artifact and the same commit revision.
       - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.components && steps.plan.outputs.components != '[]'
         with:
           name: inputs
-          path: inputs/
+          path: source/inputs/
           if-no-files-found: error
           retention-days: 1
       - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.components && steps.plan.outputs.components != '[]'
         with:
           name: build-output-md
-          path: build-output-md/
+          path: source/build-output-md/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
 
   publish:
     needs: build
+    if: needs.build.outputs.components != '[]'
     runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        component: ${{ fromJSON(needs.build.outputs.components) }}
+    concurrency:
+      group: docs-viewer-${{ matrix.component }}
+      cancel-in-progress: false
     env:
-      VIEWER: https://common-ytsaurus---${{ inputs.component }}.viewer.ydocs.io
+      COMPONENT: ${{ matrix.component }}
+      VIEWER: https://common-ytsaurus---${{ matrix.component }}.viewer.ydocs.io
       VERSION: ${{ needs.build.outputs.version }}
       REVISION: ${{ needs.build.outputs.revision }}
+      SOURCE_SHA: ${{ needs.build.outputs.commit }}
     steps:
       - name: Check test storage
         env:
@@ -155,44 +147,80 @@ jobs:
             exit 1
           }
 
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.policy }}
+          path: policy
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            yt/docs/tools
+            yt/docs/public/config
+
       - name: Upload the revision
         uses: diplodoc-platform/docs-upload-action@604c50518ab0e37c0c773ea6755db82326c3ab20 # v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cli-version: ${{ env.CLI_VERSION }}
-          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/${{ inputs.component }}
+          docs-path: ${{ matrix.component }}
+          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/${{ matrix.component }}
           storage-endpoint: ${{ vars.DIPLODOC_STORAGE_ENDPOINT }}
           storage-region: ${{ vars.DIPLODOC_STORAGE_REGION }}
           storage-access-key-id: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
           storage-secret-access-key: ${{ secrets.DIPLODOC_SECRET_ACCESS_KEY }}
 
-      - name: Register only the branch version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check that the uploaded revision renders before registering it
+        run: |
+          for lang in ru en; do
+            curl -fsS --max-time 25 --retry 4 --retry-all-errors \
+              "$VIEWER/$lang/?revision=$REVISION" -o page.html
+            grep -Fq "\"revision\":\"$REVISION\"" page.html
+          done
+
+      - name: Decide whether to update the default after upload
+        id: decision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python3 policy/.github/scripts/docs_release.py publish
+
+      - name: Register the version and update the default when eligible
         uses: diplodoc-platform/docs-release-action@ee5ec919763fdaab08f4bc0997f9cf498dffd70d # v2
         with:
           server: https://viewer.ydocs.io
           revision: ${{ env.REVISION }}
           version: ${{ env.VERSION }}
-          update-only-version: 'true'
-          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/${{ inputs.component }}
+          update-only-version: ${{ steps.decision.outputs.version_only }}
+          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/${{ matrix.component }}
           storage-access-key-id: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
           storage-secret-access-key: ${{ secrets.DIPLODOC_SECRET_ACCESS_KEY }}
 
       - name: Verify the served revision in both languages
-        shell: bash
+        env:
+          VERSION_ONLY: ${{ steps.decision.outputs.version_only }}
         run: |
           set -euo pipefail
+          queries=()
+          if [[ -n "$VERSION" ]]; then queries+=("?version=$VERSION"); fi
+          if [[ "$VERSION_ONLY" == false ]]; then queries+=(""); fi
           for lang in ru en; do
-            url="$VIEWER/$lang/?version=$VERSION"
-            for attempt in {1..12}; do
-              if curl -fsS --max-time 20 "$url" -o page.html &&
-                 grep -Fq "\"revision\":\"$REVISION\"" page.html; then
-                echo "[$lang]($url) · $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-                break
-              fi
-              if [[ "$attempt" == 12 ]]; then
-                echo "::error::$url did not serve revision $REVISION"
-                exit 1
-              fi
-              sleep 5
+            for query in "${queries[@]}"; do
+              url="$VIEWER/$lang/$query"
+              for attempt in {1..12}; do
+                if curl -fsS --max-time 20 "$url" -o page.html &&
+                   grep -Fq "\"revision\":\"$REVISION\"" page.html; then
+                  echo "[$lang$query]($url) · $SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+                  break
+                fi
+                if [[ "$attempt" == 12 ]]; then
+                  echo "::error::$url did not serve revision $REVISION"
+                  exit 1
+                fi
+                sleep 5
+              done
             done
           done

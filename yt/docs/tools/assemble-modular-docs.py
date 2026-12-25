@@ -152,6 +152,11 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     preview_group.add_argument(
+        "--public-head-preview",
+        action="store_true",
+        help="Use test Viewer roots without pinning links to a revision or version.",
+    )
+    preview_group.add_argument(
         "--public-production",
         action="store_true",
         help="Use explicit production public roots and enable indexing without preview access settings.",
@@ -1001,6 +1006,7 @@ def assemble_module(
         "common": module["common"],
         "public_revision_preview": public_preview_mode == "revision",
         "public_version_preview": public_preview_mode == "version",
+        "public_head_preview": public_preview_mode == "head",
         "public_production": public_preview_mode == "production",
         "route_queries": route_queries,
         "modular_route_queries_materialized": modular_route_queries_materialized,
@@ -1080,6 +1086,10 @@ def run(args: argparse.Namespace) -> list[dict[str, Any]]:
         if docs_revision is None:
             raise AssemblyError("--public-version-preview requires --docs-revision")
 
+    elif args.public_head_preview:
+        public_preview_mode = "head"
+        if docs_revision_query or args.docs_revision is None:
+            raise AssemblyError("--public-head-preview requires --docs-revision and an empty --docs-revision-query")
     elif args.public_production:
         public_preview_mode = "production"
         if docs_revision_query:
