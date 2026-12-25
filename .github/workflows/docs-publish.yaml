@@ -1,0 +1,38 @@
+name: Publish modular documentation
+run-name: Documentation from ${{ github.ref_name }}
+
+on:
+  release:
+    types: [published]
+  push:
+    branches:
+      - main
+      - 'chyt/[0-9]+.[0-9]+'
+      - 'stable/[0-9]+.[0-9]+'
+    paths:
+      - 'yt/docs/public/**'
+      - 'yt/docs/common/**'
+      - 'yt/docs/tools/**'
+      - 'yt/docs/navigation/_assets/**'
+      - '.github/docs-modules.json'
+      - 'yt/cpp/mapreduce/examples/tutorial/**'
+      - 'yt/java/ytsaurus-client-examples/**'
+      - 'yt/yt/flow/examples/**'
+      - 'yt/yt/flow/tests/process_function_graph/**'
+      - '.github/scripts/*docs*'
+      - '.github/workflows/docs-publish.yaml'
+      - '.github/workflows/docs-release-reusable.yaml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  release:
+    if: >-
+      (github.event_name == 'release' && !github.event.release.prerelease && !github.event.release.draft) ||
+      (github.event_name == 'push' && !github.event.created && !github.event.deleted)
+    uses: ogorbacheva/ytsaurus/.github/workflows/docs-release-reusable.yaml@main
+    secrets:
+      DIPLODOC_ACCESS_KEY_ID: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
+      DIPLODOC_SECRET_ACCESS_KEY: ${{ secrets.DIPLODOC_SECRET_ACCESS_KEY }}
