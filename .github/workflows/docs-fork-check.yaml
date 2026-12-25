@@ -1,0 +1,250 @@
+name: Verify fork Viewer with fixed release fixtures
+run-name: Test Viewer · ${{ inputs.scenario }}
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        type: choice
+        description: Fixed test event in the fork
+        required: true
+        options:
+          - chyt/2.20.0
+          - docker/ytsaurus/25.4.0
+          - chyt/2.19.3
+          - yql-only
+permissions:
+  contents: read
+
+env:
+  CLI_VERSION: '5.56.0'
+
+jobs:
+  build:
+    if: github.repository == 'ogorbacheva/ytsaurus' && github.ref == 'refs/heads/main' && github.actor == 'ogorbacheva'
+    runs-on: ubuntu-latest
+    outputs:
+      components: ${{ steps.plan.outputs.components || '[]' }}
+      version: ${{ steps.select.outputs.version }}
+      revision: ${{ steps.plan.outputs.revision }}
+      commit: ${{ steps.plan.outputs.commit }}
+      policy: ${{ steps.policy.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        id: policy
+        with:
+          ref: 4abba391feab9a81968983f366494125b8a72779
+          path: policy
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            yt/docs/tools
+            yt/docs/public/config
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate release policy and select eligible components
+        id: select
+        env:
+          CASE: ${{ inputs.scenario }}
+        run: |
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python3 policy/.github/scripts/test_docs_release.py
+          PYTHONPATH=policy/.github/scripts python3 - <<'PY'
+          import os, json
+          from docs_release import read_config, targets, output, affected, ROOT
+          from test_docs_release import published
+          case = os.environ["CASE"]
+          config = read_config()
+          if case == "yql-only":
+              names, branch, version = targets(config, "push", {"ref": "refs/heads/main"})
+              names = [name for name in names if affected(name, {"yt/docs/public/yql/ru/index.md"}, ROOT)]
+              assert names == ["yql"]
+          else:
+              assert case in {"chyt/2.20.0", "docker/ytsaurus/25.4.0", "chyt/2.19.3"}
+              names, branch, version = targets(config, "release", {"action": "published", "release": published(case)})
+              assert len(names) == 1
+          output(candidates=json.dumps(names), branch=branch, version=version)
+          PY
+
+      - name: Check out the push commit or the branch identified by the release tag
+        if: steps.select.outputs.candidates != '[]'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.select.outputs.branch }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            yt/docs
+            .github
+            yt/cpp/mapreduce/examples/tutorial
+            yt/java/ytsaurus-client-examples
+            yt/yt/flow/examples
+            yt/yt/flow/tests/process_function_graph
+
+      - name: Resolve changed documentation and code includes
+        if: steps.select.outputs.candidates != '[]'
+        id: plan
+        env:
+          CANDIDATES: ${{ steps.select.outputs.candidates }}
+          BRANCH: ${{ steps.select.outputs.branch }}
+          BEFORE: ${{ github.event.before }}
+        run: python3 policy/.github/scripts/docs_release.py plan
+
+      - uses: actions/setup-node@v4
+        if: steps.plan.outputs.components && steps.plan.outputs.components != '[]'
+        with:
+          node-version: 24
+      - name: Build HTML and Viewer inputs from the selected branch
+        if: steps.plan.outputs.components && steps.plan.outputs.components != '[]'
+        working-directory: source
+        env:
+          MODULES: ${{ steps.plan.outputs.components }}
+          VERSION: ${{ steps.select.outputs.version }}
+          REVISION: ${{ steps.plan.outputs.revision }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/yfm" --no-audit --no-fund \
+            "@diplodoc/cli@$CLI_VERSION" "@diplodoc/transform@4.77.12"
+          export PATH="$RUNNER_TEMP/yfm/node_modules/.bin:$PATH"
+          mkdir -p inputs
+          echo "$REVISION" > inputs/revision
+          for component in $(jq -r '.[]' <<< "$MODULES"); do
+            bash ../policy/.github/scripts/build-docs.sh "$component" "$REVISION" "$VERSION"
+          done
+
+      # docs-upload-action expects two fixed artifact names. Each module has
+      # its own directory in the same artifact and the same commit revision.
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.components && steps.plan.outputs.components != '[]'
+        with:
+          name: inputs
+          path: source/inputs/
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.components && steps.plan.outputs.components != '[]'
+        with:
+          name: build-output-md
+          path: source/build-output-md/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: needs.build.outputs.components != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        component: ${{ fromJSON(needs.build.outputs.components) }}
+    concurrency:
+      group: docs-viewer-${{ matrix.component }}
+      cancel-in-progress: false
+    env:
+      COMPONENT: ${{ matrix.component }}
+      VIEWER: https://common-ytsaurus---${{ matrix.component }}.viewer.ydocs.io
+      VERSION: ${{ needs.build.outputs.version }}
+      REVISION: ${{ needs.build.outputs.revision }}
+      SOURCE_SHA: ${{ needs.build.outputs.commit }}
+    steps:
+      - name: Check test storage
+        env:
+          BUCKET: ${{ vars.DIPLODOC_STORAGE_BUCKET }}
+          ENDPOINT: ${{ vars.DIPLODOC_STORAGE_ENDPOINT }}
+        run: |
+          [[ "$BUCKET" == common-ytsaurus && "$ENDPOINT" == https://s3.amazonaws.com ]] || {
+            echo "::error::Expected the common-ytsaurus test bucket on AWS"
+            exit 1
+          }
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.policy }}
+          path: policy
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            yt/docs/tools
+            yt/docs/public/config
+
+      - name: Upload the revision
+        uses: diplodoc-platform/docs-upload-action@604c50518ab0e37c0c773ea6755db82326c3ab20 # v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cli-version: ${{ env.CLI_VERSION }}
+          docs-path: ${{ matrix.component }}
+          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/${{ matrix.component }}
+          storage-endpoint: ${{ vars.DIPLODOC_STORAGE_ENDPOINT }}
+          storage-region: ${{ vars.DIPLODOC_STORAGE_REGION }}
+          storage-access-key-id: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
+          storage-secret-access-key: ${{ secrets.DIPLODOC_SECRET_ACCESS_KEY }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check that the uploaded revision renders before registering it
+        run: |
+          for lang in ru en; do
+            curl -fsS --max-time 25 --retry 4 --retry-all-errors \
+              "$VIEWER/$lang/?revision=$REVISION" -o page.html
+            grep -Fq "\"revision\":\"$REVISION\"" page.html
+          done
+
+      - name: Decide whether to update the default after upload
+        id: decision
+        env:
+          CASE: ${{ inputs.scenario }}
+        run: |
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
+          PYTHONPATH=policy/.github/scripts python3 - <<'PY'
+          import os, json
+          from docs_release import read_config, output, version_only
+          from test_docs_release import published
+          rule = read_config()["components"][os.environ["COMPONENT"]]
+          releases = [published("chyt/2.20.0"), published("docker/ytsaurus/25.4.0"), published("chyt/2.19.3")]
+          only = version_only(rule, os.environ["VERSION"], releases) if rule["source"] == "release" else False
+          assert only is (os.environ["CASE"] == "chyt/2.19.3")
+          output(version_only=json.dumps(only))
+          PY
+
+      - name: Register the version and update the default when eligible
+        uses: diplodoc-platform/docs-release-action@ee5ec919763fdaab08f4bc0997f9cf498dffd70d # v2
+        with:
+          server: https://viewer.ydocs.io
+          revision: ${{ env.REVISION }}
+          version: ${{ env.VERSION }}
+          update-only-version: ${{ steps.decision.outputs.version_only }}
+          storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}/${{ matrix.component }}
+          storage-access-key-id: ${{ secrets.DIPLODOC_ACCESS_KEY_ID }}
+          storage-secret-access-key: ${{ secrets.DIPLODOC_SECRET_ACCESS_KEY }}
+
+      - name: Verify the served revision in both languages
+        env:
+          VERSION_ONLY: ${{ steps.decision.outputs.version_only }}
+        run: |
+          set -euo pipefail
+          queries=()
+          if [[ -n "$VERSION" ]]; then queries+=("?version=$VERSION"); fi
+          if [[ "$VERSION_ONLY" == false ]]; then queries+=(""); fi
+          for lang in ru en; do
+            for query in "${queries[@]}"; do
+              url="$VIEWER/$lang/$query"
+              for attempt in {1..12}; do
+                if curl -fsS --max-time 20 "$url" -o page.html &&
+                   grep -Fq "\"revision\":\"$REVISION\"" page.html; then
+                  echo "[$lang$query]($url) · $SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+                  break
+                fi
+                if [[ "$attempt" == 12 ]]; then
+                  echo "::error::$url did not serve revision $REVISION"
+                  exit 1
+                fi
+                sleep 5
+              done
+            done
+          done
