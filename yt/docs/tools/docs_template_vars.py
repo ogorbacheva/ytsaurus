@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import sys
 from typing import Mapping, Sequence
+from urllib.parse import urlsplit
 
 # RUN_PYTHON3 executes scripts through runpy without adding their directory.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -39,13 +40,72 @@ def parse_scalar(value: str) -> str:
     return value
 
 
+def public_presets(path: Path, modules: Sequence[dict] | None = None, *, site: str | None = None) -> str:
+    """Expand docs.prod and docs.preprod for the full registry, including single-module builds."""
+    text = path.read_text(encoding="utf-8")
+    sections = list(re.finditer(r"(?m)^docs:[ \t]*\n((?:  .*\n|\n)*)", text))
+    if not sections and site is None:
+        # A CI overlay or an older release branch may already have concrete roots.
+        return text
+    if len(sections) != 1 or len(re.findall(r"(?m)^public:$", text)) != 1:
+        raise InputError(f"Expected one docs and one public section in {path}")
+    section = sections[0]
+    sites = {}
+    for line in section[1].splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        match = PRESET_SCALAR_RE.fullmatch(line)
+        if not match or match[1] not in ("prod", "preprod") or match[1] in sites or not match[2]:
+            raise InputError(f"Invalid docs site in {path}: {line}")
+        base = parse_scalar(match[2])
+        url = urlsplit(base)
+        if (
+            url.scheme != "https"
+            or not url.hostname
+            or url.username is not None
+            or any(c.isspace() or c in "?#" for c in base)
+            or base.endswith("/")
+        ):
+            raise InputError(f"Expected an HTTPS docs root without query, fragment or trailing slash: {base}")
+        sites[match[1]] = base
+    site = site or "prod"
+    if set(sites) != {"prod", "preprod"} or site not in sites:
+        raise InputError(f"Expected docs.prod and docs.preprod in {path}")
+    if modules is None:
+        from docs_modules import read_registry
+
+        registry = path.parents[2] / "tools/docs-modules.yaml"
+        modules = read_registry(registry)["modules"]
+    base = sites[site]
+    roots = {"docs_root": base}
+    for module in modules:
+        name = module["name"]
+        root = base if name == "landing" else f"{base}/{name}"
+        roots[f"{name}-docs-root"] = root
+        roots[f"navigation-{name}-root"] = root
+    text = text[: section.start()] + text[section.end() :]
+    for line in text.splitlines():
+        match = PRESET_SCALAR_RE.fullmatch(line)
+        if match and match[1] in roots:
+            raise InputError(f"Duplicate generated preset {match[1]} in {path}")
+    values = "".join(f"  {key}: {value}\n" for key, value in roots.items())
+    return re.sub(r"(?m)^public:$", lambda _: "public:\n" + values.rstrip(), text, count=1)
+
+
 def load_preset_scalars(path: Path, audience: str = "public", *, require_audience: bool = True) -> dict[str, str]:
+    text = public_presets(path) if audience == "public" else path.read_text(encoding="utf-8")
+    return parse_preset_scalars(text, path, audience, require_audience=require_audience)
+
+
+def parse_preset_scalars(
+    text: str, path: Path, audience: str = "public", *, require_audience: bool = True
+) -> dict[str, str]:
     if audience not in {"public", "internal"}:
         raise InputError(f"Unsupported documentation audience: {audience}")
     sections: dict[str, dict[str, str]] = {"default": {}, audience: {}}
     found = set()
     section, indent = None, None
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in text.splitlines():
         if line and not line[0].isspace() and not line.startswith("#"):
             key = line.split(":", 1)[0]
             section = key if key in sections else None

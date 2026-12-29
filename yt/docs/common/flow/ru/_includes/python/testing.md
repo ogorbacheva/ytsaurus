@@ -6,11 +6,27 @@
 
 {% endnote %}
 
+## Юнит-тест Word Count с ComputationHarness {#word-count-harness}
+
+`ComputationHarness` запускает [обработчик Word Count](../../../python/examples/wordcount.md) в юнит-тесте без кластера. Укажите зависимости на пример и тестовый стенд в `ya.make` юнит-теста.
+
+{% code '/yt/yt/flow/examples/python/word_count/unittests/ya.make' lang='text' %}
+
+Тест задаёт схему входного стрима, ключ сообщения и внутренний стейт. Затем он передаёт обработчику одно сообщение и проверяет счётчик для его ключа. Декоратор возвращает исходную функцию, поэтому тест передаёт `mode="row"` в `ComputationHarness`. Для обработчика источника укажите там также `source=True`.
+
+{% code '/yt/yt/flow/examples/python/word_count/unittests/test_word_count_mapper.py' lang='python' lines='[BEGIN count_test]-[END count_test]' %}
+
+Запустите тест из корня рабочей копии.
+
+```bash
+ya make -t yt/yt/flow/examples/python/word_count/unittests
+```
+
 ## Общая архитектура тестирования {#architecture}
 
 В продакшене C++ [воркер](../../../concepts/glossary.md#worker) отправляет gRPC-запросы [компаньону](../../../concepts/companion.md), передавая [сообщения](../../../concepts/glossary.md#message), таймеры, [стейты](../../../concepts/glossary.md#state) и [watermark-и](../../../concepts/watermarks.md). Компаньон вызывает `Computation.do_process()`, который делегирует обработку в `ProcessFunction`.
 
-В юнит-тестах компоненты пайплайна тестируются прямым вызовом `do_process()` на объекте `Computation` с подготовленным `RequestContext`.
+Чтобы проверить внутренние механизмы компьютейшена с подготовленным `RequestContext`, вызовите `do_process()` на объекте `Computation`.
 
 Все тесты используют стандартный pytest.
 
@@ -45,7 +61,6 @@ from yt.yt.flow.library.python.companion.stream import (
     RawStream,
 )
 from yt.yt.flow.library.python.companion.row import ExtendedMessage
-
 
 def make_request_ctx(messages=None, timers=None):
     """Создание минимального RequestContext для тестов."""
@@ -82,13 +97,11 @@ from yt.yt.flow.library.python.companion.row import (
     Message,
 )
 
-
 class PassthroughFunction(RowFunction):
     def on_message(self, message, output, ctx):
         output.add_message(
             Message(message_id=message.message_id, stream_id="output")
         )
-
 
 def test_passthrough():
     comp = Computation(
@@ -112,7 +125,6 @@ def test_passthrough():
 ```python
 from yt.yt.flow.library.python.companion.row import Timer
 
-
 class TimerFunction(RowFunction):
     def on_message(self, message, output, ctx):
         output.add_timer(trigger_timestamp=1000, event_timestamp=500)
@@ -121,7 +133,6 @@ class TimerFunction(RowFunction):
         output.add_message(
             Message(message_id="from-timer", stream_id="output")
         )
-
 
 def test_timer_roundtrip():
     comp = Computation(
@@ -183,16 +194,13 @@ from yt.yt.flow.library.python.companion.wire_protocol import (
     UnversionedValue,
 )
 
-
 KEY_SCHEMA = TableSchema([ColumnSchema("id", ti.String)])
-
 
 def make_key_payload():
     row = UnversionedRow(values=[
         UnversionedValue(column_id=0, type=ColumnValueType.STRING, value=b"test-key"),
     ])
     return Payload(row, KEY_SCHEMA)
-
 
 def make_ctx(internal_state_names=None, **kwargs):
     streams = [RawStream("input"), RawStream("output")]
@@ -209,7 +217,6 @@ def make_ctx(internal_state_names=None, **kwargs):
         key_schema=KEY_SCHEMA,
     )
 
-
 def test_yson_state_roundtrip():
     ctx = make_ctx(internal_state_names={"word-state"})
     message = ExtendedMessage(message_id="m1", key=make_key_payload())
@@ -225,10 +232,8 @@ def test_yson_state_roundtrip():
 
 ### Proto State
 
-
 ```python
 from google.protobuf.wrappers_pb2 import Int64Value
-
 
 def test_proto_state_roundtrip():
     ctx = make_ctx(internal_state_names={"join-state"})
@@ -242,19 +247,16 @@ def test_proto_state_roundtrip():
     assert accessor2.get().value == 42
 ```
 
-
 ### External State
 
 ```python
 from yt.yt.flow.library.python.companion.state import StatesHolder
 from yt.yt.flow.library.python.companion.row import PayloadBuilder
 
-
 STATE_SCHEMA = TableSchema([
     ColumnSchema("count", ti.Int64),
     ColumnSchema("name", ti.String),
 ])
-
 
 def test_external_state_roundtrip():
     ext_holder = StatesHolder("ext", KEY_SCHEMA, STATE_SCHEMA)
@@ -309,8 +311,6 @@ def test_external_state_roundtrip():
 | `PYTHON_COMPANION_BINARY` | Путь к бинарю Python-компаньона |
 
 [Пример E2E-теста WordCount]({{source-root}}/yt/yt/flow/examples/python/word_count/test/test_wordcount.py)
-
-
 
 {% note warning %}
 

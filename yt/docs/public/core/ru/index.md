@@ -9,6 +9,7 @@ title: "{{product-name}} Core"
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -27,6 +28,7 @@ blocks:
           theme: outlined
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     title: "Работа с платформой"
     indent:
       top: s
@@ -39,6 +41,7 @@ blocks:
     children:
       - type: basic-card
         title: "Хранение и Кипарис"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Как устроен Кипарис"
@@ -55,6 +58,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Динамические таблицы и очереди"
+        className: yt-icon-rectangles4
         gravityIcon: Rectangles4
         links:
           - text: "Виды таблиц"
@@ -77,6 +81,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Операции и джобы"
+        className: yt-icon-play
         gravityIcon: Play
         links:
           - text: "Как выполняются операции"
@@ -96,6 +101,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Ресурсы и квоты"
+        className: yt-icon-speedometer
         gravityIcon: Speedometer
         links:
           - text: "Аккаунты и хранение"
@@ -112,6 +118,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "API и интеграции"
+        className: yt-icon-terminal
         gravityIcon: Terminal
         links:
           - text: "Выбор между HTTP и RPC"
@@ -128,6 +135,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Администратору"
+        className: yt-icon-gear
         gravityIcon: Gear
         links:
           - text: "Компоненты кластера"

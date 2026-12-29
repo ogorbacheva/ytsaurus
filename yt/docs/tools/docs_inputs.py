@@ -356,6 +356,7 @@ class CodeDirective:
     end: int
     indent: str
     line: int
+    region: str | None = None
 
 
 def iter_code_directives(text: str, path: Path) -> tuple[CodeDirective, ...]:
@@ -386,7 +387,10 @@ def _code_directives(text: str, path: Path, line_at: Callable[[int], int]) -> tu
         raw_source = quoted.group(2)
         if not raw_source.startswith("/") or raw_source.startswith("//"):
             raise InputError(f"Code source must be repository-absolute in {context}: {raw_source!r}")
-        source = _relative_path(raw_source[1:], f"code directive path in {context}")
+        filename, separator, region = raw_source[1:].partition("#")
+        if separator and not re.fullmatch(r"[\w.-]+", region):
+            raise InputError(f"Invalid code region in {context}: {raw_source!r}")
+        source = _relative_path(filename, f"code directive path in {context}")
         attributes: dict[str, str | None] = {}
         offset = quoted.end()
         while body[offset:].strip():
@@ -402,6 +406,8 @@ def _code_directives(text: str, path: Path, line_at: Callable[[int], int]) -> tu
                 raise InputError(f"Invalid code directive option {name!r} in {context}")
             attributes[name] = value
             offset = attribute.end()
+        if region and "lines" in attributes:
+            raise InputError(f"Cannot combine a code region and lines in {context}")
         language = attributes.get("lang")
         if not language or any(character in language for character in "\r\n`"):
             raise InputError(f"Missing or invalid code language in {context}")
@@ -416,7 +422,15 @@ def _code_directives(text: str, path: Path, line_at: Callable[[int], int]) -> tu
             raise InputError(f"Code directive must occupy its own line in {context}")
         result.append(
             CodeDirective(
-                source, language, attributes.get("lines"), "keep-indents" in attributes, start, end, indent, line
+                source,
+                language,
+                attributes.get("lines"),
+                "keep-indents" in attributes,
+                start,
+                end,
+                indent,
+                line,
+                region or None,
             )
         )
         position = closing + 2
@@ -453,6 +467,36 @@ def extract_code_range(content: str, specification: str, source: Path) -> str:
     return "\n".join(lines[begin + 1 : end])
 
 
+_REGION_MARKER = re.compile(r"\s*#\s*#(region|endregion)(?:\s+([\w.-]+))?\s*")
+
+
+def extract_code_region(content: str, name: str, source: Path) -> str:
+    """Select a named Python region, omitting nested region delimiters."""
+    lines = []
+    depth = 0
+    found = False
+    for line in content.splitlines():
+        marker = _REGION_MARKER.fullmatch(line)
+        if not marker:
+            if depth:
+                lines.append(line)
+        elif marker[1] == "region":
+            if marker[2] == name:
+                if found:
+                    raise InputError(f"Duplicate code region {name!r} in {source}")
+                found = True
+                depth = 1
+            elif depth:
+                depth += 1
+        elif depth:
+            depth -= 1
+    if not found:
+        raise InputError(f"Missing code region {name!r} in {source}")
+    if depth:
+        raise InputError(f"Unclosed code region {name!r} in {source}")
+    return "\n".join(lines)
+
+
 def _snippet(
     directive: CodeDirective,
     path: Path,
@@ -478,12 +522,14 @@ def _snippet(
         except (OSError, UnicodeError) as error:
             raise InputError(f"Cannot read code source in {path}:{directive.line}: {source}: {error}") from error
     content = cache[source]
-    if directive.lines:
-        try:
+    try:
+        if directive.region:
+            return extract_code_region(content, directive.region, source)
+        if directive.lines:
             return extract_code_range(content, directive.lines, source)
-        except InputError as error:
-            raise InputError(f"{error}; referenced from {path}:{directive.line}") from error
-    return content
+        return content
+    except InputError as error:
+        raise InputError(f"{error}; referenced from {path}:{directive.line}") from error
 
 
 def collect_code_sources(

@@ -9,6 +9,7 @@ Apache Spark for processing data in {{product-name}}.
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Spark job submission"
+        className: yt-icon-play
         gravityIcon: Play
         links:
           - text: "Choosing how to run Spark jobs"
@@ -46,6 +49,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Development and data"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Working with data in Spark SQL"
@@ -62,6 +66,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Troubleshooting"
+        className: yt-icon-magnifier
         gravityIcon: Magnifier
         links:
           - text: "Logs and event logs"

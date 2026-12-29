@@ -1,9 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 176" role="img" aria-label="YTsaurus Core">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9f2ff"/><stop offset="1" stop-color="#d9f7eb"/></linearGradient></defs>
-  <rect width="320" height="176" rx="20" fill="url(#bg)"/>
-  <g fill="none" stroke="#2667a8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="160" cy="51" rx="59" ry="22" fill="#fff"/>
-    <path d="M101 51v61c0 12 26 22 59 22s59-10 59-22V51M101 82c0 12 26 22 59 22s59-10 59-22" fill="#fff"/>
-    <path d="M80 88H48m224 0h-32M48 88l16-16M48 88l16 16m208-16-16-16m16 16-16 16"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 164" fill="none" role="img" aria-label="YTsaurus Core" data-gravity-icon="databases">
+  <!-- @gravity-ui/icons 2.23.0 · https://github.com/gravity-ui/icons
+The MIT License (MIT)
+
+Copyright (c) 2022 YANDEX LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+  -->
+  <style>
+    svg { color: #292e27 }
+    @media (prefers-color-scheme: dark) { svg { color: #eef5e7 } }
+  </style>
+  <!-- Stroke adaptation of @gravity-ui/icons/svgs/databases.svg -->
+  <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(101 2) scale(10)" stroke-width="0.35">
+      <ellipse cx="11" cy="3.5" rx="3.75" ry="1.75"/>
+      <path d="M7.25 3.5v1.6M14.75 3.5v6c0 .97-1.68 1.75-3.75 1.75-.84 0-1.62-.13-2.25-.35"/>
+      <ellipse fill="#ffb24c" cx="5" cy="6.5" rx="3.75" ry="1.75"/>
+      <path d="M1.25 6.5v6c0 .97 1.68 1.75 3.75 1.75s3.75-.78 3.75-1.75v-6"/>
+    </g>
+    <path d="M24 89h62m-15-15 15 15-15 15M274 89h62m-15-15 15 15-15 15"/>
+    <circle cx="24" cy="89" r="7" fill="#ffb24c"/>
   </g>
 </svg>

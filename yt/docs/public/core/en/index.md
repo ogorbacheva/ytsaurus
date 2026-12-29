@@ -9,6 +9,7 @@ Data storage, distributed computing, and cluster management.
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -27,6 +28,7 @@ blocks:
           theme: outlined
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     title: "Working with the platform"
     indent:
       top: s
@@ -39,6 +41,7 @@ blocks:
     children:
       - type: basic-card
         title: "Storage and Cypress"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "How Cypress works"
@@ -55,6 +58,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Dynamic tables and queues"
+        className: yt-icon-rectangles4
         gravityIcon: Rectangles4
         links:
           - text: "Table types"
@@ -77,6 +81,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Operations and jobs"
+        className: yt-icon-play
         gravityIcon: Play
         links:
           - text: "How operations run"
@@ -96,6 +101,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Resources and quotas"
+        className: yt-icon-speedometer
         gravityIcon: Speedometer
         links:
           - text: "Accounts and storage"
@@ -112,6 +118,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "APIs and integrations"
+        className: yt-icon-terminal
         gravityIcon: Terminal
         links:
           - text: "Choosing between HTTP and RPC"
@@ -128,6 +135,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "For administrators"
+        className: yt-icon-gear
         gravityIcon: Gear
         links:
           - text: "Cluster components"

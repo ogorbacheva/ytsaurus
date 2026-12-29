@@ -35,6 +35,7 @@ docs-viewer:
   - dark
   github-url-prefix: https://github.com/ytsaurus/ytsaurus/tree/main/yt/docs/public/flow
   index-page:
+    url: !include search-url.yaml
     hidden: true
     title: YTsaurus Flow
     description: Streaming data processing on YTsaurus

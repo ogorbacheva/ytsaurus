@@ -14,7 +14,7 @@ blocks:
     resetPaddings: true
     colSizes:
       all: 12
-      md: 6
+      md: 12
     children:
       - type: basic-card
         className: yt-landing-platform
@@ -22,73 +22,44 @@ blocks:
         border: none
         title: Как устроен YTsaurus
         text: |-
-          Как кластер хранит таблицы и распределяет вычисления между узлами.
+          **Доступ**
 
-          [Обзор платформы]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }})
+          - [UI]({{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }}) В веб-интерфейсе можно просматривать таблицы и следить за операциями. *Проверить в браузере, все ли столбцы загрузились в таблицу.*
+          - [CLI]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/cli/cli{{ docs-revision-query }}) Клиент командной строки позволяет работать с кластером из терминала или скрипта. *Вывести в терминал первые десять строк таблицы и проверить формат дат.*
+          - [SDK]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }}) Клиентские библиотеки позволяют читать и записывать данные и запускать операции из кода. *Загружать в таблицу новые заказы за день с помощью скрипта на Python.*
 
-          [Типы кластеров]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }}#clusters) · [Компоненты кластера]({{ core-docs-root }}/{{ lang }}/reference/components{{ docs-revision-query }})
+          **Вычисления**
+
+          - [YQL]({{ yql-docs-root }}/{{ lang }}/yql/{{ docs-revision-query }}) Язык запросов с синтаксисом, похожим на SQL. Запрос может выполняться как цепочка операций MapReduce. *Рассчитать выручку по городам, объединив таблицы заказов и клиентов.*
+          - [MapReduce]({{ core-docs-root }}/{{ lang }}/reference/data-processing/operations/mapreduce{{ docs-revision-query }}) Операция для параллельной обработки строк таблицы и группировки результатов по ключу. *Запускать по ночам обработку логов, чтобы подсчитать ошибки каждого типа за сутки.*
+          - [CHYT]({{ chyt-docs-root }}/{{ lang }}/getting-started/about-chyt{{ docs-revision-query }}) Позволяет выполнять аналитические SQL-запросы к таблицам {{product-name}} с помощью ClickHouse. *Сравнить на дашборде продажи по регионам за выбранный период.*
+          - [SPYT]({{ spyt-docs-root }}/{{ lang }}/getting-started/overview{{ docs-revision-query }}) Позволяет запускать приложения Apache Spark на ресурсах кластера. *Обновлять витрину продаж каждую ночь с помощью скрипта на PySpark.*
+          - [Flow]({{ flow-docs-root }}/{{ lang }}/about{{ docs-revision-query }}) Фреймворк для непрерывной обработки событий. Может читать сообщения из очереди и хранить состояние в динамических таблицах. *Считать в реальном времени, сколько поездок на такси началось за последние пять минут.*
+          - [FLYT]({{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#quick-start-guide) Позволяет обрабатывать потоки событий и пакеты данных в {{product-name}} с помощью Apache Flink. *Добавлять к каждому заказу регион покупателя из динамической таблицы с помощью Flink SQL.*
+          - [Планировщик]({{ core-docs-root }}/{{ lang }}/concepts/data-processing/scheduler/scheduler-and-pools{{ docs-revision-query }}) Распределяет ресурсы кластера между операциями с учётом настроек пулов. *Выделить отдельные пулы ресурсов для ночных расчётов и экспериментов аналитиков.*
+
+          **Хранение**
+
+          - [Статические таблицы]({{ core-docs-root }}/{{ lang }}/concepts/storage/static-tables{{ docs-revision-query }}) Подходят для чтения и обработки данных большими порциями. Строки можно дописывать, а таблицу — перезаписывать. *Собрать логи за месяц в одной таблице и обработать их для отчёта.*
+          - [Динамические таблицы]({{ core-docs-root }}/{{ lang }}/concepts/dynamic-tables/overview{{ docs-revision-query }}) В сортированных таблицах можно читать и менять отдельные строки по ключу. Упорядоченные таблицы подходят для записи потока событий. *Найти актуальную цену товара по его коду при открытии карточки в интернет-магазине.*
+          - [Очереди]({{ core-docs-root }}/{{ lang }}/reference/dynamic-tables/queues{{ docs-revision-query }}) Хранят сообщения в упорядоченных динамических таблицах. Каждый потребитель может читать их в своём темпе. *Передавать события о заказах через одну очередь в два сервиса — доставки и аналитики.*
+          - [Кипарис]({{ core-docs-root }}/{{ lang }}/concepts/storage/cypress{{ docs-revision-query }}) Кипарис хранит сведения о таблицах и файлах. В нём можно найти их по пути и настроить права доступа. *Дать команде доступ ко всем таблицам в каталоге проекта.*
+
+          [Обзор платформы]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }}) · [Как обрабатываются данные]({{ core-docs-root }}/{{ lang }}/concepts/data-processing/overview{{ docs-revision-query }}) · [Компоненты кластера]({{ core-docs-root }}/{{ lang }}/reference/components{{ docs-revision-query }})
       - type: basic-card
         className: yt-landing-quickstart
         animated: false
         border: none
-        title: Быстрый старт
+        title: С чего начать
         text: |-
-          **Попробовать локально**
-          [Запустить учебный кластер]({{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }})
+          **[Быстрый старт]({{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }})**
+          Вы запустите кластер локально, создадите таблицу и выполните запрос SELECT.
 
-          **Начать на готовом кластере**
-          [Выполнить первый запрос к таблице]({{ yql-docs-root }}/{{ lang }}/yql/{{ docs-revision-query }}#kak-poprobovat) · [Подключиться из Python]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }})
+          **[Первый запрос на YQL]({{ yql-docs-root }}/{{ lang }}/yql/{{ docs-revision-query }}#kak-poprobovat)**
+          На готовом кластере вы откроете вкладку Queries и выполните `SELECT "Hello, World!";`
 
-          **Установить кластер**
-          [Установка в Kubernetes]({{ core-docs-root }}/{{ lang }}/how-to-guides/install-ytsaurus{{ docs-revision-query }})
-
-  - type: card-layout-block
-    title: 'Выбрать по задаче'
-    colSizes:
-      all: 12
-      md: 4
-      sm: 6
-    children:
-      - type: basic-card
-        title: 'Начать работу с YTsaurus'
-        text: 'Запустить локальный кластер и выполнить первые команды.'
-        url: '{{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Хранить и организовывать данные'
-        text: 'Кипарис, статические таблицы, схемы, транзакции и файлы.'
-        url: '{{ core-docs-root }}/{{ lang }}/concepts/storage/cypress{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Построить low-latency сервис или очередь'
-        text: 'Динамические таблицы, транзакции, репликация и очереди.'
-        url: '{{ core-docs-root }}/{{ lang }}/concepts/dynamic-tables/overview{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Запустить пакетные вычисления'
-        text: 'Map, Reduce, MapReduce, Sort, Merge и Vanilla.'
-        url: '{{ core-docs-root }}/{{ lang }}/reference/data-processing/operations/overview{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Выполнить SQL-запрос'
-        text: 'Запускать запросы и смотреть историю через Query Tracker.'
-        url: '{{ core-docs-root }}/{{ lang }}/concepts/query-tracker/about{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Работать со Spark'
-        text: 'Запускать Spark-задачи поверх данных YTsaurus.'
-        url: '{{ spyt-docs-root }}/{{ lang }}/getting-started/launch{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Построить streaming pipeline'
-        text: 'Обрабатывать потоки через Spark Structured Streaming.'
-        url: '{{ spyt-docs-root }}/{{ lang }}/user-guide/streaming/index{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Обрабатывать события непрерывно'
-        text: 'Строить stateful-пайплайны потоковой обработки в YTsaurus Flow.'
-        url: '{{ flow-docs-root }}/{{ lang }}/quickstart{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Подключиться через API и инструменты'
-        text: 'Начать работу с Python API и клиентскими библиотеками.'
-        url: '{{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Установить и администрировать платформу'
-        text: 'Развернуть кластер, настроить компоненты и эксплуатацию.'
-        url: '{{ core-docs-root }}/{{ lang }}/how-to-guides/cluster-operations{{ docs-revision-query }}'
+          **[Установка в Kubernetes]({{ core-docs-root }}/{{ lang }}/how-to-guides/install-ytsaurus{{ docs-revision-query }})**
+          Как развернуть кластер YTsaurus с помощью оператора и установить веб-интерфейс.
 
   - type: card-layout-block
     title: 'Выбрать компонент'
@@ -171,6 +142,46 @@ blocks:
         border: true
 
   - type: content-layout-block
-    size: s
+    animated: false
+    resetPaddings: true
     textContent:
-      text: "_"
+      text: |-
+        <footer class="yt-site-footer">
+          <div class="yt-site-footer__title">YTsaurus в соцсетях</div>
+          <div class="yt-site-footer__social">
+            <a href="https://github.com/ytsaurus/ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-github.svg" alt="GitHub" width="44" height="44">
+              <span aria-hidden="true">GitHub</span>
+            </a>
+            <a href="https://t.me/ytsaurus_ru" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-telegram.svg" alt="Telegram" width="44" height="44">
+              <span aria-hidden="true">Telegram</span>
+            </a>
+            <a href="https://www.youtube.com/@ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-youtube.svg" alt="Youtube" width="44" height="44">
+              <span aria-hidden="true">Youtube</span>
+            </a>
+            <a href="https://stackoverflow.com/tags/ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-stackoverflow.svg" alt="Stackoverflow" width="44" height="44">
+              <span aria-hidden="true">Stackoverflow</span>
+            </a>
+            <a href="https://www.linkedin.com/company/ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/logo-linkedin.svg" alt="LinkedIn" width="44" height="44">
+              <span aria-hidden="true">LinkedIn</span>
+            </a>
+            <a href="https://ytsaurus.tech/ru/blog/rss.xml" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-rss.svg" alt="RSS" width="44" height="44">
+              <span aria-hidden="true">RSS</span>
+            </a>
+          </div>
+          <div class="yt-site-footer__notes">
+            <p>YTsaurus is a software distributed under the Apache License, Version 2.0. Feel free to contact the YTsaurus team directly at <a href="mailto:info@ytsaurus.tech">info@ytsaurus.tech</a></p>
+            <p>Apache®, Apache Spark™ and their logos are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. For the full trademark list, please refer to Trademarks. <a href="https://apache.org/">https://apache.org/</a></p>
+            <p>ClickHouse® is a trademark of ClickHouse, Inc. <a href="https://clickhouse.com">https://clickhouse.com</a></p>
+          </div>
+          <div class="yt-site-footer__bottom">
+            <a href="https://ytsaurus.tech/ru"><img src="https://storage.yandexcloud.net/ytsaurus-www/assets/logo-light.svg" alt="YTsaurus" width="165" height="34"></a>
+            <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noreferrer">Политика конфиденциальности</a>
+            <span>© {{ copyright-year }}</span>
+          </div>
+        </footer>

@@ -9,6 +9,7 @@ Apache Spark для обработки данных в {{product-name}}.
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Запуск Spark-задач"
+        className: yt-icon-play
         gravityIcon: Play
         links:
           - text: "Выбор способа запуска"
@@ -46,6 +49,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Разработка и данные"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Работа с данными через Spark SQL"
@@ -62,6 +66,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Диагностика"
+        className: yt-icon-magnifier
         gravityIcon: Magnifier
         links:
           - text: "Логи и Event log"

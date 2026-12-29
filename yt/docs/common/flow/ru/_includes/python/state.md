@@ -6,6 +6,18 @@
 
 {% endnote %}
 
+## Чтение полей сообщения {#payload}
+
+`Payload` сообщения позволяет обратиться к полю по имени колонки. Доступ через квадратные скобки декодирует текст как UTF-8 и вызывает `KeyError`, если поле отсутствует или равно NULL. Для двоичных данных используйте `get_raw()`. Метод возвращает сохранённое значение без декодирования или `None`, если поле отсутствует или равно NULL.
+
+```python
+payload = message.payload
+word = payload["word"]
+data = payload.get_raw("data")
+```
+
+`payload.as_mapping()` возвращает представление только для чтения с тем же декодированием, что и при доступе через квадратные скобки. Представление пропускает отсутствующие колонки и колонки со значением NULL и поддерживает `view.get(name, default)`. Второй аргумент `payload.get(name, value_type)` задаёт тип. Например, `str` декодирует байты как UTF-8.
+
 ## YSON State {#yson-state}
 
 Самый простой способ работы со стейтом -- YSON-формат. Стейт хранится как словарь Python, автоматически сериализуемый в YSON:
@@ -22,9 +34,9 @@ state = ctx.state("state-name", message)
 
 Пример из [WordCount](../../../python/examples/wordcount.md):
 
-{% code '/yt/yt/flow/examples/python/word_count/word_count_mapper.py' lang='python' lines='[BEGIN word_count_mapper]-[END word_count_mapper]' %}
+{% code '/yt/yt/flow/examples/python/word_count/__main__.py' lang='python' %}
 
-Здесь стейт привязан к ключу сообщения (определяемому через `group_by_schema` в [спеке](../../../concepts/glossary.md#spec-and-dynamic-spec)). Для каждого уникального ключа хранится свой независимый стейт.
+Здесь стейт привязан к ключу сообщения (определяемому через `group_by_schema` в [спеке](../../../concepts/glossary.md#spec-and-dynamic-spec)). Для каждого уникального ключа хранится свой независимый стейт. SDK сохраняет изменения словаря в конце батча.
 
 ## Raw State {#raw-state}
 
@@ -54,8 +66,6 @@ state_accessor = ctx.proto_state("state-name", message, TJoinState)
 - `clear()` -- удалить стейт.
 - `get_or_default(default=None)` -- получить значение или вернуть default. Если default не указан, возвращает пустой экземпляр Proto-класса.
 
-
-
 ## External State {#external-state}
 
 Внешний стейт в формате строк таблицы работает как Payload и предоставляет dict-like доступ к полям:
@@ -69,19 +79,16 @@ state = ctx.external_state("/state-name", message)
 Возвращает `ExternalStateAccessor`, который одновременно является `Payload`:
 - `state.get("field")` -- чтение поля.
 - `state["field"]` -- dict-like чтение поля.
+- `state.update(...)` — обновить указанные колонки, сохранив остальные.
 - `state.to_builder()` -- получить `PayloadBuilder` с текущими значениями.
 - `state.set(payload)` -- сохранить новое значение (принимает Payload от `builder.finish()`).
 - `state.clear()` -- удалить стейт.
 
-Пример из [Shuffle](../../../python/examples/shuffle.md) (EventReducer):
+Пример из [Shuffle](../../../python/examples/shuffle.md) (`reduce_event`):
 
-{% code '/yt/yt/flow/examples/python/shuffle/event_reducer.py' lang='python' lines='[BEGIN event_reducer]-[END event_reducer]' %}
+{% code '/yt/yt/flow/examples/python/shuffle/__main__.py#shuffle_reducer' lang='python' %}
 
-Паттерн работы с external state:
-1. Получить текущее состояние через `ctx.external_state(...)`.
-2. Создать билдер через `state.to_builder()`.
-3. Обновить нужные поля через `builder.set(...)`.
-4. Сохранить через `state.set(builder.finish())`.
+`reduce_event` читает текущий счётчик, подставляет ноль при его отсутствии и сохраняет увеличенное значение через `state.update(...)`. Остальные колонки сохраняются. Чтобы явно подготовить новую строку, вызовите `state.to_builder()`, задайте нужные поля и передайте `builder.finish()` в `state.set()`.
 
 Для внешнего protobuf-стейта используйте `ctx.proto_external_state(name, message_or_timer, proto_class)`. Метод `get()` возвращает независимый снапшот сообщения или `None`, а `get_or_default()` — снапшот или новое пустое сообщение без создания стейта. Сохраняйте изменения явно через `set(value)`; `clear()` сбрасывает стейт. Нужны менеджер с поддержкой protobuf и соответствующий класс сообщения. Выбор аксессора не меняет формат строкового менеджера. Условия использования, доступность и ошибки описаны в разделе [Внешний стейт в формате protobuf](../../../python/external-state.md#proto-external-state).
 
@@ -103,7 +110,7 @@ def on_timer(self, timer, output, ctx):
 
 Пример из [WaitClickJoin](../../../python/examples/wait_click_join.md) (JoinProcessFunction):
 
-{% code '/yt/yt/flow/examples/python/wait_click_join/join_process_function.py' lang='python' lines='[BEGIN on_timer]-[END on_timer]' keep-indents %}
+{% code '/yt/yt/flow/examples/python/wait_click_join/__main__.py' lang='python' lines='[BEGIN on_timer]-[END on_timer]' keep-indents %}
 
 ## Привязка стейта к ключу {#group-by-schema}
 

@@ -6,7 +6,9 @@ component=${1:?module}
 revision=${2:?revision}
 version=${3:-}
 tools=yt/docs/tools
-registry=$tools/docs-modules.json
+registry=$tools/docs-modules.yaml
+# Release branches cut before the registry migration still use JSON.
+if [[ ! -f "$registry" && -n "$version" ]]; then registry=$tools/docs-modules.json; fi
 # Pre-export CHYT branches keep the same assembler interface in .github.
 if [[ ! -f "$tools/assemble-modular-docs.py" && -n "$version" ]]; then
     tools=.github/scripts
@@ -17,9 +19,17 @@ output="build-output-md/$component"
 
 mode=(--public-head-preview)
 if [[ -n "$version" ]]; then
-    routes=$(jq -ce --arg version "$version" --arg component "$component" '
-        .modules | map({key: .name, value: (if .name == $component then "?version=" + $version else "" end)})
-        | from_entries' "$registry")
+    routes=$(python3 - "$registry" "$component" "$version" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+import yaml
+
+registry, selected, version = sys.argv[1:]
+modules = yaml.safe_load(Path(registry).read_text())["modules"]
+print(json.dumps({m["name"]: "?version=" + version if m["name"] == selected else "" for m in modules}))
+PYTHON
+    )
     mode=(--public-version-preview --route-queries "$routes")
 fi
 

@@ -9,6 +9,7 @@ ClickHouse queries on data stored in {{product-name}}.
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Querying data"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Reading and writing tables"
@@ -46,6 +49,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Clique management"
+        className: yt-icon-server
         gravityIcon: Server
         links:
           - text: "Creating and starting a clique"
@@ -62,6 +66,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Troubleshooting"
+        className: yt-icon-magnifier
         gravityIcon: Magnifier
         links:
           - text: "Query logs"

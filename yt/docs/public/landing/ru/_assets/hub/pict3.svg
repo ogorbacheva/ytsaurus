@@ -1,9 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 176" role="img" aria-label="CHYT">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2c9"/><stop offset="1" stop-color="#ffe4d6"/></linearGradient></defs>
-  <rect width="320" height="176" rx="20" fill="url(#bg)"/>
-  <g fill="#fff" stroke="#bd7200" stroke-width="6">
-    <rect x="62" y="91" width="38" height="43" rx="7"/><rect x="115" y="70" width="38" height="64" rx="7"/><rect x="168" y="48" width="38" height="86" rx="7"/><rect x="221" y="78" width="38" height="56" rx="7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 164" fill="none" role="img" aria-label="CHYT" data-gravity-icon="chart-column">
+  <!-- @gravity-ui/icons 2.23.0 · https://github.com/gravity-ui/icons
+The MIT License (MIT)
+
+Copyright (c) 2022 YANDEX LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+  -->
+  <style>
+    svg { color: #292e27 }
+    @media (prefers-color-scheme: dark) { svg { color: #eef5e7 } }
+  </style>
+  <!-- Stroke adaptation of @gravity-ui/icons/svgs/chart-column.svg -->
+  <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="92" width="56" height="51" rx="9"/>
+    <rect x="113" y="65" width="56" height="78" rx="9"/>
+    <rect x="192" y="47" width="56" height="96" rx="9" fill="#ffb24c"/>
+    <rect x="271" y="79" width="56" height="64" rx="9"/>
+    <path d="M44 62C84 20 122 54 160 36S232 2 316 44"/>
+    <circle cx="44" cy="62" r="8" fill="#ffb24c"/>
+    <circle cx="316" cy="44" r="8" fill="#ffb24c"/>
   </g>
-  <path d="M69 68c30-28 57 5 87-14s58-22 95-2" fill="none" stroke="#bd7200" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="69" cy="68" r="7" fill="#bd7200"/><circle cx="251" cy="52" r="7" fill="#bd7200"/>
 </svg>

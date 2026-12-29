@@ -21,7 +21,7 @@ All accessors provide the same set of methods: `get()`, `set(value)`, `clear()`,
 
 ## Changing the value in place {#in-place}
 
-The live-value behavior in this section applies to internal accessors. Protobuf external accessors return independent snapshots and require explicit `set()` calls to save changes.
+Writable internal YSON and Protobuf accessors track changes made to mutable values during a batch. Protobuf external accessors return independent snapshots and require an explicit `set()` to save a change.
 
 The value returned by `get()` and `get_or_default()` is live: it is decoded once per key and batch, every accessor for that key returns the same object, and the changes made to it are written to the state at the end of the batch without a `set()` call. Nothing is written when the value did not change. The default from `get_or_default()` is attached to the key but not written: it can be changed right away, and it becomes the state value only once it is changed, so an untouched default creates no row in the state table:
 
@@ -65,13 +65,13 @@ state = ctx.state("state-name", timer)
 || `get_or_default(default)` | `dict` | Return the current value, or `default` (written only once you change it) ||
 |#
 
-### Example from WordCount {#wordcount-example}
+### Word Count example {#wordcount-example}
 
-{% code '/yt/yt/flow/examples/python/word_count/word_count_mapper.py' lang='python' lines='[BEGIN word_count_mapper]-[END word_count_mapper]' %}
+{% code '/yt/yt/flow/examples/python/word_count/__main__.py' lang='python' %}
 
-[Full source code]({{source-root}}/yt/yt/flow/examples/python/word_count/word_count_mapper.py)
+[Full source code]({{source-root}}/yt/yt/flow/examples/python/word_count/__main__.py)
 
-Here, the state is tied to the [message](../../../concepts/glossary.md#message) key (defined via `group_by_schema` in the [spec](../../../concepts/glossary.md#spec-and-dynamic-spec)). Each unique word has its own independent counter.
+Here, the state is tied to the [message](../../../concepts/glossary.md#message) key (defined via `group_by_schema` in the [spec](../../../concepts/glossary.md#spec-and-dynamic-spec)). Each word has its own counter. The handler increments the attached dictionary in place.
 
 ## RawStateAccessor {#raw-state-accessor}
 
@@ -150,8 +150,6 @@ The `get_or_default()` method with no arguments returns an empty instance of the
 
 {% endnote %}
 
-
-
 ## Configuration in the static spec {#static-spec}
 
 Internal State doesn’t require you to create external tables. States are automatically stored in Flow’s internal tables.
@@ -176,4 +174,3 @@ If the state name isn’t declared in `internal_states`, calling it via `ctx.sta
 - [Stateful processing (concept)](../../../concepts/stateful.md)
 - [Internal State (Java)](../../../java/internal-state.md)
 - [WordCount example](../../../python/examples/wordcount.md)
-

@@ -14,7 +14,7 @@ blocks:
     resetPaddings: true
     colSizes:
       all: 12
-      md: 6
+      md: 12
     children:
       - type: basic-card
         className: yt-landing-platform
@@ -22,73 +22,44 @@ blocks:
         border: none
         title: How {{product-name}} works
         text: |-
-          How a cluster stores tables and distributes computations across nodes.
+          **Access**
 
-          [Platform overview]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }})
+          - [UI]({{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }}) Use the web interface to explore tables and monitor operations. *Checking in a browser that all columns were loaded into a table.*
+          - [CLI]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/cli/cli{{ docs-revision-query }}) The command-line client connects your terminal or shell script to the cluster. *Printing the first ten rows of a table in the terminal to check the date format.*
+          - [SDK]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }}) Use client libraries to read and write data and run operations from your code. *Loading each day’s new orders into a table with a Python script.*
 
-          [Cluster types]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }}#clusters) · [Cluster components]({{ core-docs-root }}/{{ lang }}/reference/components{{ docs-revision-query }})
+          **Compute**
+
+          - [YQL]({{ yql-docs-root }}/{{ lang }}/yql/{{ docs-revision-query }}) A SQL-like query language. A query can run as a series of MapReduce operations. *Joining the orders and customers tables to calculate revenue by city.*
+          - [MapReduce]({{ core-docs-root }}/{{ lang }}/reference/data-processing/operations/mapreduce{{ docs-revision-query }}) An operation that processes table rows in parallel and groups the results by key. *Running a nightly job to count errors by type in the day’s logs.*
+          - [CHYT]({{ chyt-docs-root }}/{{ lang }}/getting-started/about-chyt{{ docs-revision-query }}) Run analytical SQL queries on {{product-name}} tables with ClickHouse. *Comparing sales across regions for a selected period on a dashboard.*
+          - [SPYT]({{ spyt-docs-root }}/{{ lang }}/getting-started/overview{{ docs-revision-query }}) Run Apache Spark applications on cluster resources. *Updating a sales data mart every night with a PySpark script.*
+          - [Flow]({{ flow-docs-root }}/{{ lang }}/about{{ docs-revision-query }}) A stream processing framework that can read from queues and store state in dynamic tables. *Tracking how many taxi trips started in the last five minutes as new events arrive.*
+          - [FLYT]({{ flyt-docs-root }}/{{ lang }}/reference/flink-connector-ytsaurus{{ docs-revision-query }}#quick-start-guide) Use Apache Flink to process streams and batches of data in {{product-name}}. *Using Flink SQL to add the customer’s region from a dynamic table to each incoming order.*
+          - [Scheduler]({{ core-docs-root }}/{{ lang }}/concepts/data-processing/scheduler/scheduler-and-pools{{ docs-revision-query }}) Allocates cluster resources to operations based on pool settings. *Allocating separate resource pools for nightly jobs and analysts’ experiments.*
+
+          **Storage**
+
+          - [Static tables]({{ core-docs-root }}/{{ lang }}/concepts/storage/static-tables{{ docs-revision-query }}) Store data for bulk reading and processing. You can append rows or overwrite the table. *Storing a month’s logs in one table and processing them for a report.*
+          - [Dynamic tables]({{ core-docs-root }}/{{ lang }}/concepts/dynamic-tables/overview{{ docs-revision-query }}) Read and update rows by key in sorted tables or record a stream of events in ordered tables. *Looking up the current price by product ID when a shopper opens a product page.*
+          - [Queues]({{ core-docs-root }}/{{ lang }}/reference/dynamic-tables/queues{{ docs-revision-query }}) Store messages in ordered dynamic tables. Each consumer can read at its own pace. *Letting the delivery and analytics services read order events independently from the same queue.*
+          - [Cypress]({{ core-docs-root }}/{{ lang }}/concepts/storage/cypress{{ docs-revision-query }}) Cypress stores information about tables and files. You can look them up by path and manage access permissions. *Granting the team access to all tables in the project directory.*
+
+          [Platform overview]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }}) · [How data is processed]({{ core-docs-root }}/{{ lang }}/concepts/data-processing/overview{{ docs-revision-query }}) · [Cluster components]({{ core-docs-root }}/{{ lang }}/reference/components{{ docs-revision-query }})
       - type: basic-card
         className: yt-landing-quickstart
         animated: false
         border: none
-        title: Quick start
+        title: Where to start
         text: |-
-          **Try it locally**
-          [Launch a local test cluster]({{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }})
+          **[Quick start]({{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }})**
+          Run a cluster on your computer, create a table, and run a SELECT query.
 
-          **Use an existing cluster**
-          [Run your first table query]({{ yql-docs-root }}/{{ lang }}/yql/{{ docs-revision-query }}#how-to-try) · [Connect from Python]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }})
+          **[Your first YQL query]({{ yql-docs-root }}/{{ lang }}/yql/{{ docs-revision-query }}#how-to-try)**
+          On an existing cluster, open the Queries tab and run `SELECT "Hello, World!";`
 
-          **Set up a cluster**
-          [Install on Kubernetes]({{ core-docs-root }}/{{ lang }}/how-to-guides/install-ytsaurus{{ docs-revision-query }})
-
-  - type: card-layout-block
-    title: 'Browse by task'
-    colSizes:
-      all: 12
-      md: 4
-      sm: 6
-    children:
-      - type: basic-card
-        title: 'Get started with {{product-name}}'
-        text: 'Start a local cluster and run your first commands.'
-        url: '{{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Store and organize data'
-        text: 'Cypress, static tables, schemas, transactions, and files.'
-        url: '{{ core-docs-root }}/{{ lang }}/concepts/storage/cypress{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Build a low-latency service or queue'
-        text: 'Dynamic tables, transactions, replication, and queues.'
-        url: '{{ core-docs-root }}/{{ lang }}/concepts/dynamic-tables/overview{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Run batch operations'
-        text: 'Map, Reduce, MapReduce, Sort, Merge, and Vanilla.'
-        url: '{{ core-docs-root }}/{{ lang }}/reference/data-processing/operations/overview{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Run a SQL query'
-        text: 'Run queries and view your query history in Query Tracker.'
-        url: '{{ core-docs-root }}/{{ lang }}/concepts/query-tracker/about{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Work with Spark'
-        text: 'Run Spark jobs on data stored in {{product-name}}.'
-        url: '{{ spyt-docs-root }}/{{ lang }}/getting-started/launch{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Build a streaming pipeline'
-        text: 'Process data streams with Spark Structured Streaming.'
-        url: '{{ spyt-docs-root }}/{{ lang }}/user-guide/streaming/index{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Process events continuously'
-        text: 'Build stateful streaming pipelines in {{product-name}} Flow.'
-        url: '{{ flow-docs-root }}/{{ lang }}/quickstart{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Connect using APIs and tools'
-        text: 'Get started with the Python API and client libraries.'
-        url: '{{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }}'
-      - type: basic-card
-        title: 'Install and administer the platform'
-        text: 'Deploy a cluster, configure its components, and manage day-to-day operations.'
-        url: '{{ core-docs-root }}/{{ lang }}/how-to-guides/cluster-operations{{ docs-revision-query }}'
+          **[Kubernetes installation]({{ core-docs-root }}/{{ lang }}/how-to-guides/install-ytsaurus{{ docs-revision-query }})**
+          How to deploy a YTsaurus cluster with the Kubernetes operator and install the web interface.
 
   - type: card-layout-block
     title: 'Browse by component'
@@ -171,6 +142,46 @@ blocks:
         border: true
 
   - type: content-layout-block
-    size: s
+    animated: false
+    resetPaddings: true
     textContent:
-      text: "_"
+      text: |-
+        <footer class="yt-site-footer">
+          <div class="yt-site-footer__title">YTsaurus on social media</div>
+          <div class="yt-site-footer__social">
+            <a href="https://github.com/ytsaurus/ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-github.svg" alt="GitHub" width="44" height="44">
+              <span aria-hidden="true">GitHub</span>
+            </a>
+            <a href="https://t.me/ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-telegram.svg" alt="Telegram" width="44" height="44">
+              <span aria-hidden="true">Telegram</span>
+            </a>
+            <a href="https://www.youtube.com/@ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-youtube.svg" alt="Youtube" width="44" height="44">
+              <span aria-hidden="true">Youtube</span>
+            </a>
+            <a href="https://stackoverflow.com/tags/ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-stackoverflow.svg" alt="Stackoverflow" width="44" height="44">
+              <span aria-hidden="true">Stackoverflow</span>
+            </a>
+            <a href="https://www.linkedin.com/company/ytsaurus" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/logo-linkedin.svg" alt="LinkedIn" width="44" height="44">
+              <span aria-hidden="true">LinkedIn</span>
+            </a>
+            <a href="https://ytsaurus.tech/blog/rss.xml" target="_blank" rel="noreferrer">
+              <img src="https://storage.yandexcloud.net/ytsaurus-www/assets/social-icon-rss.svg" alt="RSS" width="44" height="44">
+              <span aria-hidden="true">RSS</span>
+            </a>
+          </div>
+          <div class="yt-site-footer__notes">
+            <p>YTsaurus is a software distributed under the Apache License, Version 2.0. Feel free to contact the YTsaurus team directly at <a href="mailto:info@ytsaurus.tech">info@ytsaurus.tech</a></p>
+            <p>Apache®, Apache Spark™ and their logos are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. For the full trademark list, please refer to Trademarks. <a href="https://apache.org/">https://apache.org/</a></p>
+            <p>ClickHouse® is a trademark of ClickHouse, Inc. <a href="https://clickhouse.com">https://clickhouse.com</a></p>
+          </div>
+          <div class="yt-site-footer__bottom">
+            <a href="https://ytsaurus.tech/en"><img src="https://storage.yandexcloud.net/ytsaurus-www/assets/logo-light.svg" alt="YTsaurus" width="165" height="34"></a>
+            <a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer">Privacy policy</a>
+            <span>© {{ copyright-year }}</span>
+          </div>
+        </footer>

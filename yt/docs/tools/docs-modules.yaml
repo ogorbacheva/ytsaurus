@@ -1,0 +1,293 @@
+# One record per public module. Paths are relative to the repository or to prefix.
+# Run tools/sync_build_manifests.py after changes. Do not edit generated blocks.
+schema_version: 1
+trunk:
+  arcadia: {branch: trunk}
+  github: {branch: main}
+
+# Shared inputs use GitHub paths. A trailing /** covers the whole subtree.
+shared_dependencies:
+  - yt/docs/public/config/presets.yaml
+  - yt/docs/public/config/search-projects.yaml
+  - yt/docs/public/config/yfm-config.inc
+  - yt/docs/public/navigation/**
+  - yt/docs/tools/docs-modules.yaml
+  - yt/docs/tools/docs_modules.py
+  - yt/docs/tools/assemble-modular-docs.py
+  - yt/docs/tools/docs_inputs.py
+  - yt/docs/tools/docs_template_vars.py
+  - .github/scripts/docs/build-docs.sh
+
+# release.source: trunk, release_branch (X.Y) or release_tag (X.Y.Z).
+# External sources use an immutable commit and a local checkout prefix.
+modules:
+
+  - name: landing
+    project_name: landing
+    viewer_url: https://common-ytsaurus---landing.viewer.ydocs.io
+    languages: ["ru", "en"]
+    common: false
+    storage_prefix: landing
+    source_project_name: yt-new-docs-landing
+    release:
+      source: trunk
+
+  - name: core
+    project_name: core
+    viewer_url: https://common-ytsaurus---core.viewer.ydocs.io
+    languages: ["ru", "en"]
+    common: true
+    storage_prefix: core
+    source_project_name: yt-new-docs-core
+    release:
+      source: trunk
+    dependencies:
+      - repository: self
+        prefix: yt/python/examples
+        paths:
+          - batch_client/example.py
+          - dataclass_typed/example.py
+          - dynamic_tables_rpc/example.py
+          - files/example.py
+          - files_typed/example.py
+          - gevent/example.py
+          - grep_typed/example.py
+          - job_decorators/example.py
+          - job_decorators_typed/example.py
+          - map_reduce/example.py
+          - map_reduce_multiple_intermediate_streams_typed/example.py
+          - map_reduce_typed/example.py
+          - multiple_input_multiple_output_reduce/example.py
+          - multiple_input_multiple_output_reduce_typed/example.py
+          - multiple_input_reduce/example.py
+          - multiple_input_reduce_typed/example.py
+          - prepare_operation_typed/example.py
+          - simple_map/example.py
+          - simple_map_typed/example.py
+          - simple_reduce/example.py
+          - simple_reduce_typed/example.py
+          - simple_rpc/example.py
+          - spec_builder_typed/example.py
+          - table_read_write/example.py
+          - table_read_write_typed/example.py
+          - table_schema_typed/example.py
+          - table_switches/example.py
+          - table_switches_typed/example.py
+          - yson_string_proxy/example.py
+      - repository: self
+        prefix: yt/cpp/mapreduce/examples/tutorial
+        paths:
+          - batch_request/main.cpp
+          - dyntable_get_insert/main.cpp
+          - job_statistics/main.cpp
+          - join_reduce_tnode/main.cpp
+          - map_tnode_with_file/main.cpp
+          - mapreduce_lambda/main.cpp
+          - mapreduce_protobuf/main.cpp
+          - multiple_input_multiple_output_reduce_protobuf/data.proto
+          - multiple_input_multiple_output_reduce_protobuf/main.cpp
+          - multiple_input_multiple_output_reduce_tnode/main.cpp
+          - multiple_input_reduce_tnode/main.cpp
+          - operation_tracker/main.cpp
+          - pass_table_as_file/main.cpp
+          - prepare_operation/grepper.proto
+          - prepare_operation/main.cpp
+          - protobuf_complex_types/data.proto
+          - protobuf_complex_types/main.cpp
+          - simple_map_lambda/main.cpp
+          - simple_map_protobuf/data.proto
+          - simple_map_protobuf/main.cpp
+          - simple_map_tnode/main.cpp
+          - simple_reduce_tnode/main.cpp
+          - stateful_map_tnode/main.cpp
+          - table_read_write_tnode/main.cpp
+      - repository: self
+        prefix: yt/java/ytsaurus-client-examples
+        paths:
+          - cypress-operations-example/src/main/java/tech/ytsaurus/example/ExampleCypressOperations.java
+          - dynamic-table-example/src/main/java/tech/ytsaurus/example/ExampleDynamicTable.java
+          - map-entity-example/src/main/java/tech/ytsaurus/example/ExampleMapEntity.java
+          - map-reduce-entity-example/src/main/java/tech/ytsaurus/example/ExampleMapReduceEntity.java
+          - map-reduce-ytree-example/src/main/java/tech/ytsaurus/example/ExampleMapReduceYTree.java
+          - map-ytree-example/src/main/java/tech/ytsaurus/example/ExampleMapYTree.java
+          - read-write-entity-example/src/main/java/tech/ytsaurus/example/ExampleReadWriteEntity.java
+          - read-write-ytree-example/src/main/java/tech/ytsaurus/example/ExampleReadWriteYTree.java
+          - reduce-entity-example/src/main/java/tech/ytsaurus/example/ExampleReduceEntity.java
+          - reduce-ytree-example/src/main/java/tech/ytsaurus/example/ExampleReduceYTree.java
+
+  - name: spyt
+    project_name: spyt
+    viewer_url: https://common-ytsaurus---spyt.viewer.ydocs.io
+    languages: ["ru", "en"]
+    common: true
+    storage_prefix: spyt
+    source_project_name: yt-new-docs-spyt
+    release:
+      source: trunk
+    dependencies:
+      - repository: ytsaurus/ytsaurus-spyt
+        ref: f3cc97cd1aa9acb5c2f98a54f11e0c53d5b90cf2
+        prefix: yt/spark/spark-over-yt
+        paths:
+          - examples/java/src/main/java/tech/ytsaurus/spyt/example/GroupingExample.java
+          - examples/java/src/main/java/tech/ytsaurus/spyt/example/SmokeTest.java
+          - examples/java/src/main/java/tech/ytsaurus/spyt/example/UdfExample.java
+
+  - name: chyt
+    project_name: chyt
+    viewer_url: https://common-ytsaurus---chyt.viewer.ydocs.io
+    languages: ["ru", "en"]
+    common: true
+    storage_prefix: chyt
+    source_project_name: yt-new-docs-chyt
+    release:
+      source: trunk
+
+  - name: yql
+    project_name: yql
+    viewer_url: https://common-ytsaurus---yql.viewer.ydocs.io
+    languages: ["ru", "en"]
+    common: false
+    storage_prefix: yql
+    source_project_name: yt-new-docs-yql
+    release:
+      source: trunk
+
+  - name: flow
+    project_name: flow
+    viewer_url: https://common-ytsaurus---flow.viewer.ydocs.io
+    languages: ["ru", "en"]
+    common: true
+    storage_prefix: flow
+    source_project_name: yt-new-docs-flow
+    release:
+      source: trunk
+    dependencies:
+      - repository: self
+        prefix: yt/yt/flow/examples
+        paths:
+          - cpp/async_request/lib/async_request_functions.cpp
+          - cpp/log_parser/lib/log_line_parser.cpp
+          - cpp/log_parser/lib/log_parser_process_function.cpp
+          - cpp/log_parser/lib/log_parser_process_function.h
+          - cpp/proto_parser/lib/proto_parser_function.cpp
+          - cpp/proto_parser/lib/proto_parser_function.h
+          - cpp/retryable_async_request/lib/retryable_async_request_functions.cpp
+          - cpp/shuffle/lib/shuffle_functions.cpp
+          - cpp/url_downloader/lib/url_downloader_functions.cpp
+          - cpp/wait_click_join/lib/wait_click_join_functions.cpp
+          - cpp/word_count/lib/word_count_functions.cpp
+          - cpp/word_count/main.cpp
+          - go/async_request/main.go
+          - go/async_request/request_processor.go
+          - go/async_request/state_keeper.go
+          - go/external_state_join/lookup_join.go
+          - go/external_state_join/main.go
+          - go/retryable_async_request/main.go
+          - go/retryable_async_request/request_processor.go
+          - go/retryable_async_request/state_keeper.go
+          - go/shuffle/event_mapper.go
+          - go/shuffle/event_reducer.go
+          - go/shuffle/event_reducer_test.go
+          - go/shuffle/main.go
+          - go/static_table_join/enricher.go
+          - go/static_table_join/main.go
+          - go/static_table_join/reference_loader.go
+          - go/static_table_join/test/pipeline.yson
+          - go/url_downloader/main.go
+          - go/url_downloader/url_download_function.go
+          - go/wait_click_join/join_function.go
+          - go/wait_click_join/main.go
+          - go/word_count/gotest/ya.make
+          - go/word_count/main.go
+          - go/word_count/test/pipeline.yson
+          - go/word_count/test/test_wordcount.py
+          - go/word_count/test/ya.make
+          - go/word_count/word_count_mapper.go
+          - go/word_count/word_count_mapper_test.go
+          - go/word_count/ya.make
+          - java/async_request/async_request/src/main/java/tech/ytsaurus/flow/examples/asyncrequest/PipelineMain.java
+          - java/async_request/async_request/src/main/java/tech/ytsaurus/flow/examples/asyncrequest/RequestProcessorFunction.java
+          - java/async_request/async_request/src/main/java/tech/ytsaurus/flow/examples/asyncrequest/StateKeeperFunction.java
+          - java/external_state_join/external_state_join/src/main/java/tech/ytsaurus/flow/examples/externalstatejoin/LookupJoinFunction.java
+          - java/retryable_async_request/retryable_async_request/src/main/java/tech/ytsaurus/flow/examples/retryableasyncrequest/PipelineMain.java
+          - java/retryable_async_request/retryable_async_request/src/main/java/tech/ytsaurus/flow/examples/retryableasyncrequest/RequestProcessorFunction.java
+          - java/retryable_async_request/retryable_async_request/src/main/java/tech/ytsaurus/flow/examples/retryableasyncrequest/StateKeeperFunction.java
+          - java/retryable_async_request/retryable_async_request/src/main/java/tech/ytsaurus/flow/examples/retryableasyncrequest/model/RequestState.java
+          - java/shuffle/shuffle/src/main/java/tech/ytsaurus/flow/examples/shuffle/EventMapper.java
+          - java/shuffle/shuffle/src/main/java/tech/ytsaurus/flow/examples/shuffle/EventReducer.java
+          - java/shuffle/shuffle/src/main/java/tech/ytsaurus/flow/examples/shuffle/PipelineMain.java
+          - java/static_table_join/static_table_join/src/main/java/tech/ytsaurus/flow/examples/statictablejoin/EnricherFunction.java
+          - java/static_table_join/static_table_join/src/main/java/tech/ytsaurus/flow/examples/statictablejoin/ReferenceLoaderFunction.java
+          - java/url_downloader/url_downloader/src/main/java/tech/ytsaurus/flow/examples/urldownloader/PipelineMain.java
+          - java/url_downloader/url_downloader/src/main/java/tech/ytsaurus/flow/examples/urldownloader/UrlDownloadFunction.java
+          - java/url_downloader/url_downloader/src/main/java/tech/ytsaurus/flow/examples/urldownloader/UrlDownloaderComputationContext.java
+          - java/url_downloader/url_downloader/src/main/java/tech/ytsaurus/flow/examples/urldownloader/model/HostState.java
+          - java/wait_click_join/wait_click_join/src/main/java/tech/ytsaurus/flow/examples/waitclickjoin/JoinProcessFunction.java
+          - java/wait_click_join/wait_click_join/src/main/java/tech/ytsaurus/flow/examples/waitclickjoin/PipelineConfiguration.java
+          - java/wait_click_join/wait_click_join/src/main/java/tech/ytsaurus/flow/examples/waitclickjoin/PipelineMain.java
+          - java/wait_click_join/wait_click_join/src/main/java/tech/ytsaurus/flow/examples/waitclickjoin/model/Action.java
+          - java/wait_click_join/wait_click_join/src/main/java/tech/ytsaurus/flow/examples/waitclickjoin/model/Hit.java
+          - java/wait_click_join/wait_click_join/src/main/java/tech/ytsaurus/flow/examples/waitclickjoin/model/JoinedAction.java
+          - java/wait_click_join/wait_click_join/src/test/java/tech/ytsaurus/flow/examples/waitclickjoin/JoinProcessFunctionTest.java
+          - java/word_count/wordcount/src/main/java/tech/ytsaurus/flow/examples/wordcount/WordCountApplication.java
+          - java/word_count/wordcount/src/main/java/tech/ytsaurus/flow/examples/wordcount/WordCountMapper.java
+          - java/word_count/wordcount/src/main/java/tech/ytsaurus/flow/examples/wordcount/model/Word.java
+          - kotlin/async_request/async_request/src/main/kotlin/tech/ytsaurus/flow/examples/asyncrequest/PipelineMain.kt
+          - kotlin/async_request/async_request/src/main/kotlin/tech/ytsaurus/flow/examples/asyncrequest/RequestProcessorFunction.kt
+          - kotlin/async_request/async_request/src/main/kotlin/tech/ytsaurus/flow/examples/asyncrequest/StateKeeperFunction.kt
+          - kotlin/external_state_join/external_state_join/src/main/kotlin/tech/ytsaurus/flow/examples/externalstatejoin/LookupJoin.kt
+          - kotlin/retryable_async_request/retryable_async_request/src/main/kotlin/tech/ytsaurus/flow/examples/retryableasyncrequest/PipelineMain.kt
+          - kotlin/retryable_async_request/retryable_async_request/src/main/kotlin/tech/ytsaurus/flow/examples/retryableasyncrequest/RequestProcessorFunction.kt
+          - kotlin/retryable_async_request/retryable_async_request/src/main/kotlin/tech/ytsaurus/flow/examples/retryableasyncrequest/StateKeeperFunction.kt
+          - kotlin/retryable_async_request/retryable_async_request/src/main/kotlin/tech/ytsaurus/flow/examples/retryableasyncrequest/model/RequestState.kt
+          - kotlin/shuffle/shuffle/src/main/kotlin/tech/ytsaurus/flow/examples/shuffle/EventMapper.kt
+          - kotlin/shuffle/shuffle/src/main/kotlin/tech/ytsaurus/flow/examples/shuffle/EventReducer.kt
+          - kotlin/shuffle/shuffle/src/main/kotlin/tech/ytsaurus/flow/examples/shuffle/PipelineMain.kt
+          - kotlin/static_table_join/static_table_join/src/main/kotlin/tech/ytsaurus/flow/examples/statictablejoin/Enricher.kt
+          - kotlin/static_table_join/static_table_join/src/main/kotlin/tech/ytsaurus/flow/examples/statictablejoin/ReferenceLoader.kt
+          - kotlin/url_downloader/url_downloader/src/main/kotlin/tech/ytsaurus/flow/examples/urldownloader/PipelineMain.kt
+          - kotlin/url_downloader/url_downloader/src/main/kotlin/tech/ytsaurus/flow/examples/urldownloader/UrlDownloadFunction.kt
+          - kotlin/url_downloader/url_downloader/src/main/kotlin/tech/ytsaurus/flow/examples/urldownloader/UrlDownloaderComputationContext.kt
+          - kotlin/url_downloader/url_downloader/src/main/kotlin/tech/ytsaurus/flow/examples/urldownloader/model/HostState.kt
+          - kotlin/wait_click_join/wait_click_join/src/main/kotlin/tech/ytsaurus/flow/examples/waitclickjoin/JoinProcessFunction.kt
+          - kotlin/wait_click_join/wait_click_join/src/main/kotlin/tech/ytsaurus/flow/examples/waitclickjoin/PipelineConfiguration.kt
+          - kotlin/wait_click_join/wait_click_join/src/main/kotlin/tech/ytsaurus/flow/examples/waitclickjoin/PipelineMain.kt
+          - kotlin/wait_click_join/wait_click_join/src/main/kotlin/tech/ytsaurus/flow/examples/waitclickjoin/model/Action.kt
+          - kotlin/wait_click_join/wait_click_join/src/main/kotlin/tech/ytsaurus/flow/examples/waitclickjoin/model/Hit.kt
+          - kotlin/wait_click_join/wait_click_join/src/main/kotlin/tech/ytsaurus/flow/examples/waitclickjoin/model/JoinedAction.kt
+          - kotlin/wait_click_join/wait_click_join/src/test/kotlin/tech/ytsaurus/flow/examples/waitclickjoin/JoinProcessFunctionTest.kt
+          - kotlin/word_count/wordcount/src/main/kotlin/tech/ytsaurus/flow/examples/wordcount/WordCountApplication.kt
+          - kotlin/word_count/wordcount/src/main/kotlin/tech/ytsaurus/flow/examples/wordcount/WordCountMapper.kt
+          - kotlin/word_count/wordcount/src/main/kotlin/tech/ytsaurus/flow/examples/wordcount/model/Word.kt
+          - kotlin/word_count/wordcount/ya.make
+          - python/async_request/__main__.py
+          - python/batch_compaction/__main__.py
+          - python/external_state_join/__main__.py
+          - python/retryable_async_request/__main__.py
+          - python/shuffle/__main__.py
+          - python/static_table_join/__main__.py
+          - python/url_downloader/__main__.py
+          - python/wait_click_join/__main__.py
+          - python/word_count/__main__.py
+          - python/word_count/test/pipeline.yson
+          - python/word_count/test/test_wordcount.py
+          - python/word_count/test/ya.make
+          - python/word_count/unittests/test_word_count_mapper.py
+          - python/word_count/unittests/ya.make
+      - repository: self
+        prefix: yt/yt/flow/tests/process_function_graph
+        paths:
+          - pipeline/main.cpp
+          - pipeline/pipeline.yson
+          - unittests/graph_ut.cpp
+
+  - name: flyt
+    project_name: flyt
+    viewer_url: https://common-ytsaurus---flyt.viewer.ydocs.io
+    languages: ["ru", "en"]
+    common: true
+    storage_prefix: flyt
+    source_project_name: yt-new-docs-flyt
+    release:
+      source: trunk

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from docs_modules import read_registry
 from docs_inputs import (
     PUBLIC_FORBIDDEN_PREFIXES,
     PUBLIC_PRESETS,
@@ -29,7 +30,9 @@ from docs_template_vars import (
     PRESET_SCALAR_RE,
     load_public_scalars,
     merge_variables,
+    parse_preset_scalars,
     parse_scalar,
+    public_presets,
     render_template_file,
 )
 
@@ -38,6 +41,7 @@ PROJECT_NAME_RE = re.compile(r"^\s*project-name:\s*['\"]?([^'\"\s#]+)", re.MULTI
 CONFIG_LANGS_RE = re.compile(r"^([ \t]*)langs:[ \t]*(.*)$")
 DOCS_REVISION_PLACEHOLDER_RE = re.compile(r"{{\s*docs-revision-query\s*}}")
 REVISION_QUERY_RE = re.compile(r"^$|^\?revision=[A-Za-z0-9._-]+$")
+VERSION_QUERY_RE = re.compile(r"\?version=[0-9]+\.[0-9]+(?:\.[0-9]+)?")
 DOCS_REVISION_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 VIEWER_URL_RE = re.compile(r"^https://[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.viewer\.ydocs\.io$")
 ROUTE_ROOT_RE = re.compile(r"{{\s*(?P<module>[a-z0-9][a-z0-9-]*)-docs-root\s*}}")
@@ -86,8 +90,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--registry",
         type=Path,
-        default=Path(__file__).resolve().with_name("docs-modules.json"),
-        help="Module registry JSON.",
+        default=Path(__file__).resolve().with_name("docs-modules.yaml"),
+        help="Module registry YAML.",
     )
     parser.add_argument(
         "--source-root",
@@ -168,8 +172,8 @@ def load_registry(path: Path) -> list[dict[str, Any]]:
     if not path.is_file():
         raise AssemblyError(f"Module registry is missing: {path}")
     try:
-        document = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
+        document = read_registry(path)
+    except (OSError, ValueError) as error:
         raise AssemblyError(f"Cannot read module registry {path}: {error}") from error
 
     if document.get("schema_version") != 1:
@@ -340,6 +344,9 @@ def rewrite_navigation_asset_urls(
         for asset in ("logo-dark.svg", "logo-light.svg", "github.svg"):
             relative = f"_assets/navigation/{asset}"
             occurrences = content.count(relative)
+            if asset == "github.svg" and not occurrences:
+                # The current navigation links to GitHub in the footer without an icon.
+                continue
             if occurrences != 1:
                 raise AssemblyError(f"Expected one {relative} reference in {toc}, found {occurrences}")
             content = content.replace(relative, f"{asset_root}/{asset}")
@@ -387,6 +394,11 @@ def preview_docs_roots(
             overrides[variable] = public_url
         else:
             overrides[variable] = module["viewer_url"]
+        navigation = f"navigation-{module['name']}-root"
+        if navigation in variables:
+            overrides[navigation] = overrides[variable]
+        if module["name"] == "landing" and "docs_root" in variables:
+            overrides["docs_root"] = overrides[variable]
     return overrides
 
 
@@ -418,7 +430,7 @@ def load_route_queries(
         )
     for name, query in document.items():
         if not isinstance(query, str) or not (
-            query == "" or REVISION_QUERY_RE.fullmatch(query) or re.fullmatch(r"\?version=[0-9]+\.[0-9]+", query)
+            query == "" or REVISION_QUERY_RE.fullmatch(query) or VERSION_QUERY_RE.fullmatch(query)
         ):
             raise AssemblyError(f"Invalid route query for {name}: {query!r}")
         if name not in selected_names and query:
@@ -429,7 +441,7 @@ def load_route_queries(
                 raise AssemblyError(f"Selected revision-preview module {name} must use " f"{docs_revision_query!r}")
     elif public_preview_mode == "version":
         for name in selected_names:
-            if not re.fullmatch(r"\?version=[0-9]+\.[0-9]+", document[name]):
+            if not VERSION_QUERY_RE.fullmatch(document[name]):
                 raise AssemblyError(f"Version-preview module {name} must use a version query")
     elif public_preview_mode == "production":
         if any("revision=" in query for query in document.values()):
@@ -860,7 +872,7 @@ def assemble_module(
     search_projects: dict[str, str],
     source_root: Path,
     output_root: Path,
-    shared_presets: Path,
+    shared_presets: str,
     shared_variables: dict[str, str],
     docs_revision_query: str,
     docs_revision: str | None,
@@ -899,11 +911,14 @@ def assemble_module(
         # using the corresponding Viewer names instead of Arcadia project names.
         shared_search = source_root / SEARCH_PROJECTS_FILE
         if shared_search.read_text(encoding="utf-8") != render_search_projects(list(search_projects)):
-            raise AssemblyError(f"Stale {shared_search}. Check the search project list against tools/docs-modules.json")
+            raise AssemblyError(f"Stale {shared_search}. Run python3 tools/public_ci.py")
         items = "".join(f"\n    - {name}" for name in search_projects.values())
         config_text = config_text.replace(SEARCH_INCLUDE, "  project-search-list:" + items)
+    if "    url: !include search-url.yaml" in config_text.splitlines():
+        # As with the search list, the standalone 5.56 build needs the resolved value.
+        config_text = config_text.replace("!include search-url.yaml", shared_variables[f"{name}-docs-root"] + "/")
     (destination / ".yfm").write_text(config_text, encoding="utf-8")
-    shutil.copy2(shared_presets, destination / "presets.yaml")
+    (destination / "presets.yaml").write_text(shared_presets, encoding="utf-8")
     assets_destination = destination / "_assets"
     for source in sorted(navigation_assets.rglob("*")):
         if not source.is_file():
@@ -1046,7 +1061,9 @@ def run(args: argparse.Namespace) -> list[dict[str, Any]]:
     shared_presets = source_root / PUBLIC_PRESETS
     require_file(shared_presets, "shared public presets.yaml")
     reject_symlinks(shared_presets)
-    shared_variables = load_public_scalars(shared_presets)
+    registered_modules = load_registry(args.registry.resolve())
+    resolved_presets = public_presets(shared_presets, registered_modules)
+    shared_variables = parse_preset_scalars(resolved_presets, shared_presets)
     docs_revision_query = (
         args.docs_revision_query
         if args.docs_revision_query is not None
@@ -1058,7 +1075,6 @@ def run(args: argparse.Namespace) -> list[dict[str, Any]]:
     if docs_revision is not None and not DOCS_REVISION_RE.fullmatch(docs_revision):
         raise AssemblyError("docs-revision must contain only safe revision characters")
 
-    registered_modules = load_registry(args.registry.resolve())
     known_names = {module["name"] for module in registered_modules}
     if args.modules:
         requested = set(args.modules)
@@ -1134,7 +1150,7 @@ def run(args: argparse.Namespace) -> list[dict[str, Any]]:
             search_projects,
             source_root,
             output_root,
-            shared_presets,
+            resolved_presets,
             shared_variables,
             docs_revision_query,
             docs_revision,
@@ -1161,7 +1177,7 @@ def main() -> int:
     args = parse_args()
     try:
         assembled = run(args)
-    except (AssemblyError, OSError, UnicodeError) as error:
+    except (AssemblyError, InputError, OSError, UnicodeError) as error:
         print(f"assemble-modular-docs: {error}", file=sys.stderr)
         return 1
     for module in assembled:

@@ -14,7 +14,6 @@ public:
   package-name: ytsaurus-client
   corporate-paste: <corporate-paste>
   pool-tree: default
-  yt-docs-root: https://ytsaurus.tech/docs/en
   cluster-ui: https://<host-root>/<cluster-name>
   community-tg: https://t.me/ytsaurus
   python-lib-qt: SystemPython3_8

@@ -9,6 +9,7 @@ title: "{{product-name}} Flow"
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Pipeline development"
+        className: yt-icon-curly-brackets
         gravityIcon: CurlyBrackets
         links:
           - text: "Choosing a language and SDK"
@@ -46,6 +49,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Sources and sinks"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Reading from queues"
@@ -62,6 +66,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "State and guarantees"
+        className: yt-icon-shield-check
         gravityIcon: ShieldCheck
         links:
           - text: "Stateful processing"
@@ -78,6 +83,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Deployment and updates"
+        className: yt-icon-play
         gravityIcon: Play
         links:
           - text: "Initial deployment"
@@ -94,6 +100,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Troubleshooting"
+        className: yt-icon-magnifier
         gravityIcon: Magnifier
         links:
           - text: "Checking pipeline and job state"
@@ -110,6 +117,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Performance and resources"
+        className: yt-icon-speedometer
         gravityIcon: Speedometer
         links:
           - text: "Slow processing"

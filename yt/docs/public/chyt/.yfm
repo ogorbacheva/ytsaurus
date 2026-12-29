@@ -36,6 +36,7 @@ docs-viewer:
   - dark
   github-url-prefix: https://github.com/ytsaurus/ytsaurus/tree/main/yt/docs/public/chyt
   index-page:
+    url: !include search-url.yaml
     hidden: true
     title: CHYT
     description: ClickHouse on YTsaurus

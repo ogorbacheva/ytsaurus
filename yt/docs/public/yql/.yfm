@@ -35,6 +35,7 @@ docs-viewer:
   - dark
   github-url-prefix: https://github.com/ytsaurus/ytsaurus/tree/main/yt/docs
   index-page:
+    url: !include search-url.yaml
     hidden: true
     title: YQL
     description: YQL over YTsaurus

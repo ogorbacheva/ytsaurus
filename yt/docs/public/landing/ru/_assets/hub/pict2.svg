@@ -1,9 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 176" role="img" aria-label="YQL">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0eaff"/><stop offset="1" stop-color="#e7f2ff"/></linearGradient></defs>
-  <rect width="320" height="176" rx="20" fill="url(#bg)"/>
-  <rect x="58" y="38" width="204" height="100" rx="14" fill="#fff" stroke="#7651c9" stroke-width="6"/>
-  <circle cx="80" cy="59" r="5" fill="#ff6b65"/><circle cx="97" cy="59" r="5" fill="#f5c451"/><circle cx="114" cy="59" r="5" fill="#52c979"/>
-  <g fill="none" stroke="#7651c9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m99 91 18 15-18 15m34 0h52"/><path d="M203 83h28m-28 15h28m-28 15h18" opacity=".55"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 164" fill="none" role="img" aria-label="YQL" data-gravity-icon="database-magnifier">
+  <!-- @gravity-ui/icons 2.23.0 · https://github.com/gravity-ui/icons
+The MIT License (MIT)
+
+Copyright (c) 2022 YANDEX LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+  -->
+  <style>
+    svg { color: #292e27 }
+    @media (prefers-color-scheme: dark) { svg { color: #eef5e7 } }
+  </style>
+  <!-- Stroke adaptation of @gravity-ui/icons/svgs/database-magnifier.svg -->
+  <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(108 2) scale(10)" stroke-width="0.35">
+      <ellipse cx="6.5" cy="3.5" rx="5.25" ry="2.25"/>
+      <path d="M11.75 3.5v2.75M1.25 3.5v7.75c0 1.21 2.22 2.19 5 2.25M1.25 7.25c0 1.21 2.22 2.19 5 2.25"/>
+      <circle fill="#ffb24c" cx="11.25" cy="11.25" r="2.25"/>
+      <path d="m12.84 12.84 1.91 1.91"/>
+    </g>
+    <path d="M32 46h58M54 76h36M23 106h37m15 0h15M258 46h68M258 76h45"/>
+    <circle cx="326" cy="46" r="7" fill="#ffb24c"/>
   </g>
 </svg>

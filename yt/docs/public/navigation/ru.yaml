@@ -64,7 +64,7 @@ navigation:
                 text: "Совместимость версий"
                 url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/compatibility{{ docs-revision-query }}"
       - type: dropdown
-        text: "Данные и операции"
+        text: "Данные и операции YTsaurus"
         items:
           - type: column
             items:
@@ -194,13 +194,15 @@ navigation:
                 text: "Коды ошибок"
                 url: "{{ navigation-core-root }}{{ navigation-language-path }}/reference/api/error-codes{{ docs-revision-query }}"
     rightItems:
-      - type: link
-        text: "GitHub"
+      - type: controls
+  footer:
+    menuItems:
+      - text: "GitHub"
         url: "https://github.com/ytsaurus/ytsaurus"
-        icon: "_assets/navigation/github.svg"
         target: "_blank"
-      - type: link
-        text: "Чат YTsaurus в Telegram"
+      - text: "Чат YTsaurus в Telegram"
         url: "https://t.me/ytsaurus_ru"
         target: "_blank"
-      - type: controls
+      - text: "© {{ copyright-year }} YTsaurus"
+        url: "https://ytsaurus.tech/ru"
+        target: "_self"

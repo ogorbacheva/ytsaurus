@@ -36,6 +36,7 @@ docs-viewer:
   - dark
   github-url-prefix: https://github.com/ytsaurus/ytsaurus/tree/main/yt/docs/public/spyt
   index-page:
+    url: !include search-url.yaml
     hidden: true
     title: SPYT
     description: Apache Spark on YTsaurus

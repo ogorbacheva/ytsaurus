@@ -9,6 +9,7 @@ title: YQL
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Запросы к таблицам"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Чтение таблиц через SELECT"
@@ -49,6 +52,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Преобразование данных"
+        className: yt-icon-curly-brackets
         gravityIcon: CurlyBrackets
         links:
           - text: "Преобразование типов через CAST"
@@ -68,6 +72,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Диагностика запросов"
+        className: yt-icon-magnifier
         gravityIcon: Magnifier
         links:
           - text: "Типовые ошибки"

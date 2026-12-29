@@ -9,6 +9,7 @@ title: "{{product-name}} Flow"
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Разработка пайплайна"
+        className: yt-icon-curly-brackets
         gravityIcon: CurlyBrackets
         links:
           - text: "Выбор языка и SDK"
@@ -46,6 +49,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Источники и приёмники"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Чтение из очередей"
@@ -62,6 +66,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Состояние и гарантии"
+        className: yt-icon-shield-check
         gravityIcon: ShieldCheck
         links:
           - text: "Stateful-обработка"
@@ -78,6 +83,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Развёртывание и обновление"
+        className: yt-icon-play
         gravityIcon: Play
         links:
           - text: "Первичный деплой"
@@ -94,6 +100,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Диагностика"
+        className: yt-icon-magnifier
         gravityIcon: Magnifier
         links:
           - text: "Проверка состояния и джобов"
@@ -110,6 +117,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Производительность и ресурсы"
+        className: yt-icon-speedometer
         gravityIcon: Speedometer
         links:
           - text: "Медленная обработка"

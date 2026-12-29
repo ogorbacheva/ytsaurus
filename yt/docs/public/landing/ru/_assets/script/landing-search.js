@@ -7,49 +7,43 @@
 
     const widgetSelector = '.dc-search-suggest__wrapper';
     let mounted;
-    // update() moves nodes the header's own MutationObserver also watches.
-    // Without this guard each move re-triggers update(), which read as the
-    // controls blinking rather than just swapping the search field once.
-    let ignoreOwnMutations = false;
 
-    // Viewer can remove or re-render its controls while search is active,
-    // repeatedly and on its own schedule, not just once on focus/blur. Prior
-    // code tried to mirror that live (create the fallback, remove it, create
-    // it again...), which blinked in sync with whatever Viewer was doing.
-    // Instead, clone the controls once, leave the clone mounted permanently,
-    // and let CSS alone (:focus-within) pick which of the two is visible -
-    // nothing here reacts to Viewer's own churn anymore.
-    function ensureFallback(state) {
-        if (state.fallback?.isConnected) return;
-        const {header, slot} = state;
-        const actions = header.querySelector('.pc-desktop-navigation__buttons');
-        if (!actions) return;
-        const selector = '.pc-desktop-navigation__buttons :is(.dc-controls, .Controls) button[aria-label]';
-        const buttons = actions.querySelectorAll(selector);
-        if (buttons.length < 2) return;
-
-        const group = document.createElement('li');
-        group.className = 'yt-landing-controls';
-        for (const original of buttons) {
-            const label = original.getAttribute('aria-label');
-            const button = original.cloneNode(true);
-            button.removeAttribute('id');
-            button.removeAttribute('aria-describedby');
+    // Viewer can hide the entire right column during search. Keep the two
+    // glyphs in the header grid, independent of the Viewer's button list.
+    const settingsSelector = '.pc-desktop-navigation__buttons button:is([aria-label="Настройки"], [aria-label="Settings"])';
+    const languageSelector = '.pc-desktop-navigation__buttons button:is([aria-label="Язык"], [aria-label="Language"])';
+    let searchActions;
+    function updateSearchActions(slot, english) {
+        const wrapper = document.querySelector('.pc-desktop-navigation__wrapper');
+        if (searchActions?.group.isConnected && searchActions.slot === slot &&
+                searchActions.english === english && searchActions.wrapper === wrapper) return;
+        searchActions?.group.remove();
+        searchActions = null;
+        if (!slot || !wrapper) return;
+        const group = document.createElement('div');
+        group.className = 'yt-search-actions';
+        for (const selector of [settingsSelector, languageSelector]) {
+            const control = wrapper.querySelector(selector);
+            const icon = control?.querySelector('svg');
+            if (!icon) return;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.setAttribute('aria-label', control.getAttribute('aria-label'));
+            button.append(icon.cloneNode(true));
             button.addEventListener('mousedown', (event) => event.preventDefault());
             button.addEventListener('click', () => {
-                // Resolve the matching real button at click time: Viewer may
-                // have replaced it since the clone was made.
-                const live = Array.from(actions.querySelectorAll(selector)).find(
-                    (item) => item.getAttribute('aria-label') === label
-                );
+                // Blur first so Viewer can restore the native popup anchor.
                 slot.querySelector('input')?.blur();
-                live?.focus({preventScroll: true});
-                live?.click();
+                requestAnimationFrame(() => {
+                    const live = wrapper.querySelector(selector);
+                    live?.focus({preventScroll: true});
+                    live?.click();
+                });
             });
             group.append(button);
         }
-        state.fallback = group;
-        actions.append(group);
+        searchActions = {group, wrapper, slot, english};
+        wrapper.append(group);
     }
 
     // The field can be replaced while the Viewer loads. Resolve the current
@@ -62,13 +56,17 @@
         slot.querySelector('input')?.focus({preventScroll: true});
     }, true);
 
-    // The page ships an editable input before the Viewer provider is ready.
-    // Only that input needs a submit handler. The Viewer handles its own Enter.
+    // The Viewer widget has moved out of the header. A client-side transition
+    // would unmount it from its old parent. Load the results page directly,
+    // but let the widget handle Enter on a highlighted suggestion.
     document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' || event.isComposing || event.repeat || event.defaultPrevented) return;
         const input = event.target;
-        if (!input.matches?.('.yt-landing-search > input')) return;
-        if (event.key !== 'Enter' || event.isComposing || event.repeat) return;
+        if (!input.matches?.('.yt-landing-search input')) return;
+        if (input.getAttribute('aria-activedescendant')) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         event.preventDefault();
+        event.stopPropagation();
         const query = input.value.trim();
         if (!query) return;
         const current = new URL(window.location.href);
@@ -83,7 +81,7 @@
             }
         }
         window.location.assign(target.href);
-    });
+    }, true);
 
     function transferInput(previous, next, focused) {
         const {value, selectionStart, selectionEnd} = previous;
@@ -99,11 +97,10 @@
     }
 
     function update() {
-      ignoreOwnMutations = true;
-      try {
         const slot = document.querySelector('.yt-landing-search');
         const header = document.querySelector('.pc-desktop-navigation__right');
         const english = document.documentElement.lang.startsWith('en');
+        updateSearchActions(slot, english);
         if (mounted && (mounted.slot !== slot || mounted.header !== header ||
                 mounted.english !== english || (mounted.origin && !mounted.origin.isConnected))) {
             const {widget, origin, placeholder, initial} = mounted;
@@ -117,20 +114,13 @@
                     if (input) transferInput(input, initial, focused);
                 }
             }
-            mounted.controlObserver.disconnect();
-            mounted.fallback?.remove();
             mounted = null;
         }
         if (!slot || !header) return;
         if (!mounted) {
             const initial = slot.querySelector('input');
             if (!initial) return;
-            const controlObserver = new MutationObserver(() => {
-                if (ignoreOwnMutations) return;
-                if (mounted?.header === header) ensureFallback(mounted);
-            });
-            controlObserver.observe(header, {subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style']});
-            mounted = {slot, header, english, initial, controlObserver};
+            mounted = {slot, header, english, initial};
             // The native language switch replaces /ru/ or /en/ in the URL.
             // Header links can omit the last slash, including in PR previews.
             const url = new URL(window.location.href);
@@ -139,8 +129,6 @@
                 window.history.replaceState(window.history.state, '', url.href);
             }
         }
-        ensureFallback(mounted);
-
         // Move the existing control with its provider, keyboard handling and popup.
         if (mounted.widget?.isConnected) return;
         const widget = header.querySelector('.pc-desktop-navigation__buttons ' + widgetSelector)
@@ -156,26 +144,21 @@
         input.placeholder = initial.placeholder;
         slot.replaceChildren(widget);
         if (focused || initial.value) transferInput(initial, input, focused);
-      } finally {
-        requestAnimationFrame(() => { ignoreOwnMutations = false; });
-      }
     }
 
     function start() {
         // Suggest sets this body class asynchronously to expand a header search.
         // Leave the widget's own focus state and keyboard handling intact.
         new MutationObserver(() => {
-            if (ignoreOwnMutations) return;
-            if (mounted?.slot.isConnected && mounted.widget?.contains(document.activeElement) &&
+            if (mounted?.slot.contains(document.activeElement) &&
                     document.body.classList.contains('dc-root_focused-search')) {
                 document.body.classList.remove('dc-root_focused-search');
-                ensureFallback(mounted);
             }
         }).observe(document.body, {attributes: true, attributeFilter: ['class']});
-        new MutationObserver(() => {
-            if (ignoreOwnMutations) return;
-            update();
-        }).observe(document.documentElement, {childList: true, subtree: true});
+
+        // update() is idempotent once the widget and controls are mounted.
+        // Never skip focus or a Viewer remount for the rest of the frame.
+        new MutationObserver(update).observe(document.documentElement, {childList: true, subtree: true});
         update();
     }
 

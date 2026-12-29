@@ -38,25 +38,16 @@ class Extension {
         getHooks(program).AfterAnyRun.tapPromise(
             {name: 'YTsaurusLandingRuntime', before: 'BuildContentMap'},
             async (run) => {
-                // md2md does not discover font URLs inside custom CSS. Ship the
-                // same font files and license in both publication formats.
-                await run.copy(
-                    path.join(run.input, 'ru/_assets/fonts'),
-                    path.join(run.output, 'ru/_assets/fonts'),
-                );
-                // Viewer rejects standalone font assets. Keep editable font
-                // files in the source and embed them in the emitted stylesheet.
+                // Viewer does not serve standalone fonts. Embed Manrope only in the landing stylesheet.
                 const stylePath = path.join(run.output, 'ru/_assets/style/landing.css');
-                let style = await run.read(stylePath);
-                for (const weight of ['Regular', 'Medium', 'SemiBold', 'Bold']) {
-                    const filename = `Manrope-${weight}.ttf`;
-                    const font = fs.readFileSync(path.join(run.input, 'ru/_assets/fonts', filename));
-                    style = style.replaceAll(
-                        `url('../fonts/${filename}')`,
-                        `url('data:font/ttf;base64,${font.toString('base64')}')`,
-                    );
+                const style = await run.read(stylePath);
+                const fontUrl = '../fonts/Manrope-Regular.ttf';
+                if (style.includes(fontUrl)) {
+                    const fonts = path.join(run.input, 'ru/_assets/fonts');
+                    const font = fs.readFileSync(path.join(fonts, 'Manrope-Regular.ttf'), 'base64');
+                    await run.write(stylePath, style.replace(fontUrl, `data:font/ttf;base64,${font}`), true);
+                    await run.copy(path.join(fonts, 'OFL.txt'), path.join(run.output, 'ru/_assets/fonts/OFL.txt'));
                 }
-                await run.write(stylePath, style, true);
                 if (run.config.outputFormat === 'md') {
                     // Publishing consumes built resources and must not try to
                     // load this source-only build extension from the artifact.

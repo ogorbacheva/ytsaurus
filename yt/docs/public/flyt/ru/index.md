@@ -9,6 +9,7 @@ title: FLYT
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Запуск пайплайна"
+        className: yt-icon-play
         gravityIcon: Play
         links:
           - text: "Запуск демо-джобы"
@@ -40,6 +43,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Настройка коннектора"
+        className: yt-icon-gear
         gravityIcon: Gear
         links:
           - text: "Установка коннектора"
@@ -53,6 +57,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Таблицы и YSON"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Схема таблицы"

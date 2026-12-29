@@ -25,6 +25,8 @@ resources:
   - _assets/style/feedback-position.css
   script:
   - ru/_assets/script/landing-search.js
+  - ru/_assets/script/search-examples.js
+  - ru/_assets/script/platform-map.js
 search:
   projectTitle: YTsaurus
   project-search-list: !include search-projects.yaml
@@ -37,6 +39,7 @@ docs-viewer:
   - light
   - dark
   index-page:
+    url: !include search-url.yaml
     hidden: false
     title: Документация YTsaurus
     description: Хаб по компонентам и основным сценариям YTsaurus

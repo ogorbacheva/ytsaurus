@@ -6,11 +6,27 @@ This page describes **unit testing** of Python-[pipeline](../../../concepts/glos
 
 {% endnote %}
 
+## Test Word Count with ComputationHarness {#word-count-harness}
+
+`ComputationHarness` runs the real [Word Count handler](../../../python/examples/wordcount.md) in a unit test without starting a cluster. Use the example and the harness as dependencies in the unit test's `ya.make`.
+
+{% code '/yt/yt/flow/examples/python/word_count/unittests/ya.make' lang='text' %}
+
+The test declares the input schema, message key and internal state, then passes one message to the handler and checks the corresponding counter. The decorator returns the original handler, so the test specifies `mode="row"` on the harness. Set `source=True` there as well when testing a source handler.
+
+{% code '/yt/yt/flow/examples/python/word_count/unittests/test_word_count_mapper.py' lang='python' lines='[BEGIN count_test]-[END count_test]' %}
+
+Run the test from the checkout root.
+
+```bash
+ya make -t yt/yt/flow/examples/python/word_count/unittests
+```
+
 ## General testing architecture {#architecture}
 
 In production, the C++ [worker](../../../concepts/glossary.md#worker) sends gRPC requests to the [companion](../../../concepts/companion.md), passing [messages](../../../concepts/glossary.md#message), timers, [states](../../../concepts/glossary.md#state), and [watermarks](../../../concepts/watermarks.md). The companion calls `Computation.do_process()`, which delegates processing to `ProcessFunction`.
 
-In unit tests, pipeline components are tested by directly calling `do_process()` on the `Computation` object with a prepared `RequestContext`.
+To exercise computation internals with a prepared `RequestContext`, call `do_process()` on a `Computation` object.
 
 All tests use the standard pytest.
 
@@ -45,7 +61,6 @@ from yt.yt.flow.library.python.companion.stream import (
     RawStream,
 )
 from yt.yt.flow.library.python.companion.row import ExtendedMessage
-
 
 def make_request_ctx(messages=None, timers=None):
     """Create a minimal RequestContext for tests."""
@@ -82,13 +97,11 @@ from yt.yt.flow.library.python.companion.row import (
     Message,
 )
 
-
 class PassthroughFunction(RowFunction):
     def on_message(self, message, output, ctx):
         output.add_message(
             Message(message_id=message.message_id, stream_id="output")
         )
-
 
 def test_passthrough():
     comp = Computation(
@@ -112,7 +125,6 @@ def test_passthrough():
 ```python
 from yt.yt.flow.library.python.companion.row import Timer
 
-
 class TimerFunction(RowFunction):
     def on_message(self, message, output, ctx):
         output.add_timer(trigger_timestamp=1000, event_timestamp=500)
@@ -121,7 +133,6 @@ class TimerFunction(RowFunction):
         output.add_message(
             Message(message_id="from-timer", stream_id="output")
         )
-
 
 def test_timer_roundtrip():
     comp = Computation(
@@ -183,16 +194,13 @@ from yt.yt.flow.library.python.companion.wire_protocol import (
     UnversionedValue,
 )
 
-
 KEY_SCHEMA = TableSchema([ColumnSchema("id", ti.String)])
-
 
 def make_key_payload():
     row = UnversionedRow(values=[
         UnversionedValue(column_id=0, type=ColumnValueType.STRING, value=b"test-key"),
     ])
     return Payload(row, KEY_SCHEMA)
-
 
 def make_ctx(internal_state_names=None, **kwargs):
     streams = [RawStream("input"), RawStream("output")]
@@ -209,7 +217,6 @@ def make_ctx(internal_state_names=None, **kwargs):
         key_schema=KEY_SCHEMA,
     )
 
-
 def test_yson_state_roundtrip():
     ctx = make_ctx(internal_state_names={"word-state"})
     message = ExtendedMessage(message_id="m1", key=make_key_payload())
@@ -225,10 +232,8 @@ def test_yson_state_roundtrip():
 
 ### Proto State
 
-
 ```python
 from google.protobuf.wrappers_pb2 import Int64Value
-
 
 def test_proto_state_roundtrip():
     ctx = make_ctx(internal_state_names={"join-state"})
@@ -242,19 +247,16 @@ def test_proto_state_roundtrip():
     assert accessor2.get().value == 42
 ```
 
-
 ### External State
 
 ```python
 from yt.yt.flow.library.python.companion.state import StatesHolder
 from yt.yt.flow.library.python.companion.row import PayloadBuilder
 
-
 STATE_SCHEMA = TableSchema([
     ColumnSchema("count", ti.Int64),
     ColumnSchema("name", ti.String),
 ])
-
 
 def test_external_state_roundtrip():
     ext_holder = StatesHolder("ext", KEY_SCHEMA, STATE_SCHEMA)
@@ -309,8 +311,6 @@ The test inherits from `FlowTestPythonBase` and sets the `PYTHON_COMPANION_BINAR
 | `PYTHON_COMPANION_BINARY` | Path to the Python companion binary |
 
 [Example of an E2E WordCount test]({{source-root}}/yt/yt/flow/examples/python/word_count/test/test_wordcount.py)
-
-
 
 {% note warning %}
 

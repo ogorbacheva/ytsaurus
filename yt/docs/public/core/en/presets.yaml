@@ -12,7 +12,6 @@ public:
   mr-clusters: "<cluster-name>"
   package-name: "ytsaurus-client"
   pool-tree: "default"
-  yt-docs-root: "https://ytsaurus.tech/docs/en"
   community-tg: "https://t.me/ytsaurus"
   cluster-ui: "https://<host-root>/<cluster-name>"
   python-lib-qt: "SystemPython3_8"

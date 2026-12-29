@@ -9,6 +9,7 @@ A query language for processing data in {{product-name}}.
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Table queries"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Reading tables with SELECT"
@@ -49,6 +52,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Data transformation"
+        className: yt-icon-curly-brackets
         gravityIcon: CurlyBrackets
         links:
           - text: "Converting types with CAST"
@@ -68,6 +72,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Query troubleshooting"
+        className: yt-icon-magnifier
         gravityIcon: Magnifier
         links:
           - text: "Common errors"

@@ -65,13 +65,13 @@ state = ctx.state("state-name", timer)
 || `get_or_default(default)` | `dict` | Вернуть текущее значение или `default` (записывается только после изменения) ||
 |#
 
-### Пример из WordCount {#wordcount-example}
+### Пример Word Count {#wordcount-example}
 
-{% code '/yt/yt/flow/examples/python/word_count/word_count_mapper.py' lang='python' lines='[BEGIN word_count_mapper]-[END word_count_mapper]' %}
+{% code '/yt/yt/flow/examples/python/word_count/__main__.py' lang='python' %}
 
-[Полный исходный код]({{source-root}}/yt/yt/flow/examples/python/word_count/word_count_mapper.py)
+[Полный исходный код]({{source-root}}/yt/yt/flow/examples/python/word_count/__main__.py)
 
-Здесь стейт привязан к ключу [сообщения](../../../concepts/glossary.md#message) (определяемому через `group_by_schema` в [спеке](../../../concepts/glossary.md#spec-and-dynamic-spec)). Для каждого уникального слова хранится свой независимый счётчик.
+Здесь стейт привязан к ключу [сообщения](../../../concepts/glossary.md#message) (определяемому через `group_by_schema` в [спеке](../../../concepts/glossary.md#spec-and-dynamic-spec)). Для каждого уникального слова хранится свой независимый счётчик. Обработчик увеличивает счётчик в словаре на месте.
 
 ## RawStateAccessor {#raw-state-accessor}
 
@@ -150,8 +150,6 @@ state = ctx.proto_state("state-name", timer, TJoinState)
 
 {% endnote %}
 
-
-
 ## Конфигурация в статической спеке {#static-spec}
 
 Internal State не требует создания внешних таблиц. Стейты автоматически хранятся во внутренних таблицах Flow.
@@ -176,4 +174,3 @@ Internal State не требует создания внешних таблиц.
 - [Stateful processing (концепция)](../../../concepts/stateful.md)
 - [Internal State (Java)](../../../java/internal-state.md)
 - [Пример WordCount](../../../python/examples/wordcount.md)
-

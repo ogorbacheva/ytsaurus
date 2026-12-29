@@ -9,6 +9,7 @@ ClickHouse-запросы к данным в {{product-name}}.
 ::: page-constructor
 blocks:
   - type: content-layout-block
+    className: yt-module-home-actions
     size: s
     textWidth: l
     resetPaddings: true
@@ -19,6 +20,7 @@ blocks:
           theme: action
           size: l
   - type: card-layout-block
+    className: yt-module-home-cards
     indent:
       top: s
       bottom: s
@@ -30,6 +32,7 @@ blocks:
     children:
       - type: basic-card
         title: "Запросы к данным"
+        className: yt-icon-database
         gravityIcon: Database
         links:
           - text: "Чтение и запись таблиц"
@@ -46,6 +49,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Своя клика"
+        className: yt-icon-server
         gravityIcon: Server
         links:
           - text: "Создание и запуск клики"
@@ -62,6 +66,7 @@ blocks:
             theme: normal
       - type: basic-card
         title: "Диагностика"
+        className: yt-icon-magnifier
         gravityIcon: Magnifier
         links:
           - text: "Логи запросов"
