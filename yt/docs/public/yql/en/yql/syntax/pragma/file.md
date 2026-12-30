@@ -67,7 +67,7 @@ SELECT $x;
 If the URL is specified, the library is downloaded from the URL rather than from the previously attached file as in the following example:
 
 ```yql
-PRAGMA library("a.sql","https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/yql/pragma-library-example");
+PRAGMA library("a.sql","https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/yql/_assets/code-examples/pragma-library-example");
 IMPORT a SYMBOLS $x;
 SELECT $x;
 ```
@@ -76,7 +76,7 @@ In this case, you can use text parameter value substitution in the URL:
 
 ```yql
 DECLARE $_ver AS STRING; -- "pragma-library-example"
-PRAGMA library("a.sql","https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/yql/{$_ver}");
+PRAGMA library("a.sql","https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/yql/_assets/code-examples/{$_ver}");
 IMPORT a SYMBOLS $x;
 SELECT $x;
 ```
