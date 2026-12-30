@@ -1,6 +1,70 @@
-/* Divide top-level sections, starting with the second. */
-.dc-toc__list-item_main.dc-toc__list-item_labeled ~ .dc-toc__list-item_main.dc-toc__list-item_labeled {
+/* The single labeled root keeps SPYT in breadcrumbs. Hide only its link in the sidebar. */
+.dc-toc__content > .dc-toc__list > .dc-toc__list-item_main.dc-toc__list-item_labeled:only-child {
+    margin-top: 0;
+}
+
+.dc-toc__content > .dc-toc__list > .dc-toc__list-item_main.dc-toc__list-item_labeled:only-child > .dc-toc-item__link {
+    display: none;
+}
+
+/* Divide the visible sections below the SPYT root, starting with the second. */
+.dc-toc__list-item_main > .dc-toc__list > .dc-toc__list-item_labeled ~ .dc-toc__list-item_labeled {
     border-block-start: 1px solid var(--g-color-line-generic, #d8dce0);
     margin-block-start: 12px;
     padding-block-start: 8px;
+}
+
+/* Match the original disclosure buttons after adding links to section overviews. */
+.dc-toc-item__wrapper {
+    line-height: normal;
+    padding: 7px 12px 7px 20px;
+    position: relative;
+}
+
+.dc-toc-item__wrapper > .dc-toc-item__arrow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 100%;
+}
+
+.dc-toc-item__wrapper .g-button__icon {
+    left: 0;
+    top: 5px;
+}
+
+/* Keep long paths accessible on narrow screens, where Viewer hides the trail. */
+.dc-doc-page .dc-doc-page__breadcrumbs {
+    display: flex;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 40px;
+    padding-block: 10px;
+}
+
+.dc-breadcrumbs .dc-breadcrumbs__items,
+.dc-breadcrumbs .dc-breadcrumbs__text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.dc-breadcrumbs .dc-breadcrumbs__text_link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -1px;
+}
+
+@media (max-width: 768px) {
+    .dc-toc-item__wrapper {
+        padding: 10px 12px 10px 40px;
+    }
+
+    .dc-toc-item__wrapper > .dc-toc-item__arrow {
+        width: 40px;
+        margin-right: 0;
+    }
+
+    .dc-toc-item__wrapper .dc-toc-item__icon {
+        left: 0;
+    }
 }

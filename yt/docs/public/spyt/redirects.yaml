@@ -23,12 +23,6 @@ common:
   - from: /concepts/cluster-architecture.md
     to: /concepts/cluster.md
     type: redirect
-  - from: /concepts/index
-    to: /getting-started/overview.md
-    type: redirect
-  - from: /concepts/index.md
-    to: /getting-started/overview.md
-    type: redirect
   - from: /concepts/structured-streaming/exactly-once
     to: /user-guide/streaming/exactly-once.md
     type: redirect

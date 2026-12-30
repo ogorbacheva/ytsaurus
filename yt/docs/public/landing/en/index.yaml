@@ -20,11 +20,11 @@ blocks:
         className: yt-landing-platform
         animated: false
         border: none
-        title: How {{product-name}} works
+        title: How the platform works
         text: |-
           **Access**
 
-          - [UI]({{ core-docs-root }}/{{ lang }}/tutorials/quick-start{{ docs-revision-query }}) Use the web interface to explore tables and monitor operations. *Checking in a browser that all columns were loaded into a table.*
+          - **UI** Use the web interface to explore tables and monitor operations. *Checking in a browser that all columns were loaded into a table.*
           - [CLI]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/cli/cli{{ docs-revision-query }}) The command-line client connects your terminal or shell script to the cluster. *Printing the first ten rows of a table in the terminal to check the date format.*
           - [SDK]({{ core-docs-root }}/{{ lang }}/how-to-guides/api/python/start{{ docs-revision-query }}) Use client libraries to read and write data and run operations from your code. *Loading each day’s new orders into a table with a Python script.*
 
@@ -43,7 +43,7 @@ blocks:
           - [Static tables]({{ core-docs-root }}/{{ lang }}/concepts/storage/static-tables{{ docs-revision-query }}) Store data for bulk reading and processing. You can append rows or overwrite the table. *Storing a month’s logs in one table and processing them for a report.*
           - [Dynamic tables]({{ core-docs-root }}/{{ lang }}/concepts/dynamic-tables/overview{{ docs-revision-query }}) Read and update rows by key in sorted tables or record a stream of events in ordered tables. *Looking up the current price by product ID when a shopper opens a product page.*
           - [Queues]({{ core-docs-root }}/{{ lang }}/reference/dynamic-tables/queues{{ docs-revision-query }}) Store messages in ordered dynamic tables. Each consumer can read at its own pace. *Letting the delivery and analytics services read order events independently from the same queue.*
-          - [Cypress]({{ core-docs-root }}/{{ lang }}/concepts/storage/cypress{{ docs-revision-query }}) Cypress stores information about tables and files. You can look them up by path and manage access permissions. *Granting the team access to all tables in the project directory.*
+          - [Cypress]({{ core-docs-root }}/{{ lang }}/concepts/storage/cypress{{ docs-revision-query }}) Cypress is a metadata tree. It contains information about the cluster and the location of user data. *Create a reports directory in Cypress and give analysts read access.*
 
           [Platform overview]({{ core-docs-root }}/{{ lang }}/concepts/overview{{ docs-revision-query }}) · [How data is processed]({{ core-docs-root }}/{{ lang }}/concepts/data-processing/overview{{ docs-revision-query }}) · [Cluster components]({{ core-docs-root }}/{{ lang }}/reference/components{{ docs-revision-query }})
       - type: basic-card

@@ -11,10 +11,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 DOCS = ROOT / "yt/docs"
-sys.path.insert(0, str(DOCS / "tools"))
-from docs_modules import read_registry, release_policy, trigger_paths  # noqa: E402
+sys.path.insert(0, str(DOCS / "tools/build"))
+from docs_modules import PUBLIC_REGISTRY, read_registry, release_policy, trigger_paths  # noqa: E402
 
-REGISTRY = DOCS / "tools/docs-modules.yaml"
+REGISTRY = DOCS / PUBLIC_REGISTRY
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 
 
@@ -49,10 +49,11 @@ def version_only(rule, version, releases):
     return version != latest
 
 
-def list_releases():
+def list_releases(repository=None):
     # The latest release of the repository may belong to a different product.
+    repository = repository or os.environ["GITHUB_REPOSITORY"]
     pages = subprocess.check_output(
-        ["gh", "api", "--paginate", "--slurp", f"repos/{os.environ['GITHUB_REPOSITORY']}/releases?per_page=100"]
+        ["gh", "api", "--paginate", "--slurp", f"repos/{repository}/releases?per_page=100"]
     )
     return [release for page in json.loads(pages) for release in page]
 

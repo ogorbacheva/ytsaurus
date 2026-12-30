@@ -16,9 +16,12 @@ import sys
 from typing import Mapping, Sequence
 from urllib.parse import urlsplit
 
-# RUN_PYTHON3 executes scripts through runpy without adding their directory.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from docs_inputs import InputError
+if __package__:
+    from .docs_inputs import InputError
+else:
+    # RUN_PYTHON3 uses runpy and supplies only the declared files in this directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from docs_inputs import InputError
 
 PRESET_SCALAR_RE = re.compile(r"^  ([A-Za-z0-9][A-Za-z0-9_.-]*):(?:\s+(.*?))?\s*$")
 PLACEHOLDER_RE = re.compile(r"{{\s*([A-Za-z0-9][A-Za-z0-9_.-]*)\s*}}")
@@ -41,22 +44,23 @@ def parse_scalar(value: str) -> str:
 
 
 def public_presets(path: Path, modules: Sequence[dict] | None = None, *, site: str | None = None) -> str:
-    """Expand docs.prod and docs.preprod for the full registry, including single-module builds."""
+    """Expand public.docs-url for the full registry, including single-module builds."""
     text = path.read_text(encoding="utf-8")
-    sections = list(re.finditer(r"(?m)^docs:[ \t]*\n((?:  .*\n|\n)*)", text))
+    profiles = list(re.finditer(r"(?m)^public:[ \t]*\n(?:[ #].*\n?|\n)*", text))
+    sections = list(re.finditer(r"(?m)^  docs-url:[ \t]*\n((?:    .*\n?|\n)*)", text))
     if not sections and site is None:
         # A CI overlay or an older release branch may already have concrete roots.
         return text
-    if len(sections) != 1 or len(re.findall(r"(?m)^public:$", text)) != 1:
-        raise InputError(f"Expected one docs and one public section in {path}")
+    if len(profiles) != 1 or len(sections) != 1 or not profiles[0].start() < sections[0].start() < profiles[0].end():
+        raise InputError(f"Expected one public.docs-url section in {path}")
     section = sections[0]
     sites = {}
     for line in section[1].splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        match = PRESET_SCALAR_RE.fullmatch(line)
+        match = PRESET_SCALAR_RE.fullmatch(line[2:])
         if not match or match[1] not in ("prod", "preprod") or match[1] in sites or not match[2]:
-            raise InputError(f"Invalid docs site in {path}: {line}")
+            raise InputError(f"Invalid public.docs-url entry in {path}: {line}")
         base = parse_scalar(match[2])
         url = urlsplit(base)
         if (
@@ -70,11 +74,14 @@ def public_presets(path: Path, modules: Sequence[dict] | None = None, *, site: s
         sites[match[1]] = base
     site = site or "prod"
     if set(sites) != {"prod", "preprod"} or site not in sites:
-        raise InputError(f"Expected docs.prod and docs.preprod in {path}")
+        raise InputError(f"Expected prod and preprod in public.docs-url in {path}")
     if modules is None:
-        from docs_modules import read_registry
+        if __package__:
+            from .docs_modules import PUBLIC_REGISTRY, read_registry
+        else:
+            from docs_modules import PUBLIC_REGISTRY, read_registry
 
-        registry = path.parents[2] / "tools/docs-modules.yaml"
+        registry = path.parents[1] / PUBLIC_REGISTRY
         modules = read_registry(registry)["modules"]
     base = sites[site]
     roots = {"docs_root": base}
@@ -83,13 +90,12 @@ def public_presets(path: Path, modules: Sequence[dict] | None = None, *, site: s
         root = base if name == "landing" else f"{base}/{name}"
         roots[f"{name}-docs-root"] = root
         roots[f"navigation-{name}-root"] = root
-    text = text[: section.start()] + text[section.end() :]
     for line in text.splitlines():
         match = PRESET_SCALAR_RE.fullmatch(line)
         if match and match[1] in roots:
             raise InputError(f"Duplicate generated preset {match[1]} in {path}")
     values = "".join(f"  {key}: {value}\n" for key, value in roots.items())
-    return re.sub(r"(?m)^public:$", lambda _: "public:\n" + values.rstrip(), text, count=1)
+    return text[: section.start()] + values + text[section.end() :]
 
 
 def load_preset_scalars(path: Path, audience: str = "public", *, require_audience: bool = True) -> dict[str, str]:

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from docs_modules import read_registry
+from docs_modules import PUBLIC_REGISTRY, read_registry
 from docs_inputs import (
     PUBLIC_FORBIDDEN_PREFIXES,
     PUBLIC_PRESETS,
@@ -86,17 +86,17 @@ AssemblyError = InputError
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Create fresh YFM input roots from yt/docs/public and yt/docs/common.")
+    parser = argparse.ArgumentParser(description="Prepare YFM inputs from public/ and common/ under --source-root.")
     parser.add_argument(
         "--registry",
         type=Path,
-        default=Path(__file__).resolve().with_name("docs-modules.yaml"),
+        default=Path(__file__).resolve().parents[2] / PUBLIC_REGISTRY,
         help="Module registry YAML.",
     )
     parser.add_argument(
         "--source-root",
         type=Path,
-        default=Path(__file__).resolve().parents[1],
+        default=Path(__file__).resolve().parents[2],
         help="Directory containing public/ and common/.",
     )
     parser.add_argument(
@@ -911,7 +911,7 @@ def assemble_module(
         # using the corresponding Viewer names instead of Arcadia project names.
         shared_search = source_root / SEARCH_PROJECTS_FILE
         if shared_search.read_text(encoding="utf-8") != render_search_projects(list(search_projects)):
-            raise AssemblyError(f"Stale {shared_search}. Run python3 tools/public_ci.py")
+            raise AssemblyError(f"Stale {shared_search}. Run python3 tools/sync/sync_search_projects.py")
         items = "".join(f"\n    - {name}" for name in search_projects.values())
         config_text = config_text.replace(SEARCH_INCLUDE, "  project-search-list:" + items)
     if "    url: !include search-url.yaml" in config_text.splitlines():

@@ -1,0 +1,85 @@
+name: Update documentation header versions
+
+on:
+  release:
+    types: [published]
+  # Include SPYT releases from the separate ytsaurus-spyt repository.
+  schedule:
+    - cron: '0 8,15 * * *'
+      timezone: Europe/Moscow
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Every run reconciles all repositories, even if two releases arrive together.
+concurrency:
+  group: update-docs-versions
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: >-
+      github.repository == 'ytsaurus/ytsaurus' &&
+      (github.event_name != 'release' || (!github.event.release.prerelease && !github.event.release.draft))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/docs
+            yt/docs/tools
+            yt/docs/public
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Check published releases and regenerate header labels
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ ! -f yt/docs/public/config/docs-modules.yaml ]]; then
+            echo "::notice::Modular documentation is not yet available on main"
+            exit 0
+          fi
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python3 .github/scripts/docs/test_update_docs_versions.py
+          python3 .github/scripts/docs/update_docs_versions.py
+          python3 yt/docs/tools/sync/build_global_navigation.py --check
+          git diff --check
+          if ! git diff --quiet -- yt/docs/public/config/docs-modules.yaml; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Get a token for the documentation pull request
+        if: steps.sync.outputs.changed == 'true'
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.YTSAURUS_ACTIONS_APP_ID }}
+          private-key: ${{ secrets.YTSAURUS_ACTIONS_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Create or refresh the version pull request
+        if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          token: ${{ steps.app.outputs.token }}
+          base: main
+          branch: ci/update-docs-versions
+          labels: documentation
+          add-paths: |
+            yt/docs/public/config/docs-modules.yaml
+            yt/docs/public/*/*/toc.yaml
+          title: "[docs] Update product versions in documentation headers"
+          commit-message: Update product versions in documentation headers
+          body: |
+            Update the static product labels in the module registry and both languages of the generated navigation.
+            Versions follow published stable GitHub releases. The documentation source branches stay unchanged.

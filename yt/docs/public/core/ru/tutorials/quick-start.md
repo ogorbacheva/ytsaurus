@@ -215,7 +215,7 @@
   #### 5. Запустите {{product-name}} кластер {#yt-start}
 
   ```bash prompt="$"
-  $ curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/cluster-config/cluster_v1_local.yaml > cluster_v1_local.yaml
+  $ curl -fsS https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/core/_assets/code-examples/cluster_v1_local.yaml -o cluster_v1_local.yaml
   $ kubectl apply -f cluster_v1_local.yaml
   ```
 
@@ -424,7 +424,7 @@
   #### 5. Запустите {{product-name}} кластер {#kind-yt-start}
 
   ```bash prompt="$"
-  $ curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/cluster-config/cluster_v1_local.yaml > cluster_v1_local.yaml
+  $ curl -fsS https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/core/_assets/code-examples/cluster_v1_local.yaml -o cluster_v1_local.yaml
   $ kubectl apply -f cluster_v1_local.yaml
   ```
 
@@ -746,10 +746,10 @@ SELECT * FROM `//home/input_table`;
 
 #### 1. Подготовьте данные { #mr-prepare-data }
 
-Скачайте [исходный текст](https://github.com/ytsaurus/ytsaurus/blob/main/yt/docs/code-examples/source/moem.txt) и преобразуйте его в tab-separated формат:
+Скачайте [исходный текст](https://github.com/ogorbacheva/ytsaurus/blob/main/yt/docs/public/core/_assets/code-examples/moem.txt) и преобразуйте его в tab-separated формат:
 
 ```bash prompt="$"
-$ curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/source/moem.txt > source.txt
+$ curl -fsS https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/core/_assets/code-examples/moem.txt -o source.txt
 $ awk '{gsub(/\t/, "\\t"); print "lineno="NR"\ttext="$0}' source.txt > source.tsv
 ```
 
@@ -766,7 +766,7 @@ $ awk '{gsub(/\t/, "\\t"); print "lineno="NR"\ttext="$0}' source.txt > source.ts
 Подготовьте исходник программы, которая будет выполнять MapReduce операцию. Скачайте [скрипт]({{pages.try-yt.mr-source}}) — он написан на Python&nbsp;3 — и сохраните его локально:
 
 ```bash prompt="$"
-$ curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/python/word-count.py > word-count.py
+$ curl -fsS https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/core/_assets/code-examples/word-count.py -o word-count.py
 ```
 
 #### 2. Создайте таблицу { #mr-create-table }

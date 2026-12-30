@@ -198,8 +198,22 @@ body.ya-feedback__modal_open #dc-widgets [data-theme] > div:first-child > div > 
     .pc-navigation .pc-desktop-navigation__links > li:has(> .pc-navigation-dropdown)::before,
     .pc-navigation .pc-desktop-navigation__links > li:has(> .pc-navigation-dropdown)::after,
     .pc-navigation .pc-desktop-navigation__links .pc-navigation-dropdown::before,
-    .pc-navigation .pc-desktop-navigation__links .pc-navigation-dropdown::after {
+    .pc-navigation .pc-desktop-navigation__links .pc-navigation-dropdown:not([data-yt-docs-version])::after {
         content: none !important;
+    }
+    /* Use the existing spacer so the menus stay centered on wide screens. */
+    .pc-navigation .pc-desktop-navigation__links:has([data-yt-docs-version])::before {
+        min-width: 6ch;
+    }
+    .pc-desktop-navigation__links .pc-navigation-dropdown[data-yt-docs-version]::after {
+        content: attr(data-yt-docs-version);
+        position: absolute;
+        inset-inline-start: calc(100% + 9px);
+        width: max-content;
+        color: var(--g-color-text-secondary);
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
     }
     .pc-navigation .pc-desktop-navigation__links .pc-navigation-dropdown:focus-visible {
         outline: 2px solid var(--yt-icon);

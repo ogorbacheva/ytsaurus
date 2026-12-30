@@ -14,6 +14,7 @@ navigation:
       - type: dropdown
         text: "SPYT"
         data-yt-module: "spyt"
+        data-yt-docs-version: "v2.12"
         items:
           - type: link
             text: "Core"
@@ -245,122 +246,134 @@ navigation:
         target: "_self"
 # END GENERATED GLOBAL NAVIGATION
 items:
-  - name: "Getting started"
+  - name: "SPYT"
     labeled: true
+    href: index.md
     items:
-      - name: "What is SPYT"
-        href: getting-started/overview.md
-      - name: "Preparing the client and running Spark jobs"
-        href: getting-started/launch.md
-      - name: "SPYT glossary"
-        href: getting-started/glossary.md
-  - name: "SPYT release notes"
-    href: "{{ core-docs-root }}/{{ lang }}/reference/releases{{ docs-revision-query }}#spyt-releases"
-  - name: "Concepts"
-    labeled: true
-    items:
-      - name: "Spark applications and standalone clusters"
-        href: concepts/cluster.md
-      - name: "Direct submit"
-        href: concepts/direct-submit.md
-  - name: "User guide"
-    labeled: true
-    items:
-      - name: "Standalone cluster"
+      - name: "Getting started"
+        labeled: true
+        href: getting-started/index.md
         items:
-          - name: "Configuring a standalone cluster"
-            href: user-guide/standalone/configure.md
-          - name: "Starting and updating a standalone cluster"
-            href: user-guide/standalone/start.md
-          - name: "Client and cluster versions"
-            href: user-guide/standalone/versions.md
-      - name: "Direct submit"
+          - name: "What is SPYT"
+            href: getting-started/overview.md
+          - name: "Preparing the client and running Spark jobs"
+            href: getting-started/launch.md
+          - name: "SPYT glossary"
+            href: getting-started/glossary.md
+      - name: "SPYT release notes"
+        href: "{{ core-docs-root }}/{{ lang }}/reference/releases{{ docs-revision-query }}#spyt-releases"
+      - name: "Concepts"
+        labeled: true
+        href: concepts/index.md
         items:
-          - name: "Dynamic resource allocation"
-            href: user-guide/direct-submit/dynamic-allocation.md
-      - name: "Application development"
+          - name: "Spark applications and standalone clusters"
+            href: concepts/cluster.md
+          - name: "Direct submit"
+            href: concepts/direct-submit.md
+      - name: "User guide"
+        labeled: true
+        href: user-guide/index.md
         items:
-          - name: "Choosing a language and environment"
+          - name: "Standalone cluster"
+            href: user-guide/standalone/index.md
+            items:
+              - name: "Configuring a standalone cluster"
+                href: user-guide/standalone/configure.md
+              - name: "Starting and updating a standalone cluster"
+                href: user-guide/standalone/start.md
+              - name: "Client and cluster versions"
+                href: user-guide/standalone/versions.md
+          - name: "Direct submit"
+            href: user-guide/direct-submit/index.md
+            items:
+              - name: "Dynamic resource allocation"
+                href: user-guide/direct-submit/dynamic-allocation.md
+          - name: "Application development"
             href: user-guide/development/index.md
-          - name: "Python"
-            href: user-guide/development/python.md
-          - name: "Scala"
-            href: user-guide/development/scala.md
-          - name: "Java"
-            href: user-guide/development/java.md
-          - name: "Jupyter"
-            href: user-guide/development/jupyter.md
-      - name: "Connections and integrations"
-        items:
-          - name: "SPYT Connect"
-            href: user-guide/integrations/connect.md
-          - name: "Livy"
-            href: user-guide/integrations/livy.md
-          - name: "Importing data from external systems"
-            href: user-guide/integrations/import-data.md
-      - name: "Streaming"
-        items:
-          - name: "Structured Streaming"
+            items:
+              - name: "Python"
+                href: user-guide/development/python.md
+              - name: "Scala"
+                href: user-guide/development/scala.md
+              - name: "Java"
+                href: user-guide/development/java.md
+              - name: "Jupyter"
+                href: user-guide/development/jupyter.md
+          - name: "Connections and integrations"
+            href: user-guide/integrations/index.md
+            items:
+              - name: "SPYT Connect"
+                href: user-guide/integrations/connect.md
+              - name: "Livy"
+                href: user-guide/integrations/livy.md
+              - name: "Importing data from external systems"
+                href: user-guide/integrations/import-data.md
+          - name: "Streaming"
             href: user-guide/streaming/index.md
-          - name: "Exactly-once guarantees"
-            href: user-guide/streaming/exactly-once.md
-          - name: "Transactional streaming"
-            href: user-guide/streaming/transactional-mode.md
-          - name: "Idempotent sink"
-            href: user-guide/streaming/idempotent-receiver.md
-      - name: "Computations and data"
+            items:
+              - name: "Exactly-once guarantees"
+                href: user-guide/streaming/exactly-once.md
+              - name: "Transactional streaming"
+                href: user-guide/streaming/transactional-mode.md
+              - name: "Idempotent sink"
+                href: user-guide/streaming/idempotent-receiver.md
+          - name: "Computations and data"
+            href: user-guide/queries/index.md
+            items:
+              - name: "Spark SQL"
+                href: user-guide/queries/spark-sql.md
+              - name: "Reading and writing under a transaction"
+                href: user-guide/queries/read-transaction.md
+              - name: "Using the YTsaurus Shuffle service"
+                href: user-guide/queries/shuffle.md
+              - name: "Using GPUs"
+                href: user-guide/queries/gpu.md
+          - name: "Observability"
+            href: user-guide/observability/index.md
+            items:
+              - name: "History Server: standalone and separate deployment"
+                href: user-guide/observability/history-server.md
+              - name: "Logs and Event log"
+                href: user-guide/observability/logs.md
+              - name: "Separate History Server for direct submit"
+                href: user-guide/observability/history-server-direct.md
+          - name: "Diagnostics and optimization"
+            href: user-guide/diagnostics/index.md
+            items:
+              - name: "Diagnosing direct submit"
+                href: user-guide/diagnostics/direct-submit.md
+              - name: "Troubleshooting standalone clusters"
+                href: user-guide/diagnostics/standalone-problems.md
+              - name: "Performance recommendations"
+                href: user-guide/diagnostics/best-practices.md
+      - name: "Administrator guide"
+        labeled: true
+        href: admin-guide/index.md
         items:
-          - name: "Spark SQL"
-            href: user-guide/queries/spark-sql.md
-          - name: "Reading and writing under a transaction"
-            href: user-guide/queries/read-transaction.md
-          - name: "Using the YTsaurus Shuffle service"
-            href: user-guide/queries/shuffle.md
-          - name: "Using GPUs"
-            href: user-guide/queries/gpu.md
-      - name: "Observability"
-        items:
-          - name: "History Server: standalone and separate deployment"
-            href: user-guide/observability/history-server.md
-          - name: "Logs and Event log"
-            href: user-guide/observability/logs.md
-          - name: "Separate History Server for direct submit"
-            href: user-guide/observability/history-server-direct.md
-      - name: "Diagnostics and optimization"
-        items:
-          - name: "Diagnosing direct submit"
-            href: user-guide/diagnostics/direct-submit.md
-          - name: "Troubleshooting standalone clusters"
-            href: user-guide/diagnostics/standalone-problems.md
-          - name: "Performance recommendations"
-            href: user-guide/diagnostics/best-practices.md
-  - name: "Administrator guide"
-    labeled: true
-    items:
-      - name: "Deployment"
-        items:
-          - name: "Building an offline Docker image"
-            href: admin-guide/deployment/offline-image.md
-          - name: "Installing SPYT"
-            href: admin-guide/deployment/install.md
-          - name: "Configuring Task proxy for SPYT"
-            href: admin-guide/deployment/task-proxy.md
-          - name: "External access through TCP proxy"
-            href: admin-guide/deployment/tcp-proxy.md
-      - name: "Updating SPYT with the Kubernetes operator"
-        href: admin-guide/update.md
-  - name: "Reference"
-    labeled: true
-    items:
-      - name: "Reference overview"
+          - name: "Deployment"
+            href: admin-guide/deployment/index.md
+            items:
+              - name: "Building an offline Docker image"
+                href: admin-guide/deployment/offline-image.md
+              - name: "Installing SPYT"
+                href: admin-guide/deployment/install.md
+              - name: "Configuring Task proxy for SPYT"
+                href: admin-guide/deployment/task-proxy.md
+              - name: "External access through TCP proxy"
+                href: admin-guide/deployment/tcp-proxy.md
+          - name: "Updating SPYT with the Kubernetes operator"
+            href: admin-guide/update.md
+      - name: "Reference"
+        labeled: true
         href: reference/index.md
-      - name: "Data types"
-        href: reference/data-types.md
-      - name: "Configuration parameters"
-        href: reference/configuration.md
-      - name: "Read options"
-        href: reference/read-options.md
-      - name: "Write options"
-        href: reference/write-options.md
-      - name: "Streaming options"
-        href: reference/streaming-options.md
+        items:
+          - name: "Data types"
+            href: reference/data-types.md
+          - name: "Configuration parameters"
+            href: reference/configuration.md
+          - name: "Read options"
+            href: reference/read-options.md
+          - name: "Write options"
+            href: reference/write-options.md
+          - name: "Streaming options"
+            href: reference/streaming-options.md

@@ -15,6 +15,7 @@ navigation:
       - type: dropdown
         text: "Core"
         data-yt-module: "core"
+        data-yt-docs-version: "v25.4"
         items:
           - type: link
             text: "Core"

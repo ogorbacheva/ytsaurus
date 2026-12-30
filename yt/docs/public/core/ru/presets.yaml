@@ -19,10 +19,10 @@ public:
   navigation-language-path: "/ru"
   pages:
     try-yt:
-      mr-source: "https://github.com/ytsaurus/ytsaurus/blob/main/yt/docs/code-examples/python/word-count.py"
+      mr-source: "https://github.com/ogorbacheva/ytsaurus/blob/main/yt/docs/public/core/_assets/code-examples/word-count.py"
   proxy-pages:
     http:
-      mapreduce-example: "[GitHub](https://github.com/ytsaurus/ytsaurus/tree/main/yt/docs/code-examples/python/http-proxy.py)"
+      mapreduce-example: "[GitHub](https://github.com/ogorbacheva/ytsaurus/blob/main/yt/docs/common/core/_assets/code-examples/http-proxy.py)"
       tmp-dir: "//tmp/yt_examples"
       light-proxy: "<light-proxy>"
     common:

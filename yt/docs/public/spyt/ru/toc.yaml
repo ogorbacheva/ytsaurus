@@ -14,6 +14,7 @@ navigation:
       - type: dropdown
         text: "SPYT"
         data-yt-module: "spyt"
+        data-yt-docs-version: "v2.12"
         items:
           - type: link
             text: "Core"
@@ -245,122 +246,134 @@ navigation:
         target: "_self"
 # END GENERATED GLOBAL NAVIGATION
 items:
-  - name: "Начало работы"
+  - name: "SPYT"
     labeled: true
+    href: index.md
     items:
-      - name: "Что такое SPYT"
-        href: getting-started/overview.md
-      - name: "Подготовка клиента и первый запуск"
-        href: getting-started/launch.md
-      - name: "Термины Spark и SPYT"
-        href: getting-started/glossary.md
-  - name: "История изменений SPYT"
-    href: "{{ core-docs-root }}/{{ lang }}/reference/releases{{ docs-revision-query }}#spyt-releases"
-  - name: "Концепции"
-    labeled: true
-    items:
-      - name: "Spark-приложение и standalone-кластер"
-        href: concepts/cluster.md
-      - name: "Как устроен прямой запуск"
-        href: concepts/direct-submit.md
-  - name: "Руководство пользователя"
-    labeled: true
-    items:
-      - name: "Standalone-кластер"
+      - name: "Начало работы"
+        labeled: true
+        href: getting-started/index.md
         items:
-          - name: "Настройка standalone-кластера"
-            href: user-guide/standalone/configure.md
-          - name: "Запуск и обновление standalone-кластера"
-            href: user-guide/standalone/start.md
-          - name: "Версии клиента и кластера"
-            href: user-guide/standalone/versions.md
-      - name: "Прямой запуск"
+          - name: "Что такое SPYT"
+            href: getting-started/overview.md
+          - name: "Подготовка клиента и первый запуск"
+            href: getting-started/launch.md
+          - name: "Термины Spark и SPYT"
+            href: getting-started/glossary.md
+      - name: "История изменений SPYT"
+        href: "{{ core-docs-root }}/{{ lang }}/reference/releases{{ docs-revision-query }}#spyt-releases"
+      - name: "Концепции"
+        labeled: true
+        href: concepts/index.md
         items:
-          - name: "Динамическая аллокация ресурсов"
-            href: user-guide/direct-submit/dynamic-allocation.md
-      - name: "Разработка приложений"
+          - name: "Spark-приложение и standalone-кластер"
+            href: concepts/cluster.md
+          - name: "Как устроен прямой запуск"
+            href: concepts/direct-submit.md
+      - name: "Руководство пользователя"
+        labeled: true
+        href: user-guide/index.md
         items:
-          - name: "Разработка приложений: выбор языка и среды"
+          - name: "Standalone-кластер"
+            href: user-guide/standalone/index.md
+            items:
+              - name: "Настройка standalone-кластера"
+                href: user-guide/standalone/configure.md
+              - name: "Запуск и обновление standalone-кластера"
+                href: user-guide/standalone/start.md
+              - name: "Версии клиента и кластера"
+                href: user-guide/standalone/versions.md
+          - name: "Прямой запуск"
+            href: user-guide/direct-submit/index.md
+            items:
+              - name: "Динамическая аллокация ресурсов"
+                href: user-guide/direct-submit/dynamic-allocation.md
+          - name: "Разработка приложений"
             href: user-guide/development/index.md
-          - name: "Приложения на Python"
-            href: user-guide/development/python.md
-          - name: "Приложения на Scala"
-            href: user-guide/development/scala.md
-          - name: "Приложения на Java"
-            href: user-guide/development/java.md
-          - name: "Работа в Jupyter"
-            href: user-guide/development/jupyter.md
-      - name: "Подключение и интеграции"
-        items:
-          - name: "Подключение через SPYT Connect"
-            href: user-guide/integrations/connect.md
-          - name: "Подключение через Livy"
-            href: user-guide/integrations/livy.md
-          - name: "Импорт из Hive, S3, MongoDB и других систем"
-            href: user-guide/integrations/import-data.md
-      - name: "Потоковая обработка"
-        items:
-          - name: "Structured Streaming в SPYT"
+            items:
+              - name: "Приложения на Python"
+                href: user-guide/development/python.md
+              - name: "Приложения на Scala"
+                href: user-guide/development/scala.md
+              - name: "Приложения на Java"
+                href: user-guide/development/java.md
+              - name: "Работа в Jupyter"
+                href: user-guide/development/jupyter.md
+          - name: "Подключение и интеграции"
+            href: user-guide/integrations/index.md
+            items:
+              - name: "Подключение через SPYT Connect"
+                href: user-guide/integrations/connect.md
+              - name: "Подключение через Livy"
+                href: user-guide/integrations/livy.md
+              - name: "Импорт из Hive, S3, MongoDB и других систем"
+                href: user-guide/integrations/import-data.md
+          - name: "Потоковая обработка"
             href: user-guide/streaming/index.md
-          - name: "Гарантия exactly-once и выбор механизма"
-            href: user-guide/streaming/exactly-once.md
-          - name: "Транзакционный режим стриминга"
-            href: user-guide/streaming/transactional-mode.md
-          - name: "Идемпотентный приёмник"
-            href: user-guide/streaming/idempotent-receiver.md
-      - name: "Расчёты и работа с данными"
+            items:
+              - name: "Гарантия exactly-once и выбор механизма"
+                href: user-guide/streaming/exactly-once.md
+              - name: "Транзакционный режим стриминга"
+                href: user-guide/streaming/transactional-mode.md
+              - name: "Идемпотентный приёмник"
+                href: user-guide/streaming/idempotent-receiver.md
+          - name: "Расчёты и работа с данными"
+            href: user-guide/queries/index.md
+            items:
+              - name: "Работа с данными через Spark SQL"
+                href: user-guide/queries/spark-sql.md
+              - name: "Чтение и запись под транзакцией"
+                href: user-guide/queries/read-transaction.md
+              - name: "Использование Shuffle-сервиса YTsaurus"
+                href: user-guide/queries/shuffle.md
+              - name: "Вычисления на GPU"
+                href: user-guide/queries/gpu.md
+          - name: "Наблюдение за работой"
+            href: user-guide/observability/index.md
+            items:
+              - name: "History Server: standalone и отдельный запуск"
+                href: user-guide/observability/history-server.md
+              - name: "Логи и Event log"
+                href: user-guide/observability/logs.md
+              - name: "Отдельный History Server для прямого запуска"
+                href: user-guide/observability/history-server-direct.md
+          - name: "Диагностика и оптимизация"
+            href: user-guide/diagnostics/index.md
+            items:
+              - name: "Диагностика прямого запуска"
+                href: user-guide/diagnostics/direct-submit.md
+              - name: "Решение проблем standalone-кластера"
+                href: user-guide/diagnostics/standalone-problems.md
+              - name: "Рекомендации по производительности"
+                href: user-guide/diagnostics/best-practices.md
+      - name: "Руководство администратора"
+        labeled: true
+        href: admin-guide/index.md
         items:
-          - name: "Работа с данными через Spark SQL"
-            href: user-guide/queries/spark-sql.md
-          - name: "Чтение и запись под транзакцией"
-            href: user-guide/queries/read-transaction.md
-          - name: "Использование Shuffle-сервиса YTsaurus"
-            href: user-guide/queries/shuffle.md
-          - name: "Вычисления на GPU"
-            href: user-guide/queries/gpu.md
-      - name: "Наблюдение за работой"
-        items:
-          - name: "History Server: standalone и отдельный запуск"
-            href: user-guide/observability/history-server.md
-          - name: "Логи и Event log"
-            href: user-guide/observability/logs.md
-          - name: "Отдельный History Server для прямого запуска"
-            href: user-guide/observability/history-server-direct.md
-      - name: "Диагностика и оптимизация"
-        items:
-          - name: "Диагностика прямого запуска"
-            href: user-guide/diagnostics/direct-submit.md
-          - name: "Решение проблем standalone-кластера"
-            href: user-guide/diagnostics/standalone-problems.md
-          - name: "Рекомендации по производительности"
-            href: user-guide/diagnostics/best-practices.md
-  - name: "Руководство администратора"
-    labeled: true
-    items:
-      - name: "Развёртывание"
-        items:
-          - name: "Подготовка offline Docker-образа"
-            href: admin-guide/deployment/offline-image.md
-          - name: "Установка SPYT на кластер YTsaurus"
-            href: admin-guide/deployment/install.md
-          - name: "Настройка task proxy для SPYT"
-            href: admin-guide/deployment/task-proxy.md
-          - name: "Внешний доступ к SPYT через TCP proxy"
-            href: admin-guide/deployment/tcp-proxy.md
-      - name: "Обновление SPYT через оператор Kubernetes"
-        href: admin-guide/update.md
-  - name: "Справочники"
-    labeled: true
-    items:
-      - name: "Обзор справочников"
+          - name: "Развёртывание"
+            href: admin-guide/deployment/index.md
+            items:
+              - name: "Подготовка offline Docker-образа"
+                href: admin-guide/deployment/offline-image.md
+              - name: "Установка SPYT на кластер YTsaurus"
+                href: admin-guide/deployment/install.md
+              - name: "Настройка task proxy для SPYT"
+                href: admin-guide/deployment/task-proxy.md
+              - name: "Внешний доступ к SPYT через TCP proxy"
+                href: admin-guide/deployment/tcp-proxy.md
+          - name: "Обновление SPYT через оператор Kubernetes"
+            href: admin-guide/update.md
+      - name: "Справочники"
+        labeled: true
         href: reference/index.md
-      - name: "Типы данных"
-        href: reference/data-types.md
-      - name: "Параметры конфигурации"
-        href: reference/configuration.md
-      - name: "Опции чтения"
-        href: reference/read-options.md
-      - name: "Опции записи"
-        href: reference/write-options.md
-      - name: "Опции потоковой обработки"
-        href: reference/streaming-options.md
+        items:
+          - name: "Типы данных"
+            href: reference/data-types.md
+          - name: "Параметры конфигурации"
+            href: reference/configuration.md
+          - name: "Опции чтения"
+            href: reference/read-options.md
+          - name: "Опции записи"
+            href: reference/write-options.md
+          - name: "Опции потоковой обработки"
+            href: reference/streaming-options.md

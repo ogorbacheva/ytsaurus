@@ -325,15 +325,19 @@
             '<h3 id="wm-title"></h3>' +
             attr('close', t('Закрыть', 'Close')) +
             '</div><p></p><div class="wm-example"><b>' +
-            t('Например', 'For example') +
-            '</b><span></span></div><a target="_blank" rel="noopener">' +
-            t('К документации', 'Read the docs') +
-            pic('go') +
-            '</a></div>';
+            t('Пример использования', 'Usage example') +
+            '</b><span></span></div></div>';
         el('h3', dialog).textContent = d.name;
         el('p', dialog).textContent = d.text;
         el('.wm-example span', dialog).textContent = d.sample;
-        el('a', dialog).href = d.href;
+        if (d.href) {
+            const link = document.createElement('a');
+            link.href = d.href;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.innerHTML = t('К документации', 'Read the docs') + pic('go');
+            el('.wm-panel', dialog).append(link);
+        }
         dialog.hidden = false;
         dialog.showPopover();
         placeCard();
@@ -383,22 +387,22 @@
             lists.some((list) => !list.previousElementSibling) ||
             !options.length ||
             options.some((p) => !el('strong a', p) || p.querySelectorAll('a').length !== 1) ||
-            src.some((li) => !el('a', li) || !el('em', li))
+            src.some((li) => !el('a,strong', li) || !el('em', li))
         )
             return;
         en = (location.pathname.match(/\/(ru|en)(?:\/|$)/)?.[1] || document.documentElement.lang) === 'en';
         const labels = lists.map((list) => list.previousElementSibling.textContent.trim());
         info = {};
         src.forEach((li, i) => {
-            const a = el('a', li),
+            const title = el('a,strong', li),
                 em = el('em', li),
                 copy = li.cloneNode(true);
-            copy.querySelectorAll('a,em').forEach((n) => n.remove());
+            copy.querySelectorAll('a,strong,em').forEach((n) => n.remove());
             info[keys[i]] = {
-                name: a.textContent.trim(),
+                name: title.textContent.trim(),
                 text: copy.textContent.trim(),
                 sample: em?.textContent || '',
-                href: a.href,
+                href: title.href,
             };
         });
         board = document.createElement('section');
@@ -410,7 +414,7 @@
             '<h2 class="wm-start-title"></h2><div class="wm-quick"></div><aside id="wm-card" role="dialog" class="wm-dialog" aria-labelledby="wm-title" popover="manual" hidden></aside>';
         el('.wm-head h2', board).textContent =
             el('.yt-landing-platform .pc-title-item', wrap)?.textContent.trim() ||
-            t('Как устроен YTsaurus', 'How YTsaurus works');
+            t('Как устроена платформа', 'How the platform works');
         el('.wm-start-title', board).textContent =
             el('.yt-landing-quickstart .pc-title-item', wrap)?.textContent.trim() ||
             t('С чего начать', 'Where to start');

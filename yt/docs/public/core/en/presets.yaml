@@ -23,4 +23,4 @@ public:
   navigation-language-path: "/en"
   pages:
     try-yt:
-      mr-source: "https://github.com/ytsaurus/ytsaurus/blob/main/yt/docs/code-examples/python/word-count.py"
+      mr-source: "https://github.com/ogorbacheva/ytsaurus/blob/main/yt/docs/public/core/_assets/code-examples/word-count.py"

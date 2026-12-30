@@ -6,12 +6,17 @@ component=${1:?module}
 revision=${2:?revision}
 version=${3:-}
 tools=yt/docs/tools
-registry=$tools/docs-modules.yaml
+registry=yt/docs/public/config/docs-modules.yaml
+# A release or an older push can still use the previous registry location.
+if [[ ! -f "$registry" && -f "$tools/docs-modules.yaml" ]]; then registry=$tools/docs-modules.yaml; fi
+assembler=$tools/build/assemble-modular-docs.py
 # Release branches cut before the registry migration still use JSON.
 if [[ ! -f "$registry" && -n "$version" ]]; then registry=$tools/docs-modules.json; fi
-# Pre-export CHYT branches keep the same assembler interface in .github.
-if [[ ! -f "$tools/assemble-modular-docs.py" && -n "$version" ]]; then
-    tools=.github/scripts
+# The current policy may build an older main commit as well as a release branch.
+if [[ ! -f "$assembler" && -f "$tools/assemble-modular-docs.py" ]]; then
+    assembler=$tools/assemble-modular-docs.py
+elif [[ -n "$version" && ! -f "$assembler" ]]; then
+    assembler=.github/scripts/assemble-modular-docs.py
     registry=.github/docs-modules.json
 fi
 input="_docs-input/$component"
@@ -33,7 +38,7 @@ PYTHON
     mode=(--public-version-preview --route-queries "$routes")
 fi
 
-python3 "$tools/assemble-modular-docs.py" --source-root yt/docs --registry "$registry" \
+python3 "$assembler" --source-root yt/docs --registry "$registry" \
     --module "$component" --output-root _docs-input --clean --docs-revision "$revision" \
     --docs-revision-query '' "${mode[@]}"
 

@@ -10,11 +10,14 @@ try:
     import yaml
 except ModuleNotFoundError:
     # Arcadia CI may run system Python without site packages.
-    root = Path(__file__).resolve().parents[3]
+    root = Path(__file__).resolve().parents[4]
     if not (root / ".arc").exists():
         raise
     sys.path.insert(0, str(root / "contrib/python/PyYAML/py3"))
     import yaml
+
+
+PUBLIC_REGISTRY = Path("public/config/docs-modules.yaml")
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -33,6 +36,19 @@ def read_registry(path: Path) -> dict:
     if not isinstance(document, dict):
         raise ValueError(f"Expected a mapping in {path}")
     return document
+
+
+def docs_version_format(module: dict) -> str:
+    """Validate the header version and return its format for release updates."""
+    fmt = module.get("docs_version_format", "X.Y")
+    if fmt not in ("X.Y", "X.Y.Z"):
+        raise ValueError(f"Invalid docs_version_format for {module['name']}: {fmt!r}")
+    version = module["docs_version"]
+    number = r"(?:0|[1-9][0-9]*)"
+    pattern = rf"{number}\.{number}" + (rf"\.{number}" if fmt == "X.Y.Z" else "")
+    if not isinstance(version, str) or not re.fullmatch(pattern, version):
+        raise ValueError(f'Module {module["name"]} must specify docs_version as a quoted "{fmt}" without v')
+    return fmt
 
 
 def check_path(path: str) -> None:

@@ -1,6 +1,9 @@
 """Offline release policy checks. Run with python3 .github/scripts/docs/test_docs_release.py."""
 
 from copy import deepcopy
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 
 import yaml
@@ -24,6 +27,23 @@ class RepositoryPolicy(unittest.TestCase):
         expected = {name for name, rule in config["components"].items() if rule["source"] == "trunk"}
         self.assertEqual(set(names), expected)
         self.assertEqual((ref, version), (EVENT_SHA, ""))
+
+    def test_main_before_assembler_move(self):
+        # The workflow takes build-docs.sh from main and the assembler from the event commit.
+        script = Path(__file__).with_name("build-docs.sh").resolve()
+        with tempfile.TemporaryDirectory() as tmp:
+            tools = Path(tmp) / "yt/docs/tools"
+            tools.mkdir(parents=True)
+            (tools / "docs-modules.yaml").write_text("modules: []\n")
+            (tools / "assemble-modular-docs.py").write_text(
+                "import sys\n"
+                "assert '--public-head-preview' in sys.argv\n"
+                "assert sys.argv[sys.argv.index('--registry') + 1] == 'yt/docs/tools/docs-modules.yaml'\n"
+                "sys.exit(42)\n"
+            )
+            # Stop at the assembler, before jq, Node.js or any publication steps.
+            result = subprocess.run(["bash", script, "core", EVENT_SHA, ""], cwd=tmp, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 42, result.stderr)
 
 
 class Releases(unittest.TestCase):
@@ -212,8 +232,10 @@ class Releases(unittest.TestCase):
             selected("yt/docs/public/landing/en/index.yaml", "yt/docs/common/flow/ru/a.md"), {"flow", "landing"}
         )
         self.assertEqual(selected("yt/docs/public/navigation/_assets/logo.svg"), set(self.push("main")))
-        self.assertEqual(selected("yt/docs/public/config/presets.yaml"), set(self.push("main")))
-        self.assertEqual(selected("yt/docs/tools/docs-modules.yaml"), set(self.push("main")))
+        self.assertEqual(selected("yt/docs/public/presets.yaml"), set(self.push("main")))
+        self.assertEqual(selected("yt/docs/public/config/docs-modules.yaml"), set(self.push("main")))
+        self.assertEqual(selected("yt/docs/tools/build/assemble-modular-docs.py"), set(self.push("main")))
+        self.assertFalse(selected("yt/docs/tools/preview/github.sh"))
         self.assertFalse(affected("chyt", {"yt/docs/public/core/ru/index.md"}, registry))
 
     def test_explicit_code_dependencies(self):

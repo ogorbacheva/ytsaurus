@@ -205,7 +205,7 @@ Regardless of the installation method, the required system components will be de
   #### 5. Start the {{product-name}} cluster {#yt-start}
 
   ```bash prompt="$"
-  $ curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/cluster-config/cluster_v1_local.yaml > cluster_v1_local.yaml
+  $ curl -fsS https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/core/_assets/code-examples/cluster_v1_local.yaml -o cluster_v1_local.yaml
   $ kubectl apply -f cluster_v1_local.yaml
   ```
 
@@ -414,7 +414,7 @@ Regardless of the installation method, the required system components will be de
   #### 5. Launch the {{product-name}} cluster {#kind-yt-start}
 
   ```bash prompt="$"
-  $ curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/cluster-config/cluster_v1_local.yaml > cluster_v1_local.yaml
+  $ curl -fsS https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/core/_assets/code-examples/cluster_v1_local.yaml -o cluster_v1_local.yaml
   $ kubectl apply -f cluster_v1_local.yaml
   ```
 
@@ -734,10 +734,10 @@ For a Word Count problem, the MapReduce operation is executed according to the f
 
 #### 1. Prepare the data { #mr-prepare-data }
 
-Download the [source text](https://github.com/ytsaurus/ytsaurus/blob/main/yt/docs/code-examples/source/moem.txt) and convert it into a tab-separated format:
+Download the [source text](https://github.com/ogorbacheva/ytsaurus/blob/main/yt/docs/public/core/_assets/code-examples/moem.txt) and convert it into a tab-separated format:
 
 ```bash prompt="$"
-$ curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/source/moem.txt > source.txt
+$ curl -fsS https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/core/_assets/code-examples/moem.txt -o source.txt
 $ awk '{gsub(/\t/, "\\t"); print "lineno="NR"\ttext="$0}' source.txt > source.tsv
 ```
 
@@ -754,7 +754,7 @@ For example, the string `lineno=1\tsize=6\tvalue=foobar` describes a row with co
 Prepare the source code of the program that will run the MapReduce operation. Download the Python&nbsp;3 [script]({{pages.try-yt.mr-source}}) and save it locally:
 
 ```bash prompt="$"
-$ curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/refs/heads/main/yt/docs/code-examples/python/word-count.py > word-count.py
+$ curl -fsS https://raw.githubusercontent.com/ogorbacheva/ytsaurus/refs/heads/main/yt/docs/public/core/_assets/code-examples/word-count.py -o word-count.py
 ```
 
 #### 2. Create a table { #mr-create-table }

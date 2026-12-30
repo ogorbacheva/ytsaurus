@@ -14,6 +14,7 @@ navigation:
       - type: dropdown
         text: "Flow"
         data-yt-module: "flow"
+        data-yt-docs-version: "v0.3.0"
         items:
           - type: link
             text: "Core"
