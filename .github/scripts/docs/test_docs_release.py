@@ -232,6 +232,7 @@ class Releases(unittest.TestCase):
             selected("yt/docs/public/landing/en/index.yaml", "yt/docs/common/flow/ru/a.md"), {"flow", "landing"}
         )
         self.assertEqual(selected("yt/docs/public/navigation/_assets/logo.svg"), set(self.push("main")))
+        self.assertEqual(selected("yt/docs/common/presets.yaml"), set(self.push("main")))
         self.assertEqual(selected("yt/docs/public/presets.yaml"), set(self.push("main")))
         self.assertEqual(selected("yt/docs/public/config/docs-modules.yaml"), set(self.push("main")))
         self.assertEqual(selected("yt/docs/tools/build/assemble-modular-docs.py"), set(self.push("main")))

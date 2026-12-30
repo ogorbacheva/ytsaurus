@@ -98,6 +98,19 @@ def public_presets(path: Path, modules: Sequence[dict] | None = None, *, site: s
     return text[: section.start()] + values + text[section.end() :]
 
 
+def project_presets(common: Path, profile: Path, audience: str, modules: Sequence[dict] | None = None) -> str:
+    """Combine the two root sections without reserializing nested YFM values."""
+    if audience not in {"public", "internal"}:
+        raise InputError(f"Unsupported documentation audience: {audience}")
+    defaults = common.read_text(encoding="utf-8")
+    values = public_presets(profile, modules) if audience == "public" else profile.read_text(encoding="utf-8")
+    for path, text, section in ((common, defaults, "default"), (profile, values, audience)):
+        headers = [line.partition("#")[0].rstrip() for line in text.splitlines() if line and line[0] not in " #"]
+        if headers != [f"{section}:"]:
+            raise InputError(f"Expected only the {section} section in {path}")
+    return defaults.rstrip("\n") + "\n\n" + values
+
+
 def load_preset_scalars(path: Path, audience: str = "public", *, require_audience: bool = True) -> dict[str, str]:
     text = public_presets(path) if audience == "public" else path.read_text(encoding="utf-8")
     return parse_preset_scalars(text, path, audience, require_audience=require_audience)

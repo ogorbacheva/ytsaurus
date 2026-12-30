@@ -21,6 +21,7 @@ class InputError(RuntimeError):
 # Existing repository policy, shared by both adapters and independent of module.
 PUBLIC_FORBIDDEN_PREFIXES = ("yt/yt/flow/yandex/",)
 
+COMMON_PRESETS = Path("common/presets.yaml")
 PUBLIC_PRESETS = Path("public/presets.yaml")
 SEARCH_PROJECTS_FILE = Path("public/config/search-projects.yaml")
 # The build places a copy of the include next to each project's .yfm.

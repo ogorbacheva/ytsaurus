@@ -9,6 +9,7 @@ trunk:
 
 # Shared inputs use GitHub paths. A trailing /** covers the whole subtree.
 shared_dependencies:
+  - yt/docs/common/presets.yaml
   - yt/docs/public/presets.yaml
   - yt/docs/public/config/search-projects.yaml
   - yt/docs/public/config/yfm-config.inc

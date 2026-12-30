@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 from docs_modules import PUBLIC_REGISTRY, read_registry
 from docs_inputs import (
     PUBLIC_FORBIDDEN_PREFIXES,
+    COMMON_PRESETS,
     PUBLIC_PRESETS,
     SEARCH_INCLUDE,
     SEARCH_PROJECTS_FILE,
@@ -32,7 +33,7 @@ from docs_template_vars import (
     merge_variables,
     parse_preset_scalars,
     parse_scalar,
-    public_presets,
+    project_presets,
     render_template_file,
 )
 
@@ -1058,11 +1059,13 @@ def run(args: argparse.Namespace) -> list[dict[str, Any]]:
             f"shared navigation asset {relative}",
         )
 
+    common_presets = source_root / COMMON_PRESETS
     shared_presets = source_root / PUBLIC_PRESETS
-    require_file(shared_presets, "shared public presets.yaml")
-    reject_symlinks(shared_presets)
+    for preset in (common_presets, shared_presets):
+        require_file(preset, "shared root presets.yaml")
+        reject_symlinks(preset)
     registered_modules = load_registry(args.registry.resolve())
-    resolved_presets = public_presets(shared_presets, registered_modules)
+    resolved_presets = project_presets(common_presets, shared_presets, "public", registered_modules)
     shared_variables = parse_preset_scalars(resolved_presets, shared_presets)
     docs_revision_query = (
         args.docs_revision_query
